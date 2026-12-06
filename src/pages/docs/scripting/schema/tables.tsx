@@ -39,7 +39,7 @@ export function TablesPage() {
             language="rql"
             code={`create table [if not exists] ns::name {
   col: type,
-  col: Option(type),
+  col: option(type),
   col: type with { auto_increment }
 } [with { time: processing, row: { ttl: 30d } }]`}
           />
@@ -54,7 +54,7 @@ export function TablesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Column types</h2>
           <p className="text-text-secondary mb-4">
             Every scalar type can be a column: signed and unsigned integers from 1 to
-            16 bytes, both floats, booleans, strings (<Code>utf8</Code>, or{' '}
+            16 bytes, both floats, bool values, strings (<Code>utf8</Code>, or{' '}
             <Code>text</Code>), binary <Code>blob</Code>, the four temporal types, the
             two uuid versions, and <Code>identity_id</Code>:
           </p>
@@ -69,7 +69,7 @@ export function TablesPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Optional columns</h2>
           <p className="text-text-secondary mb-4">
-            A column is required unless its type is wrapped in <Code>Option(...)</Code>.
+            A column is required unless its type is wrapped in <Code>option(...)</Code>.
             An insert may leave an optional column out, and the row then holds{' '}
             <Code>none</Code> there. A bare scan returns the newest row first; add a{' '}
             <Code>sort</Code> when the order matters:
@@ -118,7 +118,7 @@ export function TablesPage() {
             <Code>CA_009</Code>. Rows that already exist are not checked when the key is
             declared, and an <Code>update</Code> that makes two rows share a key is not
             rejected. Declare the key before the first insert, and keep it on integers,
-            uuids, dates, or booleans. See{' '}
+            uuids, dates, or bool values. See{' '}
             <Link to="/docs/scripting/schema/indexes" className="text-primary hover:text-primary-light font-medium transition-colors">Indexes</Link>.
           </Callout>
         </section>

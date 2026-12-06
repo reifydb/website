@@ -5,7 +5,7 @@ export const dmRingBuffersCreateExample: CodeExample = {
     title: 'Create a Ring Buffer',
     code: `create namespace dm_rb;
 create ringbuffer dm_rb::recent_logins {
-  user_id: int4,
+  user_id: int32,
   at: utf8
 } with { capacity: 3 }`,
     expected: `id    | namespace | ringbuffer    | created
@@ -62,7 +62,7 @@ export const dmRingBuffersPartitionExample: CodeExample = {
     id: 'dm-ring-buffers-partition',
     title: 'One Buffer per Partition',
     code: `create ringbuffer dm_rb::region_events {
-  id: int4,
+  id: int32,
   region: utf8
 } with { capacity: 2, partition: { by: { region } } };
 insert dm_rb::region_events [
@@ -107,10 +107,10 @@ export const dmRingBuffersViewSetupExample: CodeExample = {
     id: 'dm-ring-buffers-view-setup',
     title: 'A View That Counts a Ring Buffer',
     code: `create ringbuffer dm_rb::errors {
-  id: int4,
+  id: int32,
   message: utf8
 } with { capacity: 3 };
-create view dm_rb::error_count { n: int8 } as {
+create view dm_rb::error_count { n: int64 } as {
   from dm_rb::errors
   aggregate { n: math::count(id) } by {}
 }`,
@@ -146,7 +146,7 @@ export const dmRingBuffersDeferredViewExample: CodeExample = {
     id: 'dm-ring-buffers-deferred-view',
     title: 'A Ring-Buffer-Backed View',
     code: `create deferred ringbuffer view dm_rb::latest_errors {
-  id: int4,
+  id: int32,
   message: utf8
 } with { capacity: 2 } as {
   from dm_rb::errors
@@ -170,7 +170,7 @@ export const dmRingBuffersNoCapacityExample: CodeExample = {
     id: 'dm-ring-buffers-no-capacity',
     title: 'Capacity Is Required',
     description: 'A ring buffer without a capacity clause does not parse.',
-    code: `create ringbuffer dm_rb::unbounded { id: int4 }`,
+    code: `create ringbuffer dm_rb::unbounded { id: int32 }`,
     expectsError: true,
   };
 

@@ -87,7 +87,7 @@ export function ModelApplicationStatePage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">4. The tasks table ties it together</h2>
           <p className="text-text-secondary mb-4">
             Now the central entity. Each column type is a decision you just made:
-            an auto-increment ID, a plain <Code>int8</Code> foreign reference to{' '}
+            an auto-increment ID, a plain <Code>int64</Code> foreign reference to{' '}
             <Code>projects</Code>, the enum for priority, and the dictionary-encoded
             assignee:
           </p>

@@ -4,8 +4,8 @@ export const subqSetupExample: CodeExample = {
     id: 'subqueries-setup',
     title: 'Tables for This Page',
     code: `create namespace expr_subq;
-create table expr_subq::customers { id: int4, name: utf8, region: utf8 };
-create table expr_subq::orders { id: int4, customer_id: int4, amount: float8, status: utf8 };
+create table expr_subq::customers { id: int32, name: utf8, region: utf8 };
+create table expr_subq::orders { id: int32, customer_id: int32, amount: float64, status: utf8 };
 create table expr_subq::regions { region: utf8, manager: utf8 };
 insert expr_subq::customers [
   { id: 1, name: "Ada", region: "north" },
@@ -137,7 +137,7 @@ map { id, customer: c_name, manager: c_r_manager }`,
 export const subqViewCreateExample: CodeExample = {
     id: 'subqueries-view-create',
     title: 'Name a Subquery as a View',
-    code: `create deferred view expr_subq::paid_orders { id: int4, customer_id: int4, amount: float8 } as {
+    code: `create deferred view expr_subq::paid_orders { id: int32, customer_id: int32, amount: float64 } as {
   from expr_subq::orders
   filter { status == "paid" }
   map { id, customer_id, amount }
@@ -162,7 +162,7 @@ Ada   | 120      | 2`,
 export const subqViewJoinCreateExample: CodeExample = {
     id: 'subqueries-view-join-create',
     title: 'A Subquery Inside a View Body',
-    code: `create deferred view expr_subq::north_orders { id: int4, customer: utf8 } as {
+    code: `create deferred view expr_subq::north_orders { id: int32, customer: utf8 } as {
   from expr_subq::orders
   inner join { from expr_subq::customers | filter { region == "north" } } as c using (customer_id, c.id)
   map { id, customer: c_name }

@@ -37,7 +37,7 @@ export function DatetimeFormatPage() {
                 </tr>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>format_string</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">The format string pattern</td>
                 </tr>
               </tbody>
@@ -46,7 +46,7 @@ export function DatetimeFormatPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Utf8 representing the formatted datetime.</p>
+          <p className="text-text-secondary">Returns a utf8 representing the formatted datetime.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

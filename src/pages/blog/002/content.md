@@ -24,13 +24,13 @@ Start with a table.
 
 ```rql
 create namespace shop002;
-create table shop002::orders { id: int4, region: utf8, total: float4, status: utf8 }
+create table shop002::orders { id: int32, region: utf8, total: float32, status: utf8 }
 ```
 
 Now the revenue rollup, as a view.
 
 ```rql
-create deferred view shop002::revenue_by_region { region: utf8, revenue: float4 } as {
+create deferred view shop002::revenue_by_region { region: utf8, revenue: float32 } as {
   from shop002::orders
   filter { status == "paid" }
   aggregate { revenue: math::sum(total) } by { region }

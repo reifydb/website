@@ -89,7 +89,7 @@ export function DataModelEnumsPage() {
           </p>
           <ExecutableSnippet title={dmEnumsUnknownRejected.title} initialCode={dmEnumsUnknownRejected.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            An enum column can be optional. Wrap it in <Code>Option(...)</Code> and a row
+            An enum column can be optional. Wrap it in <Code>option(...)</Code> and a row
             with no variant holds <Code>none</Code>:
           </p>
           <ExecutableSnippet title={dmEnumsOption.title} initialCode={dmEnumsOption.code} />

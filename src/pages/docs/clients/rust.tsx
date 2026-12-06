@@ -217,7 +217,7 @@ let mut admin = WsClient::connect("ws://127.0.0.1:9091", WireFormat::Json).await
 admin.authenticate(&token).await?;
 
 admin.admin("CREATE NAMESPACE app", None).await?;
-admin.admin("CREATE TABLE app::users { id: Int4, name: Utf8 }", None).await?;
+admin.admin("CREATE TABLE app::users { id: int32, name: utf8 }", None).await?;
 
 admin.close().await?;`}
           />
@@ -248,7 +248,7 @@ use reifydb_client::Value;
 // Positional: $1, $2, ...
 let frames = client.query(
     "MAP { total: $1 + $2 }",
-    Some(vec![Value::Int4(40), Value::Int4(2)].into()),
+    Some(vec![Value::Int32(40), Value::Int32(2)].into()),
 ).await?;
 
 // Named: $name

@@ -4,8 +4,8 @@ export const execPipelineExample: CodeExample = {
     id: 'exec-pipeline',
     title: 'A Query Is a Pipeline',
     code: `create namespace cpt_exec;
-create table cpt_exec::orders { id: int4, total: float8, status: utf8, region: utf8 };
-create table cpt_exec::regions { name: utf8, tax: float8 };
+create table cpt_exec::orders { id: int32, total: float64, status: utf8, region: utf8 };
+create table cpt_exec::regions { name: utf8, tax: float64 };
 insert cpt_exec::regions [{ name: "north", tax: 0.2 }, { name: "south", tax: 0.1 }];
 insert cpt_exec::orders [
   { id: 1, total: 150.5, status: "completed", region: "north" },

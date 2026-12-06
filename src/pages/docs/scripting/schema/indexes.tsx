@@ -44,7 +44,7 @@ export function IndexesPage() {
               <strong>Only fixed-size columns can be keyed.</strong> A key over{' '}
               <Code>utf8</Code> or <Code>blob</Code> is accepted at creation, but every
               later write to the table fails with <Code>CA_009</Code>. Key on integers,
-              uuids, dates, or booleans instead.
+              uuids, dates, or bool values instead.
             </li>
             <li>
               <strong>Existing rows are not checked.</strong> Declaring a key on a table

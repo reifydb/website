@@ -5,7 +5,7 @@ export const stQueueCreateExample: CodeExample = {
     title: 'Create a Queue',
     code: `create namespace st_queue;
 create queue st_queue::jobs {
-  id: int4,
+  id: int32,
   payload: utf8
 } with { fifo: {} }`,
   };
@@ -14,7 +14,7 @@ export const stQueueAllOptionsExample: CodeExample = {
     id: 'st-queue-all-options',
     title: 'Every Option Spelled Out',
     code: `create queue st_queue::emails {
-  id: int4,
+  id: int32,
   tenant: utf8,
   address: utf8
 } with {
@@ -31,7 +31,7 @@ export const stQueueNoDispatchExample: CodeExample = {
     id: 'st-queue-no-dispatch',
     title: 'The Dispatch Block Is Required',
     description: 'A queue without a dispatch block is rejected at parse time (AST_005), not defaulted to fifo.',
-    code: `create queue st_queue::bare { id: int4 }`,
+    code: `create queue st_queue::bare { id: int32 }`,
     expectsError: true,
   };
 
@@ -81,7 +81,7 @@ st_queue  | jobs  | 1        | 0`,
 export const stQueueDedupKeyExample: CodeExample = {
     id: 'st-queue-dedup-key',
     title: 'A Statement-Level Deduplication Key',
-    code: `create queue st_queue::dedup { id: int4 } with { fifo: {} };
+    code: `create queue st_queue::dedup { id: int32 } with { fifo: {} };
 insert st_queue::dedup [{ id: 1 }] with { deduplication_key: "job-1" }`,
     expected: `namespace | queue | inserted | duplicates
 ----------+-------+----------+-----------
@@ -110,7 +110,7 @@ export const stQueueDeclaredDedupExample: CodeExample = {
     id: 'st-queue-declared-dedup',
     title: 'A Declared Deduplication Key',
     code: `create queue st_queue::tenants {
-  id: int4,
+  id: int32,
   tenant: utf8
 } with { fifo: {}, deduplicate: { by: { tenant } } };
 insert st_queue::tenants [

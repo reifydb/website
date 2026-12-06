@@ -42,7 +42,7 @@ export function RqlControlFlowMatchPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Searched match</h2>
           <p className="text-text-secondary mb-4">
-            The second form has no scrutinee - each arm is a full boolean condition.
+            The second form has no scrutinee - each arm is a full bool condition.
             This is the shape for ranges and anything else that is not a simple
             equality:
           </p>

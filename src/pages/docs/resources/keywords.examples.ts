@@ -4,7 +4,7 @@ export const resKeywordsColumnsExample: CodeExample = {
     id: 'res-keywords-columns',
     title: 'Columns Named With Keywords',
     code: `create namespace res_kw;
-create table res_kw::hops { from: utf8, to: utf8, filter: bool, key: int4 };
+create table res_kw::hops { from: utf8, to: utf8, filter: bool, key: int32 };
 insert res_kw::hops [
   { from: "a", to: "b", filter: true, key: 1 },
   { from: "b", to: "c", filter: false, key: 2 }
@@ -48,7 +48,7 @@ export const resKeywordsSoftExample: CodeExample = {
 export const resKeywordsTableNameExample: CodeExample = {
     id: 'res-keywords-table-name',
     title: 'A Table Named With a Keyword',
-    code: `create table res_kw::user { id: int4, role: utf8 };
+    code: `create table res_kw::user { id: int32, role: utf8 };
 insert res_kw::user [{ id: 1, role: "admin" }];
 from res_kw::user map { id, role }`,
     expected: `id | role  | #rownum

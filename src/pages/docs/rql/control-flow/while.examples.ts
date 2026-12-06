@@ -30,7 +30,7 @@ export const cfWhileWriteExample: CodeExample = {
     id: 'cf-while-write',
     title: 'A while Loop That Writes Rows',
     code: `create namespace cf_while;
-create table cf_while::backups { week: int4, day: int4 };
+create table cf_while::backups { week: int32, day: int32 };
 let $week = 1;
 while $week <= 4 {
   insert cf_while::backups [{ week: $week, day: $week * 7 }];
@@ -116,7 +116,7 @@ map { rows: $row, cells: $cells }`,
 export const cfWhileUpdateExample: CodeExample = {
     id: 'cf-while-update',
     title: 'Update the Same Row Each Iteration',
-    code: `create table cf_while::savings { id: int4, balance: int4 };
+    code: `create table cf_while::savings { id: int32, balance: int32 };
 insert cf_while::savings [{ id: 1, balance: 100 }];
 let $year = 0;
 while $year < 3 {
@@ -132,7 +132,7 @@ from cf_while::savings`,
 export const cfWhileRollbackSetupExample: CodeExample = {
     id: 'cf-while-rollback-setup',
     title: 'A Table for the Loop to Write',
-    code: `create table cf_while::log { step: int4 };
+    code: `create table cf_while::log { step: int32 };
 from cf_while::log`,
     expected: `(empty)`,
   };
@@ -145,7 +145,7 @@ export const cfWhileRollbackErrorExample: CodeExample = {
 while $step < 5 {
   $step = $step + 1;
   insert cf_while::log [{ step: $step }];
-  if $step == 3 { insert cf_while::log [{ step: cast("three", int4) }] }
+  if $step == 3 { insert cf_while::log [{ step: cast("three", int32) }] }
 };
 from cf_while::log`,
     expectsError: true,

@@ -5,8 +5,8 @@ export const dmEventsCreateExample: CodeExample = {
     title: 'Declare an Event Type',
     code: `create namespace dm_evt;
 create event dm_evt::order_event {
-  OrderPlaced { id: int4, note: utf8 },
-  OrderShipped { id: int4 }
+  OrderPlaced { id: int32, note: utf8 },
+  OrderShipped { id: int32 }
 }`,
     expected: `id    | namespace | event       | created
 ------+-----------+-------------+--------
@@ -25,7 +25,7 @@ export const dmEventsUnhandledExample: CodeExample = {
 export const dmEventsHandlerExample: CodeExample = {
     id: 'dm-events-handler',
     title: 'Bind a Handler to One Variant',
-    code: `create table dm_evt::audit { order_id: int4, note: utf8 };
+    code: `create table dm_evt::audit { order_id: int32, note: utf8 };
 create handler dm_evt::on_placed on dm_evt::order_event::OrderPlaced {
   insert dm_evt::audit [{ order_id: event_id, note: event_note }]
 }`,
@@ -74,7 +74,7 @@ export const dmEventsMissingFieldExample: CodeExample = {
 export const dmEventsWrongTypeExample: CodeExample = {
     id: 'dm-events-wrong-type',
     title: 'A Payload Field of the Wrong Type Is Rejected',
-    description: 'id is int4; a string that cannot be cast fails with CAST_002.',
+    description: 'id is int32; a string that cannot be cast fails with CAST_002.',
     code: `dispatch dm_evt::order_event::OrderPlaced { id: "forty-two", note: "n" }`,
     expectsError: true,
   };

@@ -4,7 +4,7 @@ export const extendBasicExample: CodeExample = {
     id: 'extend-basic',
     title: 'Add a Computed Column',
     code: `create namespace tf_extend;
-create table tf_extend::items { id: int4, price: float8, qty: Option(int4) };
+create table tf_extend::items { id: int32, price: float64, qty: option(int32) };
 insert tf_extend::items [
   { id: 1, price: 2.5, qty: 4 },
   { id: 2, price: 10.0 },

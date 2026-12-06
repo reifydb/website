@@ -7,7 +7,7 @@ type Row = Record<string, unknown>;
 
 const RING_BUFFER = `create namespace ex_rb;
 create ringbuffer ex_rb::recent_logins {
-  user_id: int4,
+  user_id: int32,
   at: utf8
 } with { capacity: 3 };
 

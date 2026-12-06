@@ -54,7 +54,7 @@ export function ControlFlowPage() {
           </p>
           <Callout variant="warning" title="Parameter types are not enforced at the call">
             The playground engine binds whatever it is given: a text argument for an{' '}
-            <Code>int4</Code> parameter is accepted, and <Code>$n + 1</Code> then
+            <Code>int32</Code> parameter is accepted, and <Code>$n + 1</Code> then
             concatenates instead of adding; <Code>none</Code> is accepted for a
             non-optional parameter. The mismatch surfaces only when the value reaches a
             typed column or a cast. The engine checks neither the count nor the type at

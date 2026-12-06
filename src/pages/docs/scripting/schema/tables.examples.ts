@@ -5,9 +5,9 @@ export const sstCreateExample: CodeExample = {
     title: 'Create a Table',
     code: `create namespace sst;
 create table sst::users {
-  id: int4,
+  id: int32,
   email: utf8,
-  age: int2,
+  age: int16,
   active: bool
 }`,
     expected: `id    | namespace | table | created
@@ -19,9 +19,9 @@ export const sstAllTypesExample: CodeExample = {
     id: 'sst-all-types',
     title: 'Every Column Type',
     code: `create table sst::samples {
-  i1: int1, i2: int2, i4: int4, i8: int8, i16: int16,
-  u1: uint1, u2: uint2, u4: uint4, u8: uint8, u16: uint16,
-  f4: float4, f8: float8,
+  i1: int8, i2: int16, i4: int32, i8: int64, i16: int128,
+  u1: uint8, u2: uint16, u4: uint32, u8: uint64, u16: uint128,
+  f4: float32, f8: float64,
   flag: bool,
   name: utf8, note: text,
   raw: blob,
@@ -36,7 +36,7 @@ export const sstAllTypesExample: CodeExample = {
 export const sstOptionExample: CodeExample = {
     id: 'sst-option',
     title: 'Optional Columns',
-    code: `create table sst::profiles { id: int4, name: utf8, bio: Option(utf8) };
+    code: `create table sst::profiles { id: int32, name: utf8, bio: option(utf8) };
 insert sst::profiles [
   { id: 1, name: "ada", bio: "mathematician" },
   { id: 2, name: "grace" }
@@ -51,7 +51,7 @@ from sst::profiles`,
 export const sstRequiredExample: CodeExample = {
     id: 'sst-required',
     title: 'A Non-Optional Column Cannot Be Left Out',
-    description: 'name is utf8, not Option(utf8), so an insert without it fails with CONSTRAINT_007.',
+    description: 'name is utf8, not option(utf8), so an insert without it fails with CONSTRAINT_007.',
     code: `insert sst::profiles [{ id: 3, bio: "no name given" }]`,
     expectsError: true,
   };
@@ -59,7 +59,7 @@ export const sstRequiredExample: CodeExample = {
 export const sstAutoIncrementExample: CodeExample = {
     id: 'sst-auto-increment',
     title: 'Auto-Increment',
-    code: `create table sst::tickets { id: int8 with { auto_increment }, title: utf8 };
+    code: `create table sst::tickets { id: int64 with { auto_increment }, title: utf8 };
 insert sst::tickets [{ title: "first" }, { title: "second" }];
 from sst::tickets sort { id: asc }`,
     expected: `id | title  | #rownum
@@ -84,7 +84,7 @@ from sst::tickets sort { id: asc }`,
 export const sstPrimaryKeyExample: CodeExample = {
     id: 'sst-primary-key',
     title: 'Declare a Primary Key',
-    code: `create table sst::seats { row_no: int4, seat_no: int4, holder: utf8 };
+    code: `create table sst::seats { row_no: int32, seat_no: int32, holder: utf8 };
 create primary key on sst::seats { row_no, seat_no };
 insert sst::seats [
   { row_no: 1, seat_no: 1, holder: "ada" },
@@ -108,7 +108,7 @@ export const sstRowSettingsExample: CodeExample = {
     title: 'Row Settings',
     code: `create table sst::sessions {
   token: utf8,
-  user_id: int4
+  user_id: int32
 } with { time: processing, row: { ttl: 30m } }`,
     expected: `id    | namespace | table    | created
 ------+-----------+----------+--------
@@ -118,7 +118,7 @@ export const sstRowSettingsExample: CodeExample = {
 export const sstIfNotExistsExample: CodeExample = {
     id: 'sst-if-not-exists',
     title: 'Idempotent Creation',
-    code: `create table if not exists sst::users { id: int4 }`,
+    code: `create table if not exists sst::users { id: int32 }`,
     expected: `id    | namespace | table | created
 ------+-----------+-------+--------
 16416 | sst       | users | false`,
@@ -128,15 +128,15 @@ export const sstDuplicateExample: CodeExample = {
     id: 'sst-duplicate',
     title: 'Creating an Existing Table Fails',
     description: 'Without the guard, a second create table on the same name fails with CA_003.',
-    code: `create table sst::users { id: int4 }`,
+    code: `create table sst::users { id: int32 }`,
     expectsError: true,
   };
 
 export const sstAddColumnExample: CodeExample = {
     id: 'sst-add-column',
     title: 'Add a Column to an Empty Table',
-    code: `create table sst::staging { id: int4, name: utf8 };
-alter table sst::staging add column email: Option(utf8);
+    code: `create table sst::staging { id: int32, name: utf8 };
+alter table sst::staging add column email: option(utf8);
 insert sst::staging [
   { id: 1, name: "ada", email: "ada@example.com" },
   { id: 2, name: "grace" }

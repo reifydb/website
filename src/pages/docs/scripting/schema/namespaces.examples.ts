@@ -13,7 +13,7 @@ export const snsCreateTableExample: CodeExample = {
     id: 'sns-create-table',
     title: 'Create a Table Inside the Namespace',
     code: `create table sns::users {
-  id: int4,
+  id: int32,
   name: utf8,
   active: bool
 }`,
@@ -53,7 +53,7 @@ export const snsNestedExample: CodeExample = {
 export const snsNestedTableExample: CodeExample = {
     id: 'sns-nested-table',
     title: 'Objects in a Nested Namespace Use the Full Path',
-    code: `create table sns::internal::audit { id: int4, action: utf8 };
+    code: `create table sns::internal::audit { id: int32, action: utf8 };
 insert sns::internal::audit [{ id: 1, action: "login" }];
 from sns::internal::audit`,
     expected: `id | action | #rownum
@@ -75,7 +75,7 @@ export const snsMissingNamespaceExample: CodeExample = {
     id: 'sns-missing-namespace',
     title: 'The Namespace Must Exist First',
     description: 'Creating an object in a namespace that does not exist fails with CA_002.',
-    code: `create table sns_ghost::events { id: int4 }`,
+    code: `create table sns_ghost::events { id: int32 }`,
     expectsError: true,
   };
 

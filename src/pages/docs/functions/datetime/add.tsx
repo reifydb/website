@@ -46,7 +46,7 @@ export function DatetimeAddPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Datetime representing the result of adding the duration to the datetime.</p>
+          <p className="text-text-secondary">Returns a datetime representing the result of adding the duration to the datetime.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

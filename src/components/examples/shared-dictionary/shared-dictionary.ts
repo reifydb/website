@@ -2,7 +2,7 @@ export const FLEET = ['pump-1', 'pump-2', 'valve-1', 'gate-1', 'fan-1', 'pump-3'
 export const START_DEVICES = 3;
 export const ALERT_CAPACITY = 5;
 
-export const NAMES_DDL = 'create dictionary fleet::names for utf8 as uint2';
+export const NAMES_DDL = 'create dictionary fleet::names for utf8 as uint16';
 
 export const DEVICES_DDL = `create table fleet::devices {
   name: utf8 with { dictionary: fleet::names },
@@ -12,7 +12,7 @@ export const DEVICES_DDL = `create table fleet::devices {
 export const READINGS_DDL = `create series fleet::readings {
   at: datetime,
   name: utf8 with { dictionary: fleet::names },
-  bar: float8
+  bar: float64
 } with { key: at }`;
 
 export const ALERTS_DDL = `create ringbuffer fleet::alerts {
@@ -22,7 +22,7 @@ export const ALERTS_DDL = `create ringbuffer fleet::alerts {
 } with { capacity: ${ALERT_CAPACITY} }`;
 
 export const COMMANDS_DDL = `create queue fleet::commands {
-  id: int4,
+  id: int32,
   name: utf8 with { dictionary: fleet::names },
   cmd: utf8
 } with { fifo: {} }`;

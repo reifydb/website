@@ -4,7 +4,7 @@ export const rqlVariablesLetExample: CodeExample = {
     id: 'rql-variables-let',
     title: 'Bind a Value Once, Use It in the Pipeline',
     code: `create namespace cf_var;
-create table cf_var::items { id: int4, name: utf8, stock: int4 };
+create table cf_var::items { id: int32, name: utf8, stock: int32 };
 insert cf_var::items [
   { id: 1, name: "bolt", stock: 120 },
   { id: 2, name: "nut", stock: 8 },
@@ -58,7 +58,7 @@ washer | 45    | 3`,
 export const rqlVariablesFrameFieldExample: CodeExample = {
     id: 'rql-variables-frame-field',
     title: 'Read a Field from a Single-Row Frame',
-    code: `create table cf_var::settings { low_stock: int4, audit: bool };
+    code: `create table cf_var::settings { low_stock: int32, audit: bool };
 insert cf_var::settings [{ low_stock: 50, audit: true }];
 let $cfg = from cf_var::settings;
 let $limit = $cfg.low_stock;

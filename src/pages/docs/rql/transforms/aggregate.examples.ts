@@ -4,7 +4,7 @@ export const aggregateWholeTableExample: CodeExample = {
     id: 'aggregate-whole-table',
     title: 'Collapse a Table to One Row',
     code: `create namespace tf_agg;
-create table tf_agg::orders { id: int4, customer: utf8, total: float8 };
+create table tf_agg::orders { id: int32, customer: utf8, total: float64 };
 insert tf_agg::orders [
   { id: 1, customer: "ada", total: 30.5 },
   { id: 2, customer: "bob", total: 12.0 },
@@ -39,7 +39,7 @@ cy       | 1      | 45      | 45`,
 export const aggregateByTwoExample: CodeExample = {
     id: 'aggregate-by-two',
     title: 'Group by Several Columns',
-    code: `create table tf_agg::sales { region: utf8, month: utf8, amount: float8 };
+    code: `create table tf_agg::sales { region: utf8, month: utf8, amount: float64 };
 insert tf_agg::sales [
   { region: "north", month: "jan", amount: 100.0 },
   { region: "north", month: "jan", amount: 50.0 },
@@ -75,7 +75,7 @@ ada      | 2      | 38.75`,
 export const aggregateNoneKeyExample: CodeExample = {
     id: 'aggregate-none-key',
     title: 'none Is a Group of Its Own',
-    code: `create table tf_agg::tickets { id: int4, assignee: Option(utf8), points: int4 };
+    code: `create table tf_agg::tickets { id: int32, assignee: option(utf8), points: int32 };
 insert tf_agg::tickets [
   { id: 1, assignee: "ada", points: 3 },
   { id: 2, points: 5 },
@@ -96,7 +96,7 @@ bob      | 1       | 8
 export const aggregateNoneValuesExample: CodeExample = {
     id: 'aggregate-none-values',
     title: 'Aggregates Skip none Inputs',
-    code: `create table tf_agg::items { id: int4, price: float8, qty: Option(int4) };
+    code: `create table tf_agg::items { id: int32, price: float64, qty: option(int32) };
 insert tf_agg::items [
   { id: 1, price: 2.5, qty: 4 },
   { id: 2, price: 10.0 },

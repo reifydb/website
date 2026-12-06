@@ -60,9 +60,9 @@ const listeners = `server::sqlite(config)
 const pinned = `use reifydb::{ConfigKey, Value};
 
 server::sqlite(config)
-    .with_config(ConfigKey::QueryBytes, Value::Uint8(4 * 1024 * 1024 * 1024))
+    .with_config(ConfigKey::QueryBytes, Value::Uint64(4 * 1024 * 1024 * 1024))
     .with_config(ConfigKey::MultiFlushInterval, Value::duration_seconds(1))
-    .with_config(ConfigKey::ThreadsCompute, Value::Uint2(8))`;
+    .with_config(ConfigKey::ThreadsCompute, Value::Uint16(8))`;
 
 export function ConfigurationPage() {
   return (

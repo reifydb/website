@@ -28,7 +28,7 @@ export function TimeNewPage() {
             </tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Time value constructed from the given hour, minute, and second components.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a time value constructed from the given hour, minute, and second components.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={timeNewExample.title} initialCode={timeNewExample.code} />

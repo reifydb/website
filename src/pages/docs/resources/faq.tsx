@@ -61,7 +61,7 @@ NOTES
           <CodeBlock
             language="text"
             code={`Error CAST_001
-  unsupported cast from Boolean to Date
+  unsupported cast from bool to date
 
 LOCATION
   line 1, column 12
@@ -70,13 +70,13 @@ RQL
   1 │ map { cast(true, date) }
     │            ~~~~
     │
-    │ cannot cast true of type Boolean to Date
+    │ cannot cast true of type bool to date
 
 HELP
   ensure the source and target types are compatible for casting
 
 NOTES
-  • supported casts include: numeric to numeric, string to temporal, boolean to numeric`}
+  • supported casts include: numeric to numeric, string to temporal, bool to numeric`}
           />
           <p className="text-text-secondary mt-4">
             The <code className="bg-[#efedfb] px-1.5 py-0.5 text-sm font-bold">LOCATION</code> /{' '}

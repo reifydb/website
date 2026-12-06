@@ -5,7 +5,7 @@ export const dmSequencesAutoIncrementExample: CodeExample = {
     title: 'Auto-Increment Assigns IDs at Insert',
     code: `create namespace dm_seq;
 create table dm_seq::tickets {
-  id: int8 with { auto_increment },
+  id: int64 with { auto_increment },
   title: utf8
 };
 insert dm_seq::tickets [{ title: "First" }, { title: "Second" }];
@@ -58,7 +58,7 @@ export const dmSequencesGapFailExample: CodeExample = {
     title: 'A Rolled-Back Insert Still Consumes a Value',
     description: 'The insert draws 102, then the cast fails and the whole request rolls back.',
     code: `insert dm_seq::tickets [{ title: "Lost" }];
-map { oops: cast("x", int4) }`,
+map { oops: cast("x", int32) }`,
     expectsError: true,
   };
 
@@ -102,7 +102,7 @@ export const dmSequencesNonAutoExample: CodeExample = {
 export const dmSequencesTypeRejectedExample: CodeExample = {
     id: 'dm-sequences-type-rejected',
     title: 'Auto-Increment Needs an Integer Column',
-    description: 'utf8 (and Option(int)) columns are rejected with CA_006.',
+    description: 'utf8 (and option(int)) columns are rejected with CA_006.',
     code: `create table dm_seq::bad { code: utf8 with { auto_increment } }`,
     expectsError: true,
   };
@@ -112,7 +112,7 @@ export const dmSequencesRingbufferExample: CodeExample = {
     title: 'Ring Buffers Do Not Draw from a Sequence',
     description: 'The declaration is accepted, but the first insert without an id fails with CONSTRAINT_007.',
     code: `create ringbuffer dm_seq::recent {
-  id: int4 with { auto_increment },
+  id: int32 with { auto_increment },
   note: utf8
 } with { capacity: 2 };
 insert dm_seq::recent [{ note: "no id" }]`,

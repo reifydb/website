@@ -124,7 +124,7 @@ export function PatchPage() {
             <Code>patch</Code> does not convert the new value to the column's declared
             type. The output column has whatever type the expression produced, even when
             it replaces a stored column of a different type. Here <Code>qty</Code> is
-            declared <Code>Option(int4)</Code> and leaves the operator as{' '}
+            declared <Code>option(int32)</Code> and leaves the operator as{' '}
             <Code>utf8</Code>, shown with{' '}
             <Link to="/docs/functions/meta/type" className="text-primary hover:text-primary-light font-medium transition-colors">meta::type</Link>{' '}
             once on the incoming row and once on the result:
@@ -143,7 +143,7 @@ export function PatchPage() {
               The current engine source casts a patched value to the stored column's
               declared type when the name matches a table column, so a newer engine
               than the playground runs would return <Code>qty</Code> as{' '}
-              <Code>int4</Code> here, or fail the cast where the value does not
+              <Code>int32</Code> here, or fail the cast where the value does not
               convert. Do not rely on the result type of a replaced column staying
               the expression's type.
             </Callout>

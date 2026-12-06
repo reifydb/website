@@ -6,7 +6,7 @@ export const conceptsTtlDeclareExample: CodeExample = {
     code: `create namespace cpt_ttl;
 create table cpt_ttl::sessions {
   token: utf8,
-  user_id: int4
+  user_id: int32
 } with { time: processing, row: { ttl: 30m } };
 insert cpt_ttl::sessions [
   { token: "a1", user_id: 1 },
@@ -33,7 +33,7 @@ export const conceptsTtlNoAnchorExample: CodeExample = {
     title: 'There Is No Per-Row Anchor Column',
     description: 'TTL is anchored to the last write, not to a column you pick; the engine rejects an on clause.',
     code: `create table cpt_ttl::events {
-  id: int4
+  id: int32
 } with { time: processing, row: { ttl: 1h, on: created_at } }`,
     expectsError: true,
   };
@@ -41,9 +41,9 @@ export const conceptsTtlNoAnchorExample: CodeExample = {
 export const conceptsTtlViewExample: CodeExample = {
     id: 'concepts-ttl-view',
     title: 'A View Carries Its Own Row TTL',
-    code: `create table cpt_ttl::orders { id: int4, total: float8 };
+    code: `create table cpt_ttl::orders { id: int32, total: float64 };
 create deferred view cpt_ttl::revenue {
-  total: float8
+  total: float64
 } with { row: { ttl: 30d } } as {
   from cpt_ttl::orders
   aggregate { total: math::sum(total) } by {}
@@ -55,7 +55,7 @@ export const conceptsTtlMemoryOnlyExample: CodeExample = {
     title: 'Memory-Only Rows with persistent: false',
     code: `create table cpt_ttl::rate_limits {
   key: utf8,
-  count: int4
+  count: int32
 } with { time: processing, row: { ttl: 1m, persistent: false } };
 insert cpt_ttl::rate_limits [{ key: "ip:10.0.0.1", count: 1 }];
 from cpt_ttl::rate_limits`,
@@ -69,7 +69,7 @@ export const conceptsTtlPersistentRequiresTtlExample: CodeExample = {
     title: 'Non-Persistent Rows Must Have a TTL',
     description: 'Rows that never reach disk have to expire; the engine refuses persistent: false without a ttl.',
     code: `create table cpt_ttl::broken {
-  id: int4
+  id: int32
 } with { row: { persistent: false } }`,
     expectsError: true,
   };
@@ -78,7 +78,7 @@ export const conceptsTtlRingbufferExample: CodeExample = {
     id: 'concepts-ttl-ringbuffer',
     title: 'Bound by Count and by Age at Once',
     code: `create ringbuffer cpt_ttl::recent_errors {
-  id: int4,
+  id: int32,
   message: utf8
 } with { capacity: 1000, time: processing, row: { ttl: 1d } };
 insert cpt_ttl::recent_errors [{ id: 1, message: "timeout" }];

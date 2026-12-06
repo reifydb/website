@@ -46,7 +46,7 @@ export function MatchPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Searched match</h2>
           <p className="text-text-secondary mb-4">
-            Leave out the subject and each arm becomes a boolean condition of its own.
+            Leave out the subject and each arm becomes a bool condition of its own.
             Arms are tried in order and the first true one wins, so put the narrowest
             condition first - here <Code>245</Code> is greater than both 200 and 100,
             and gets <Code>large</Code> because that arm comes first:
@@ -81,7 +81,7 @@ export function MatchPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">match in filter and extend</h2>
           <p className="text-text-secondary mb-4">
-            A <Code>match</Code> whose arms return booleans is a predicate, so it can be
+            A <Code>match</Code> whose arms return bool values is a predicate, so it can be
             the whole <Code>filter</Code> condition - a readable way to write an
             allow-list:
           </p>

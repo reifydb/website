@@ -4,8 +4,8 @@ export const svoCreateExample: CodeExample = {
     id: 'svo-create',
     title: 'Create a View',
     code: `create namespace svo;
-create table svo::orders { id: int4, customer: utf8, total: int8, status: utf8 };
-create view svo::open_orders { id: int4, customer: utf8, total: int8 } as {
+create table svo::orders { id: int32, customer: utf8, total: int64, status: utf8 };
+create view svo::open_orders { id: int32, customer: utf8, total: int64 } as {
   from svo::orders
   filter { status == "open" }
   map { id, customer, total }
@@ -41,7 +41,7 @@ export const svoReadExample: CodeExample = {
 export const svoDeferredExample: CodeExample = {
     id: 'svo-deferred',
     title: 'A Deferred View over Rows That Already Exist',
-    code: `create deferred view svo::open_deferred { id: int4, total: int8 } as {
+    code: `create deferred view svo::open_deferred { id: int32, total: int64 } as {
   from svo::orders
   filter { status == "open" }
   map { id, total }
@@ -64,7 +64,7 @@ export const svoDeferredReadExample: CodeExample = {
 export const svoTransactionalExample: CodeExample = {
     id: 'svo-transactional',
     title: 'A Transactional View over the Same Rows',
-    code: `create transactional view svo::open_tx { id: int4, total: int8 } as {
+    code: `create transactional view svo::open_tx { id: int32, total: int64 } as {
   from svo::orders
   filter { status == "open" }
   map { id, total }
@@ -96,7 +96,7 @@ export const svoSortLastExample: CodeExample = {
     id: 'svo-sort-last',
     title: 'sort Must Be the Last Operator',
     description: 'A sort followed by another operator is rejected with FLOW_012.',
-    code: `create view svo::by_total { id: int4, total: int8 } as {
+    code: `create view svo::by_total { id: int32, total: int64 } as {
   from svo::orders
   sort { total: desc }
   map { id, total }

@@ -95,7 +95,7 @@ export function RqlControlFlowClosuresPage() {
           </p>
           <ExecutableSnippet title={cfClosuresUdfEarlyReturn.title} initialCode={cfClosuresUdfEarlyReturn.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            A udf returning a boolean works as a reusable predicate:
+            A udf returning a bool works as a reusable predicate:
           </p>
           <ExecutableSnippet title={cfClosuresUdfFilter.title} initialCode={cfClosuresUdfFilter.code} />
           <p className="text-text-secondary mt-4 mb-4">

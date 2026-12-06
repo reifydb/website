@@ -16,9 +16,9 @@ export function WorkingWithNonePage() {
           <h1 className="text-[clamp(26px,3.4vw,40px)] font-normal leading-[1.08] tracking-[-0.03em] mb-4">Working with none</h1>
           <p className="text-[clamp(16px,1.6vw,18.5px)] leading-[1.65] text-text-muted">
             ReifyDB has no NULL. The missing value is <Code>none</Code>, it is typed - a
-            missing <Code>int4</Code> is still an <Code>int4</Code> - and it only exists
+            missing <Code>int32</Code> is still an <Code>int32</Code> - and it only exists
             where the schema says it may. Columns are required by default; a column that
-            can be missing is declared as <Code>Option(type)</Code>. This page covers
+            can be missing is declared as <Code>option(type)</Code>. This page covers
             where <Code>none</Code> comes from, how it moves through expressions,
             filters, joins, and aggregates, and how to test for it and replace it.
           </p>
@@ -33,7 +33,7 @@ export function WorkingWithNonePage() {
           </p>
           <ExecutableSnippet title={conceptsNoneOptionalColumns.title} initialCode={conceptsNoneOptionalColumns.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            Every non-<Code>Option</Code> column rejects <Code>none</Code> at write time.
+            Every non-<Code>option</Code> column rejects <Code>none</Code> at write time.
             There is no "forgot the NOT NULL constraint" failure mode - required is the
             default, and a missing value in a required column is an error
             (<Code>CONSTRAINT_007</Code>) that rolls back the whole request:

@@ -79,7 +79,7 @@ export function DeferredViewsPage() {
             application code. The joined side's columns flatten to{' '}
             <Code>alias_column</Code> - <Code>as d</Code> makes the department name{' '}
             <Code>d_name</Code> - and a <Code>left join</Code> column must be declared{' '}
-            <Code>Option(type)</Code> because unmatched rows carry <Code>none</Code>:
+            <Code>option(type)</Code> because unmatched rows carry <Code>none</Code>:
           </p>
           <ExecutableSnippet title={svdJoin.title} initialCode={svdJoin.code} />
           <ExecutableSnippet title={svdJoinRead.title} initialCode={svdJoinRead.code} />

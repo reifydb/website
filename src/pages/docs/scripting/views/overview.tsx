@@ -109,7 +109,7 @@ as { pipeline }`}
             Second, the declared columns are the contract. Name every column the
             pipeline produces, and declare a column the pipeline can leave empty (the
             right side of a <Code>left join</Code>, for example) as{' '}
-            <Code>Option(type)</Code>. The engine does not check the declared types
+            <Code>option(type)</Code>. The engine does not check the declared types
             against the pipeline at creation time, so a wrong type is not caught until
             rows flow.
           </p>

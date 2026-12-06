@@ -4,7 +4,7 @@ export const refConsOptionalExample: CodeExample = {
     id: 'ref-cons-optional',
     title: 'Required and Optional Columns',
     code: `create namespace ref_cons;
-create table ref_cons::items { id: int4, name: utf8, qty: Option(int4) };
+create table ref_cons::items { id: int32, name: utf8, qty: option(int32) };
 insert ref_cons::items [
   { id: 1, name: "bolt", qty: 40 },
   { id: 2, name: "nut", qty: none },
@@ -21,7 +21,7 @@ from ref_cons::items sort { id: asc }`,
 export const refConsNoneRejectedExample: CodeExample = {
     id: 'ref-cons-none-rejected',
     title: 'none Cannot Enter a Required Column',
-    description: 'name is utf8, not Option(utf8); an explicit none fails with CONSTRAINT_007, exactly like leaving the field out.',
+    description: 'name is utf8, not option(utf8); an explicit none fails with CONSTRAINT_007, exactly like leaving the field out.',
     code: `insert ref_cons::items [{ id: 4, name: none }]`,
     expectsError: true,
   };
@@ -37,7 +37,7 @@ export const refConsUpdateNoneRejectedExample: CodeExample = {
 export const refConsTypeMismatchExample: CodeExample = {
     id: 'ref-cons-type-mismatch',
     title: 'A Value That Cannot Become the Column Type',
-    description: '"four" has no int4 reading, so the insert fails with CAST_002.',
+    description: '"four" has no int32 reading, so the insert fails with CAST_002.',
     code: `insert ref_cons::items [{ id: "four", name: "gear" }]`,
     expectsError: true,
   };
@@ -62,7 +62,7 @@ from ref_cons::items sort { id: asc }`,
 export const refConsRangeExample: CodeExample = {
     id: 'ref-cons-range',
     title: 'A Value Inside the Type Range',
-    code: `create table ref_cons::readings { id: int4, level: int1 };
+    code: `create table ref_cons::readings { id: int32, level: int8 };
 insert ref_cons::readings [{ id: 1, level: 127 }]`,
     expected: `namespace | table    | inserted
 ----------+----------+---------
@@ -72,7 +72,7 @@ ref_cons  | readings | 1`,
 export const refConsRangeExceededExample: CodeExample = {
     id: 'ref-cons-range-exceeded',
     title: 'A Value Outside the Type Range',
-    description: 'int1 holds -128 to 127; 300 fails with NUMBER_002.',
+    description: 'int8 holds -128 to 127; 300 fails with NUMBER_002.',
     code: `insert ref_cons::readings [{ id: 2, level: 300 }]`,
     expectsError: true,
   };
@@ -99,7 +99,7 @@ export const refConsMaxLengthExceededExample: CodeExample = {
 export const refConsKeyOptionalExample: CodeExample = {
     id: 'ref-cons-key-optional',
     title: 'A Key Column Cannot Be Optional',
-    code: `create table ref_cons::slots { id: Option(int4), label: utf8 };
+    code: `create table ref_cons::slots { id: option(int32), label: utf8 };
 create primary key on ref_cons::slots { id };
 insert ref_cons::slots [{ label: "unassigned" }]`,
     expectsError: true,
@@ -108,7 +108,7 @@ insert ref_cons::slots [{ label: "unassigned" }]`,
 export const refConsKeyFreedExample: CodeExample = {
     id: 'ref-cons-key-freed',
     title: 'A Deleted Row Frees Its Key',
-    code: `create table ref_cons::seats { seat_no: int4, holder: utf8 };
+    code: `create table ref_cons::seats { seat_no: int32, holder: utf8 };
 create primary key on ref_cons::seats { seat_no };
 insert ref_cons::seats [{ seat_no: 1, holder: "ada" }];
 delete ref_cons::seats filter { seat_no == 1 };
@@ -132,7 +132,7 @@ export const refConsKeyCatalogExample: CodeExample = {
 export const refConsSaturationNoneExample: CodeExample = {
     id: 'ref-cons-saturation-none',
     title: 'saturation: none Turns Overflow into none',
-    code: `create table ref_cons::sensors { id: int4, level: Option(int1) };
+    code: `create table ref_cons::sensors { id: int32, level: option(int8) };
 create column property on ref_cons::sensors::level { saturation: none };
 insert ref_cons::sensors [{ id: 1, level: 300 }, { id: 2, level: 5 }];
 from ref_cons::sensors sort { id: asc }`,
@@ -145,8 +145,8 @@ from ref_cons::sensors sort { id: asc }`,
 export const refConsSaturationRequiresOptionExample: CodeExample = {
     id: 'ref-cons-saturation-requires-option',
     title: 'The Column Must Be Able to Hold none',
-    description: 'level is a plain int1, so the none produced by the policy is rejected with CONSTRAINT_007.',
-    code: `create table ref_cons::gauges { id: int4, level: int1 };
+    description: 'level is a plain int8, so the none produced by the policy is rejected with CONSTRAINT_007.',
+    code: `create table ref_cons::gauges { id: int32, level: int8 };
 create column property on ref_cons::gauges::level { saturation: none };
 insert ref_cons::gauges [{ id: 1, level: 300 }]`,
     expectsError: true,
@@ -165,14 +165,14 @@ export const refConsUnknownPropertyExample: CodeExample = {
     id: 'ref-cons-unknown-property',
     title: 'unique Is Not a Column Property',
     description: 'The parser lists the accepted names in the AST_011 error: auto_increment, dictionary, saturation, default.',
-    code: `create table ref_cons::bad { id: int4 with { unique } }`,
+    code: `create table ref_cons::bad { id: int32 with { unique } }`,
     expectsError: true,
   };
 
 export const refConsDefaultRejectedExample: CodeExample = {
     id: 'ref-cons-default-rejected',
     title: 'default Is Rejected at Creation',
-    code: `create table ref_cons::orders { id: int4, qty: int4 with { default: 1 } }`,
+    code: `create table ref_cons::orders { id: int32, qty: int32 with { default: 1 } }`,
     expectsError: true,
   };
 

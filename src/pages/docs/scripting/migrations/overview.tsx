@@ -161,7 +161,7 @@ export function MigrationsOverviewPage() {
     .with_migrations(vec![
         Migration::new("001_namespace", vec!["create namespace shop"]),
         Migration::new("002_products", vec![
-            "create table shop::products { id: int4, name: utf8 }",
+            "create table shop::products { id: int32, name: utf8 }",
         ]),
     ])
     .build()?;`} />
@@ -171,7 +171,7 @@ export function MigrationsOverviewPage() {
             <Code>create migration</Code> statement, in alphabetical filename order:
           </p>
           <RqlCodeBlock code={`create migration '002_create_table' {
-    create table app_rb::items { id: int4 }
+    create table app_rb::items { id: int32 }
 } rollback {
     drop table app_rb::items
 };`} />

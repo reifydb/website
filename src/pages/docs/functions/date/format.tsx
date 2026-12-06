@@ -47,7 +47,7 @@ export function DateFormatPage() {
                 </tr>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>format_string</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">Format string using strftime syntax (e.g., "%Y-%m-%d")</td>
                 </tr>
               </tbody>

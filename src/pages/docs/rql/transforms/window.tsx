@@ -6,45 +6,45 @@ function Code({ children }: { children: React.ReactNode }) {
   return <code className="bg-[#efedfb] px-1.5 py-0.5 text-xs font-bold">{children}</code>;
 }
 
-const tumblingDuration = `create deferred view shop::sales_per_5s { total: int8 } as {
+const tumblingDuration = `create deferred view shop::sales_per_5s { total: int64 } as {
   from shop::events
   window tumbling { total: math::sum(value) } with { duration: 5s }
 }`;
 
-const tumblingCount = `create deferred view shop::every_three { total: int8 } as {
+const tumblingCount = `create deferred view shop::every_three { total: int64 } as {
   from shop::events
   window tumbling { total: math::count(id) } with { count: 3 }
 }`;
 
-const sliding = `create deferred view shop::rolling_10s { total: int8 } as {
+const sliding = `create deferred view shop::rolling_10s { total: int64 } as {
   from shop::events
   window sliding { total: math::sum(value) } with { duration: 10s, slide: 5s }
 }`;
 
-const session = `create deferred view shop::bursts { total: int8 } as {
+const session = `create deferred view shop::bursts { total: int64 } as {
   from shop::events
   window session { total: math::count(id) } with { gap: 5s }
 }`;
 
-const rolling = `create deferred view shop::last_5s { total: int8 } as {
+const rolling = `create deferred view shop::last_5s { total: int64 } as {
   from shop::events
   window rolling { total: math::sum(value) } with { duration: 5s }
 }`;
 
-const grouped = `create deferred view shop::sales_by_category { category: utf8, total: int8 } as {
+const grouped = `create deferred view shop::sales_by_category { category: utf8, total: int64 } as {
   from shop::events
   window tumbling { total: math::sum(value) } with { duration: 5s } by { category }
 }`;
 
-const eventTime = `create table shop::events { id: int4, category: utf8, value: int4, ts: datetime }
+const eventTime = `create table shop::events { id: int32, category: utf8, value: int32, ts: datetime }
   with { time: event(ts) };
 
-create deferred view shop::sales_per_5s { total: int8 } as {
+create deferred view shop::sales_per_5s { total: int64 } as {
   from shop::events
   window tumbling { total: math::sum(value) } with { duration: 5s, lateness: 2s }
 }`;
 
-const rejected = `create deferred view shop::bad { x: int4 } as {
+const rejected = `create deferred view shop::bad { x: int32 } as {
   from shop::events
   window tumbling { x: id } with { count: 3 }
 }`;
@@ -249,7 +249,7 @@ export function WindowPage() {
             </table>
           </div>
           <p className="text-text-secondary mb-4">
-            Duration values are bare literals here (<Code>5s</Code>, <Code>500ms</Code>,{' '}
+            duration values are bare literals here (<Code>5s</Code>, <Code>500ms</Code>,{' '}
             <Code>1m</Code>). A window sized with neither <Code>duration</Code> nor{' '}
             <Code>count</Code> is rejected.
           </p>

@@ -19,7 +19,7 @@ map {
 
 export const opDivisionExample: CodeExample = {
     id: 'operators-division',
-    title: 'Integer Division Truncates, Decimal Division Does Not',
+    title: 'Integer Division Truncates, decimal Division Does Not',
     code: `map {
   int_div: 7 / 2,
   neg_div: -7 / 2,
@@ -60,15 +60,15 @@ export const opPromotionExample: CodeExample = {
     id: 'operators-promotion',
     title: 'Arithmetic Widens the Result Type',
     code: `map {
-  sum: cast(127, int1) + cast(1, int1),
-  sum_type: meta::type(cast(127, int1) + cast(1, int1)),
+  sum: cast(127, int8) + cast(1, int8),
+  sum_type: meta::type(cast(127, int8) + cast(1, int8)),
   big: 2147483647 + 1,
   big_type: meta::type(2147483647 + 1),
   dec_type: meta::type(7 / 2.0)
 }`,
     expected: `sum | sum_type | big        | big_type | dec_type
 ----+----------+------------+----------+---------------
-128 | Int2     | 2147483648 | Int8     | Decimal(10, 6)`,
+128 | int16     | 2147483648 | int64     | decimal(10, 6)`,
   };
 
 export const opComparisonExample: CodeExample = {
@@ -94,7 +94,7 @@ export const opCompareTypesExample: CodeExample = {
     code: `map {
   int_dec: 2 == 2.0,
   int_dec2: 1 == 1.5,
-  sizes: cast(1, int4) == cast(1, int8),
+  sizes: cast(1, int32) == cast(1, int64),
   text: "abc" < "abd",
   dates: @2024-01-01 < @2024-06-01,
   times: @14:30:00 < @15:00:00,

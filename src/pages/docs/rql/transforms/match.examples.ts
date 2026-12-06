@@ -4,7 +4,7 @@ export const matchValueExample: CodeExample = {
     id: 'match-value',
     title: 'Match a Column Against Values',
     code: `create namespace tf_match;
-create table tf_match::orders { id: int4, region: utf8, total: int4, status: utf8 };
+create table tf_match::orders { id: int32, region: utf8, total: int32, status: utf8 };
 insert tf_match::orders [
   { id: 1, region: "North", total: 150, status: "paid" },
   { id: 2, region: "South", total: 80, status: "pending" },
@@ -79,7 +79,7 @@ map {
 
 export const matchInFilterExample: CodeExample = {
     id: 'match-in-filter',
-    title: 'A Boolean Match Inside filter',
+    title: 'A bool Match Inside filter',
     code: `from tf_match::orders
 filter { match status { "paid" => true, "pending" => true, else => false } }
 map { id, status }`,
@@ -106,7 +106,7 @@ map { id, total, size }`,
 export const matchNoneSubjectExample: CodeExample = {
     id: 'match-none-subject',
     title: 'A none Subject Never Matches a Value Arm',
-    code: `create table tf_match::signups { id: int4, referrer: Option(utf8) };
+    code: `create table tf_match::signups { id: int32, referrer: option(utf8) };
 insert tf_match::signups [
   { id: 1, referrer: "ads" },
   { id: 2 }

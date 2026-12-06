@@ -95,7 +95,7 @@ export function RqlForSqlUsersPage() {
           <p className="text-text-secondary mt-4 mb-4">
             Unlike SQL, the test for it is an ordinary function, not special syntax
             (<Code>IS NULL</Code>). And <Code>none</Code> is typed: a missing{' '}
-            <Code>int4</Code> still participates in type checking as an <Code>int4</Code>:
+            <Code>int32</Code> still participates in type checking as an <Code>int32</Code>:
           </p>
           <ExecutableSnippet title={rqlsqlIsNone.title} initialCode={rqlsqlIsNone.code} />
         </section>

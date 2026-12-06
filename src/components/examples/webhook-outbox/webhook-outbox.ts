@@ -6,10 +6,10 @@ export const QUEUE = 'hooks::outbox';
 export const EVENTS = ['order.paid', 'order.shipped', 'order.refunded'];
 export const URLS = ['shop.reifydb.com', 'crm.reifydb.com', 'mail.reifydb.com'];
 
-export const OUTBOX_DDL = `create queue ${QUEUE} { id: int4, event: utf8, url: utf8 }
+export const OUTBOX_DDL = `create queue ${QUEUE} { id: int32, event: utf8, url: utf8 }
 with { fifo: {}, retry: { attempts: ${ATTEMPTS}, backoff: ${BACKOFF_MS / 1000}s } }`;
 
-export const ORDERS_DDL = 'create table hooks::orders { id: int4, event: utf8 }';
+export const ORDERS_DDL = 'create table hooks::orders { id: int32, event: utf8 }';
 
 export const SETUP = ['create namespace hooks', ORDERS_DDL, OUTBOX_DDL].join(';\n');
 

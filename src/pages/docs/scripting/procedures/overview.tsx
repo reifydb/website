@@ -56,7 +56,7 @@ export function ProceduresOverviewPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Parameters</h2>
           <p className="text-text-secondary mb-4">
-            Parameters are declared as a typed record, <Code>{'{'} id: int4, name: utf8 {'}'}</Code>,
+            Parameters are declared as a typed record, <Code>{'{'} id: int32, name: utf8 {'}'}</Code>,
             and the body reads each one as a <Code>$</Code>-prefixed variable. A call
             passes arguments in the same order, in parentheses:
           </p>
@@ -68,7 +68,7 @@ export function ProceduresOverviewPage() {
           </p>
           <ExecutableSnippet title={spOvArguments.title} initialCode={spOvArguments.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            A parameter declared <Code>Option(type)</Code> accepts <Code>none</Code>{' '}
+            A parameter declared <Code>option(type)</Code> accepts <Code>none</Code>{' '}
             as well as a value, the same way an optional column does:
           </p>
           <ExecutableSnippet title={spOvOptionParam.title} initialCode={spOvOptionParam.code} />

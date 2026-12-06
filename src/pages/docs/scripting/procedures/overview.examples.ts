@@ -17,8 +17,8 @@ export const scriptingProcedureParamsExample: CodeExample = {
     id: 'scripting-procedure-params',
     title: 'Procedure Parameters',
     code: `CREATE NAMESPACE pr_p;
-CREATE TABLE pr_p::users { id: int4, name: utf8 };
-CREATE PROCEDURE pr_p::add_user { id: int4, name: utf8 } AS {
+CREATE TABLE pr_p::users { id: int32, name: utf8 };
+CREATE PROCEDURE pr_p::add_user { id: int32, name: utf8 } AS {
   INSERT pr_p::users [{ id: $id, name: $name }]
 };
 CALL pr_p::add_user(1, 'Alice');
@@ -35,8 +35,8 @@ export const spOvArgumentsExample: CodeExample = {
     id: 'sp-ov-arguments',
     title: 'Arguments Are Expressions',
     code: `create namespace sp_ov;
-create table sp_ov::log { note: utf8, level: int4 };
-create procedure sp_ov::log_at { note: utf8, level: int4 } as {
+create table sp_ov::log { note: utf8, level: int32 };
+create procedure sp_ov::log_at { note: utf8, level: int32 } as {
   insert sp_ov::log [{ note: $note, level: $level }]
 };
 let $base = 10;
@@ -52,7 +52,7 @@ ready | 15    | 2`,
 export const spOvOptionParamExample: CodeExample = {
     id: 'sp-ov-option-param',
     title: 'Optional Parameters Accept none',
-    code: `create procedure sp_ov::greet { name: Option(utf8) } as {
+    code: `create procedure sp_ov::greet { name: option(utf8) } as {
   map { name: $name }
 };
 call sp_ov::greet(none)`,
@@ -64,7 +64,7 @@ call sp_ov::greet(none)`,
 export const spOvLastStatementExample: CodeExample = {
     id: 'sp-ov-last-statement',
     title: 'A Call Returns the Last Statement\'s Result',
-    code: `create procedure sp_ov::recent { min_level: int4 } as {
+    code: `create procedure sp_ov::recent { min_level: int32 } as {
   from sp_ov::log filter { level >= $min_level } sort { level: desc }
 };
 call sp_ov::recent(12)`,
@@ -133,7 +133,7 @@ bad_batch | true`,
 export const spOvBadBatchCallExample: CodeExample = {
     id: 'sp-ov-bad-batch-call',
     title: 'A Failure Anywhere in the Body Fails the Call',
-    description: 'The second insert cannot cast "high" to int4 (CAST_002); the call fails and rolls back.',
+    description: 'The second insert cannot cast "high" to int32 (CAST_002); the call fails and rolls back.',
     code: `call sp_ov::bad_batch()`,
     expectsError: true,
   };

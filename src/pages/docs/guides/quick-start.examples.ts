@@ -4,13 +4,13 @@ export const quickstartCreateTableExample: CodeExample = {
     id: 'quickstart-create-table',
     title: 'Create a Table',
     code: `create namespace shop;
-create table shop::orders { id: int4, item: utf8, amount: float8, status: utf8 }`,
+create table shop::orders { id: int32, item: utf8, amount: float64, status: utf8 }`,
   };
 
 export const quickstartCreateViewExample: CodeExample = {
     id: 'quickstart-create-view',
     title: 'Create a Transactional View',
-    code: `create transactional view shop::open_orders { id: int4, item: utf8, amount: float8 } as {
+    code: `create transactional view shop::open_orders { id: int32, item: utf8, amount: float64 } as {
   from shop::orders
   filter { status == "open" }
   map { id, item, amount }

@@ -10,7 +10,7 @@ describe('scripting/storage/queues examples', () => {
 
   beforeAll(async () => {
     db = await createTestDB();
-    supported = executeExample(db, 'create namespace st_queue_gate; create queue st_queue_gate::probe { id: int4 } with { fifo: {} }').success;
+    supported = executeExample(db, 'create namespace st_queue_gate; create queue st_queue_gate::probe { id: int32 } with { fifo: {} }').success;
   });
 
   it.for(scriptingStorageQueuesExamples)('$id - $title', (example, ctx) => {

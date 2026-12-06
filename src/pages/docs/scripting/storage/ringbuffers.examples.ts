@@ -5,7 +5,7 @@ export const scriptingCreateRingbufferExample: CodeExample = {
     title: 'Create a Ringbuffer',
     code: `create namespace st_rb;
 create ringbuffer st_rb::logs {
-  id: int4,
+  id: int32,
   level: utf8,
   msg: utf8
 } with { capacity: 3 }`,
@@ -18,7 +18,7 @@ export const scriptingRbCapacityRequiredExample: CodeExample = {
     id: 'scripting-rb-capacity-required',
     title: 'Capacity Is Required',
     description: 'A ringbuffer without a capacity is rejected at parse time.',
-    code: `create ringbuffer st_rb::nocap { id: int4 } with { }`,
+    code: `create ringbuffer st_rb::nocap { id: int32 } with { }`,
     expectsError: true,
   };
 
@@ -53,7 +53,7 @@ from st_rb::logs`,
 export const scriptingRbTableOrderExample: CodeExample = {
     id: 'scripting-rb-table-order',
     title: 'Tables Scan Latest-First, Ringbuffers Do Not',
-    code: `create table st_rb::audit { id: int4, action: utf8 };
+    code: `create table st_rb::audit { id: int32, action: utf8 };
 insert st_rb::audit [
   { id: 1, action: "created" },
   { id: 2, action: "updated" },
@@ -111,9 +111,9 @@ from st_rb::logs`,
 export const scriptingRbViewSetupExample: CodeExample = {
     id: 'scripting-rb-view-setup',
     title: 'A Deferred View Backed by a Ringbuffer',
-    code: `create table st_rb::events { id: int4, action: utf8 };
+    code: `create table st_rb::events { id: int32, action: utf8 };
 create deferred ringbuffer view st_rb::recent_events {
-  id: int4,
+  id: int32,
   action: utf8
 } with { capacity: 2 } as {
   from st_rb::events

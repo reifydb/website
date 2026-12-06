@@ -5,9 +5,9 @@ export const dtScalarExample: CodeExample = {
     title: 'Numbers, Text, and Booleans',
     code: `create namespace cpt_dt;
 create table cpt_dt::items {
-  id: int4,
-  qty: uint2,
-  price: float8,
+  id: int32,
+  qty: uint16,
+  price: float64,
   exact: decimal,
   name: utf8,
   ok: bool
@@ -49,7 +49,7 @@ insert cpt_dt::assets [
 from cpt_dt::assets map { ref, raw, ref_type: meta::type(ref) }`,
     expected: `ref                                  | raw          | ref_type | #rownum
 -------------------------------------+--------------+----------+--------
-550e8400-e29b-41d4-a716-446655440000 | 0x48656c6c6f | Uuid4    | 1`,
+550e8400-e29b-41d4-a716-446655440000 | 0x48656c6c6f | uuid4    | 1`,
   };
 
 export const dtLiteralTypesExample: CodeExample = {
@@ -67,14 +67,14 @@ export const dtLiteralTypesExample: CodeExample = {
 }`,
     expected: `small | million | big  | fraction      | text | flag    | day  | missing
 ------+---------+------+---------------+------+---------+------+------------
-Int1  | Int4    | Int8 | Decimal(2, 1) | Utf8 | Boolean | Date | Option(Any)`,
+int8  | int32    | int64 | decimal(2, 1) | utf8 | bool | date | option(any)`,
   };
 
 export const dtRangeErrorExample: CodeExample = {
     id: 'dt-range-error',
     title: 'A Value Outside the Column Range Is Rejected',
-    description: 'int1 holds -128 to 127. The insert fails with NUMBER_002 and the whole request rolls back, table included.',
-    code: `create table cpt_dt::tiny { v: int1 };
+    description: 'int8 holds -128 to 127. The insert fails with NUMBER_002 and the whole request rolls back, table included.',
+    code: `create table cpt_dt::tiny { v: int8 };
 insert cpt_dt::tiny [{ v: 128 }]`,
     expectsError: true,
   };
@@ -82,7 +82,7 @@ insert cpt_dt::tiny [{ v: 128 }]`,
 export const dtBigIntExample: CodeExample = {
     id: 'dt-big-int',
     title: 'The Widest Fixed Sizes',
-    code: `create table cpt_dt::wide { v: int16, w: uint16 };
+    code: `create table cpt_dt::wide { v: int128, w: uint128 };
 insert cpt_dt::wide [
   {
     v: -170_141_183_460_469_231_731_687_303_715_884_105_728,
@@ -99,37 +99,37 @@ export const dtWideningExample: CodeExample = {
     id: 'dt-widening',
     title: 'Arithmetic Widens the Result Type',
     code: `map {
-  sum: cast(127, int1) + cast(1, int1),
-  sum_type: meta::type(cast(127, int1) + cast(1, int1)),
-  int4_int4: meta::type(cast(1, int4) + cast(1, int4)),
-  int4_int8: meta::type(cast(1, int4) + cast(1, int8)),
-  uint4_int4: meta::type(cast(1, uint4) + cast(1, int4)),
-  int4_float4: meta::type(cast(1, int4) + cast(1.5, float4)),
-  int4_decimal: meta::type(cast(1, int4) + 1.5)
+  sum: cast(127, int8) + cast(1, int8),
+  sum_type: meta::type(cast(127, int8) + cast(1, int8)),
+  int4_int4: meta::type(cast(1, int32) + cast(1, int32)),
+  int4_int8: meta::type(cast(1, int32) + cast(1, int64)),
+  uint4_int4: meta::type(cast(1, uint32) + cast(1, int32)),
+  int4_float4: meta::type(cast(1, int32) + cast(1.5, float32)),
+  int4_decimal: meta::type(cast(1, int32) + 1.5)
 }`,
     expected: `sum | sum_type | int4_int4 | int4_int8 | uint4_int4 | int4_float4 | int4_decimal
 ----+----------+-----------+-----------+------------+-------------+---------------
-128 | Int2     | Int8      | Int16     | Int8       | Float8      | Decimal(12, 1)`,
+128 | int16     | int64      | int128     | int64       | float64      | decimal(12, 1)`,
   };
 
 export const dtFloatDecimalExample: CodeExample = {
     id: 'dt-float-decimal',
-    title: 'Decimal Is Exact, float4 Is Not',
+    title: 'Decimal Is Exact, float32 Is Not',
     code: `map {
   exact: 0.1 + 0.2,
   exact_type: meta::type(0.1 + 0.2),
-  f4_doubled: cast(19.99, float4) * 2,
-  f8_doubled: cast(19.99, float8) * 2
+  f4_doubled: cast(19.99, float32) * 2,
+  f8_doubled: cast(19.99, float64) * 2
 }`,
     expected: `exact | exact_type    | f4_doubled       | f8_doubled
 ------+---------------+------------------+-----------
-0.3   | Decimal(2, 1) | 39.9799995422363 | 39.98`,
+0.3   | decimal(2, 1) | 39.9799995422363 | 39.98`,
   };
 
 export const dtInsertCoercionExample: CodeExample = {
     id: 'dt-insert-coercion',
     title: 'Inserts Convert Values to the Column Type',
-    code: `create table cpt_dt::coerce { n: int4, s: utf8 };
+    code: `create table cpt_dt::coerce { n: int32, s: utf8 };
 insert cpt_dt::coerce [
   { n: "7", s: 42 },
   { n: 2.9, s: "x" }
@@ -148,7 +148,7 @@ export const dtCastExample: CodeExample = {
   day: cast("2024-03-15", date),
   tod: cast("14:30:00", time),
   span: cast("P10D", duration),
-  truncated: cast(3.7, int4),
+  truncated: cast(3.7, int32),
   from_text: cast("true", bool),
   from_number: cast(1, bool)
 }`,
@@ -161,20 +161,20 @@ export const dtCastErrorExample: CodeExample = {
     id: 'dt-cast-error',
     title: 'A Cast That Cannot Parse Fails',
     description: 'Text that is not a number fails with CAST_002, wrapping the underlying NUMBER_001 diagnostic.',
-    code: `map { x: cast("abc", int4) }`,
+    code: `map { x: cast("abc", int32) }`,
     expectsError: true,
   };
 
 export const dtOptionExample: CodeExample = {
     id: 'dt-option',
-    title: 'Option(T) Columns Hold none',
-    code: `create table cpt_dt::notes { id: int4, note: Option(utf8) };
+    title: 'option(T) Columns Hold none',
+    code: `create table cpt_dt::notes { id: int32, note: option(utf8) };
 insert cpt_dt::notes [{ id: 1 }, { id: 2, note: "hi" }];
 from cpt_dt::notes map { id, note, note_type: meta::type(note), id_type: meta::type(id) }`,
     expected: `id | note   | note_type    | id_type | #rownum
 ---+--------+--------------+---------+--------
-2  | hi     | Option(Utf8) | Int4    | 2
-1  | ⟪none⟫ | Option(Utf8) | Int4    | 1`,
+2  | hi     | option(utf8) | int32    | 2
+1  | ⟪none⟫ | option(utf8) | int32    | 1`,
   };
 
 export const dtStringConcatExample: CodeExample = {

@@ -31,9 +31,9 @@ export function DataModelTablesPage() {
           <p className="text-text-secondary mb-4">
             A table is a named set of typed columns inside a{' '}
             <Link to="/docs/concepts/data-model/namespaces" className="text-primary hover:text-primary-light font-medium transition-colors">namespace</Link>.
-            Column types include integers (<Code>int1</Code> through <Code>int16</Code>,{' '}
-            <Code>uint1</Code> through <Code>uint16</Code>), floats (<Code>float4</Code>,{' '}
-            <Code>float8</Code>), <Code>bool</Code>, strings (<Code>utf8</Code>, with{' '}
+            Column types include integers (<Code>int8</Code> through <Code>int128</Code>,{' '}
+            <Code>uint8</Code> through <Code>uint128</Code>), floats (<Code>float32</Code>,{' '}
+            <Code>float64</Code>), <Code>bool</Code>, strings (<Code>utf8</Code>, with{' '}
             <Code>text</Code> as an alias), <Code>blob</Code>, and temporal types
             (<Code>date</Code>, <Code>time</Code>, <Code>datetime</Code>,{' '}
             <Code>duration</Code>). See{' '}
@@ -50,7 +50,7 @@ export function DataModelTablesPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Optional columns</h2>
           <p className="text-text-secondary mb-4">
-            Columns are non-nullable unless declared <Code>Option(type)</Code>. An
+            Columns are non-nullable unless declared <Code>option(type)</Code>. An
             optional column that was never set holds <Code>none</Code> - ReifyDB's
             explicit absent value, which queries can test for and which renders
             distinctly in results. See{' '}
@@ -113,7 +113,7 @@ export function DataModelTablesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Evolving the schema</h2>
           <p className="text-text-secondary mb-4">
             <Code>alter table</Code> adds and drops columns in place. Add new columns as{' '}
-            <Code>Option(type)</Code> when existing rows have no value for them:
+            <Code>option(type)</Code> when existing rows have no value for them:
           </p>
           <ExecutableSnippet title={dmTablesAlter.title} initialCode={dmTablesAlter.code} />
         </section>

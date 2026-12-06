@@ -4,7 +4,7 @@ export const mapSelectExample: CodeExample = {
     id: 'map-select',
     title: 'Pick Columns',
     code: `create namespace tf_map;
-create table tf_map::orders { id: int4, customer: utf8, total: float8, note: Option(utf8) };
+create table tf_map::orders { id: int32, customer: utf8, total: float64, note: option(utf8) };
 insert tf_map::orders [
   { id: 1, customer: "ada", total: 30.5, note: "rush" },
   { id: 2, customer: "bob", total: 12.0 },
@@ -59,7 +59,7 @@ export const mapLiteralsOnlyExample: CodeExample = {
 export const mapNoneExample: CodeExample = {
     id: 'map-none',
     title: 'none Propagates Through Expressions',
-    code: `create table tf_map::items { id: int4, price: float8, qty: Option(int4) };
+    code: `create table tf_map::items { id: int32, price: float64, qty: option(int32) };
 insert tf_map::items [
   { id: 1, price: 2.5, qty: 4 },
   { id: 2, price: 10.0 },

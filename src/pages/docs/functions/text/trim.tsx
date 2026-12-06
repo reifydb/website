@@ -42,7 +42,7 @@ export function TextTrimPage() {
               <tbody>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>value</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">The string to trim</td>
                 </tr>
               </tbody>

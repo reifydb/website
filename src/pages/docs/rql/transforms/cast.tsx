@@ -32,8 +32,8 @@ export function CastPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">The common conversions</h2>
           <p className="text-text-secondary mb-4">
             The second argument is a bare type name:{' '}
-            <Code>int1</Code> through <Code>int16</Code>, <Code>uint1</Code> through{' '}
-            <Code>uint16</Code>, <Code>float4</Code>, <Code>float8</Code>,{' '}
+            <Code>int8</Code> through <Code>int128</Code>, <Code>uint8</Code> through{' '}
+            <Code>uint128</Code>, <Code>float32</Code>, <Code>float64</Code>,{' '}
             <Code>bool</Code>, <Code>utf8</Code> (or <Code>text</Code>),{' '}
             <Code>date</Code>, <Code>time</Code>, <Code>datetime</Code>,{' '}
             <Code>duration</Code>, and the UUID types. See{' '}
@@ -133,7 +133,7 @@ export function CastPage() {
                 <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_001</Code></td><td className="py-2 pr-4">No conversion exists between the two types</td></tr>
                 <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_002</Code></td><td className="py-2 pr-4">Number does not parse or is out of range</td></tr>
                 <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_003</Code></td><td className="py-2 pr-4">Date, time, datetime, or duration does not parse</td></tr>
-                <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_004</Code></td><td className="py-2 pr-4">Boolean does not parse (text not true/false, number not 0/1)</td></tr>
+                <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_004</Code></td><td className="py-2 pr-4">bool does not parse (text not true/false, number not 0/1)</td></tr>
                 <tr className="border-b border-border"><td className="py-2 pr-4"><Code>CAST_005</Code></td><td className="py-2 pr-4">UUID does not parse</td></tr>
                 <tr><td className="py-2 pr-4"><Code>CAST_006</Code></td><td className="py-2 pr-4">Blob is not valid UTF-8</td></tr>
               </tbody>
@@ -142,13 +142,13 @@ export function CastPage() {
         </section>
 
         <section>
-          <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">float4 and precision</h2>
+          <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">float32 and precision</h2>
           <p className="text-text-secondary mb-4">
-            A <Code>float4</Code> column reads back clean (<Code>89.99</Code>), but the
+            A <Code>float32</Code> column reads back clean (<Code>89.99</Code>), but the
             value it actually holds is the nearest 32-bit float. Casting it to{' '}
-            <Code>float8</Code>, or doing arithmetic on it, exposes those extra digits.
+            <Code>float64</Code>, or doing arithmetic on it, exposes those extra digits.
             This is not a bug in <Code>cast</Code>; it is what the column stores. Use{' '}
-            <Code>float8</Code> for values you will widen or compute with:
+            <Code>float64</Code> for values you will widen or compute with:
           </p>
           <ExecutableSnippet title={castFloat4Noise.title} initialCode={castFloat4Noise.code} />
         </section>
@@ -157,7 +157,7 @@ export function CastPage() {
           Bare numeric literals have a generic integer or float type that is inferred
           from context. When a literal must have a specific stored type - for a join
           key, or a column whose type the engine cannot infer - wrap it:{' '}
-          <Code>cast(1, int4)</Code>. See{' '}
+          <Code>cast(1, int32)</Code>. See{' '}
           <Link to="/docs/rql/transforms/join" className="text-primary hover:text-primary-light font-medium transition-colors">join</Link>{' '}
           for why this matters.
         </Callout>

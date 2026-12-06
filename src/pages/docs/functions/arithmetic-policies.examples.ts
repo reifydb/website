@@ -6,7 +6,7 @@ export const fnArithOperatorOverflowExample: CodeExample = {
     id: 'fn-arith-operator-overflow',
     title: 'Overflow Is an Error by Default',
     description: 'Bare operators fail the statement with NUMBER_002 when the result does not fit the result type.',
-    code: `map { total: cast(${INT16_MAX}, int16) + cast(1, int16) }`,
+    code: `map { total: cast(${INT16_MAX}, int128) + cast(1, int128) }`,
     expectsError: true,
   };
 
@@ -14,7 +14,7 @@ export const fnArithFunctionDivzeroExample: CodeExample = {
     id: 'fn-arith-function-divzero',
     title: 'Division by Zero Is an Error by Default',
     description: 'The bare functions behave like the operators: math::div by zero fails with FUNCTION_007 wrapping NUMBER_007.',
-    code: `map { rate: math::div(cast(10, int4), cast(0, int4)) }`,
+    code: `map { rate: math::div(cast(10, int32), cast(0, int32)) }`,
     expectsError: true,
   };
 
@@ -25,7 +25,7 @@ export const fnArithSaturateExample: CodeExample = {
   { label: "fits", a: 40, b: 2 },
   { label: "overflows", a: ${INT16_MAX}, b: 1 }
 ]
-map { label, total: math::add_saturate(cast(a, int16), cast(b, int16)) }`,
+map { label, total: math::add_saturate(cast(a, int128), cast(b, int128)) }`,
     expected: `label     | total
 ----------+----------------------------------------
 fits      | 42
@@ -35,7 +35,7 @@ overflows | ${INT16_MAX}`,
 export const fnArithSaturateFloorExample: CodeExample = {
     id: 'fn-arith-saturate-floor',
     title: 'saturate Stops Unsigned Subtraction at Zero',
-    code: `map { remaining: math::sub_saturate(cast(3, uint4), cast(10, uint4)) }`,
+    code: `map { remaining: math::sub_saturate(cast(3, uint32), cast(10, uint32)) }`,
     expected: `remaining
 ---------
 0`,
@@ -45,8 +45,8 @@ export const fnArithWrapZeroExample: CodeExample = {
     id: 'fn-arith-wrap-zero',
     title: 'wrap and zero on the Same Overflow',
     code: `map {
-  zero: math::add_zero(cast(${INT16_MAX}, int16), cast(1, int16)),
-  wrap: math::add_wrap(cast(${INT16_MAX}, int16), cast(1, int16))
+  zero: math::add_zero(cast(${INT16_MAX}, int128), cast(1, int128)),
+  wrap: math::add_wrap(cast(${INT16_MAX}, int128), cast(1, int128))
 }`,
     expected: `zero | wrap
 -----+-----------------------------------------
@@ -86,7 +86,7 @@ export const fnArithStrictExample: CodeExample = {
     title: 'strict Fails With Your Own Message',
     description: 'The statement fails with FUNCTION_007 carrying the message from the third argument.',
     code: `map {
-  total: math::add_strict(cast(${INT16_MAX}, int16), cast(1, int16), 'inventory total overflowed')
+  total: math::add_strict(cast(${INT16_MAX}, int128), cast(1, int128), 'inventory total overflowed')
 }`,
     expectsError: true,
   };
@@ -96,8 +96,8 @@ export const fnArithNonePropagatesExample: CodeExample = {
     title: 'Missing Input Propagates in Every Variant',
     description: 'A none input produces a none result before any policy applies - even strict does not fail.',
     code: `map {
-  strict: math::add_strict(cast(none, int4), cast(1, int4), 'unreachable'),
-  zero: math::add_zero(cast(none, int4), cast(1, int4))
+  strict: math::add_strict(cast(none, int32), cast(1, int32), 'unreachable'),
+  zero: math::add_zero(cast(none, int32), cast(1, int32))
 }`,
     expected: `strict | zero
 -------+-------
@@ -107,10 +107,10 @@ export const fnArithNonePropagatesExample: CodeExample = {
 export const fnArithPromotionExample: CodeExample = {
     id: 'fn-arith-promotion',
     title: 'Results Widen Before They Can Overflow',
-    code: `map { result_type: meta::type(math::add(cast(1, int4), cast(1, int4))) }`,
+    code: `map { result_type: meta::type(math::add(cast(1, int32), cast(1, int32))) }`,
     expected: `result_type
 -----------
-Int8`,
+int64`,
   };
 
 export const functionsArithmeticPoliciesExamples: CodeExample[] = [

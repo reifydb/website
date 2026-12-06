@@ -4,7 +4,7 @@ export const takeBasicExample: CodeExample = {
     id: 'take-basic',
     title: 'The First N Rows',
     code: `create namespace tf_take;
-create table tf_take::events { id: int4, kind: utf8, size: int4 };
+create table tf_take::events { id: int32, kind: utf8, size: int32 };
 insert tf_take::events [
   { id: 1, kind: "click", size: 10 },
   { id: 2, kind: "view", size: 25 },

@@ -5,7 +5,7 @@ export const dmQueuesCreateExample: CodeExample = {
     title: 'Create a Queue',
     code: `create namespace cpt_queue;
 create queue cpt_queue::jobs {
-  id: int4,
+  id: int32,
   payload: utf8
 } with { fifo: {} }`,
   };
@@ -52,7 +52,7 @@ export const dmQueuesOrderedExample: CodeExample = {
     id: 'dm-queues-ordered',
     title: 'A Queue Ordered per Key',
     code: `create queue cpt_queue::per_tenant {
-  id: int4,
+  id: int32,
   tenant: utf8
 } with { fifo: { ordered_by: tenant } };
 insert cpt_queue::per_tenant [

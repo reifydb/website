@@ -4,7 +4,7 @@ export const fromTableExample: CodeExample = {
     id: 'from-table',
     title: 'Read a Table',
     code: `create namespace tf_from;
-create table tf_from::orders { id: int4, customer: utf8, total: float8, note: Option(utf8) };
+create table tf_from::orders { id: int32, customer: utf8, total: float64, note: option(utf8) };
 insert tf_from::orders [
   { id: 1, customer: "ada", total: 30.5, note: "rush" },
   { id: 2, customer: "bob", total: 12.0 },
@@ -76,7 +76,7 @@ extend { label: "never evaluated" }`,
 export const fromViewCreateExample: CodeExample = {
     id: 'from-view-create',
     title: 'Create a View over the Table',
-    code: `create deferred view tf_from::big_orders { id: int4, customer: utf8, total: float8 } as {
+    code: `create deferred view tf_from::big_orders { id: int32, customer: utf8, total: float64 } as {
   from tf_from::orders
   filter { total > 20 }
   map { id, customer, total }

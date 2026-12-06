@@ -23,11 +23,11 @@ export function TimeFormatPage() {
             <thead className="bg-[#efedfb]"><tr><th className="text-left p-2 sm:p-3 font-bold">Name</th><th className="text-left p-2 sm:p-3 font-bold">Type</th><th className="text-left p-2 sm:p-3 font-bold">Description</th></tr></thead>
             <tbody>
               <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>time_value</code></td><td className="p-2 sm:p-3">Time</td><td className="p-2 sm:p-3">The time value to format</td></tr>
-              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>format_string</code></td><td className="p-2 sm:p-3">Utf8</td><td className="p-2 sm:p-3">The format string specifying the output format</td></tr>
+              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>format_string</code></td><td className="p-2 sm:p-3">utf8</td><td className="p-2 sm:p-3">The format string specifying the output format</td></tr>
             </tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Utf8 containing the formatted time representation.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a utf8 containing the formatted time representation.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={timeFormatExample.title} initialCode={timeFormatExample.code} />

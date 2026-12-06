@@ -18,7 +18,7 @@ export const cfLoopContinueExample: CodeExample = {
     id: 'cf-loop-continue',
     title: 'continue Skips to the Next Iteration',
     code: `create namespace cf_loop;
-create table cf_loop::odds { n: int4 };
+create table cf_loop::odds { n: int32 };
 let $n = 0;
 loop {
   $n = $n + 1;

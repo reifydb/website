@@ -16,7 +16,7 @@ export function LiteralsPage() {
   return (
     <Layout
       title="Literals"
-      description="How to write constant values in RQL: numbers, text, booleans, none, lists, and @-prefixed temporal literals, and which type each one gets."
+      description="How to write constant values in RQL: numbers, text, bool values, none, lists, and @-prefixed temporal literals, and which type each one gets."
     >
       <div className="space-y-8">
         <div>
@@ -40,16 +40,16 @@ export function LiteralsPage() {
           <ExecutableSnippet title={litNumeric.title} initialCode={litNumeric.code} />
           <p className="text-text-secondary mt-4 mb-4">
             An integer literal gets the narrowest signed type that holds it:{' '}
-            <Code>int1</Code> up to 127, <Code>int2</Code> up to 32767, then{' '}
-            <Code>int4</Code>, <Code>int8</Code>, and <Code>int16</Code>. Anything with a
-            decimal point or an exponent is a <Code>Decimal</Code>. Arithmetic widens from
+            <Code>int8</Code> up to 127, <Code>int16</Code> up to 32767, then{' '}
+            <Code>int32</Code>, <Code>int64</Code>, and <Code>int128</Code>. Anything with a
+            decimal point or an exponent is a <Code>decimal</Code>. Arithmetic widens from
             there (see{' '}
             <Link to="/docs/rql/expressions/operators" className="text-primary hover:text-primary-light font-medium transition-colors">Operators</Link>),
             and <Code>meta::type()</Code> shows the result:
           </p>
           <ExecutableSnippet title={litNumericTypes.title} initialCode={litNumericTypes.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            Decimal literals are exact base-10 values, not binary floats. They keep their
+            decimal literals are exact base-10 values, not binary floats. They keep their
             scale through arithmetic, and <Code>0.1 + 0.2</Code> really is{' '}
             <Code>0.3</Code>:
           </p>
@@ -94,7 +94,7 @@ export function LiteralsPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Booleans</h2>
           <p className="text-text-secondary mb-4">
             <Code>true</Code> and <Code>false</Code>, unquoted. Comparisons and logical
-            operators produce the same type, so a literal and a computed boolean are
+            operators produce the same type, so a literal and a computed bool are
             interchangeable in <Code>filter</Code>:
           </p>
           <ExecutableSnippet title={litBoolean.title} initialCode={litBoolean.code} />
@@ -104,7 +104,7 @@ export function LiteralsPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">none</h2>
           <p className="text-text-secondary mb-4">
             <Code>none</Code> is the absent value. It can be written wherever a value can:
-            in an inline row, in an <Code>insert</Code> into an <Code>Option</Code> column,
+            in an inline row, in an <Code>insert</Code> into an <Code>option</Code> column,
             or in a <Code>map</Code>. It never equals anything, itself included -{' '}
             <Code>note == none</Code> is <Code>none</Code>, not <Code>true</Code>. Test
             for it with <Code>is::none()</Code> and <Code>is::some()</Code>:
@@ -196,9 +196,9 @@ export function LiteralsPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Pinning a literal's type</h2>
           <p className="text-text-secondary mb-4">
-            When the inferred type is not the one you need - an <Code>int1</Code> where a
-            join key is <Code>int4</Code>, a <Code>Decimal</Code> where a column is{' '}
-            <Code>float4</Code>, text that should be a number - wrap the literal in{' '}
+            When the inferred type is not the one you need - an <Code>int8</Code> where a
+            join key is <Code>int32</Code>, a <Code>decimal</Code> where a column is{' '}
+            <Code>float32</Code>, text that should be a number - wrap the literal in{' '}
             <Link to="/docs/rql/transforms/cast" className="text-primary hover:text-primary-light font-medium transition-colors">cast</Link>:
           </p>
           <ExecutableSnippet title={litCast.title} initialCode={litCast.code} />

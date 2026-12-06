@@ -10,7 +10,7 @@ describe('concepts/data-model/queues examples', () => {
 
   beforeAll(async () => {
     db = await createTestDB();
-    supported = executeExample(db, 'create namespace cpt_queue_gate; create queue cpt_queue_gate::probe { id: int4 } with { fifo: {} }').success;
+    supported = executeExample(db, 'create namespace cpt_queue_gate; create queue cpt_queue_gate::probe { id: int32 } with { fifo: {} }').success;
   });
 
   it.for(dmQueuesExamples)('$id - $title', (example, ctx) => {

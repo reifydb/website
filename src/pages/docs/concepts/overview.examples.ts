@@ -4,12 +4,12 @@ export const conceptsDerivedSchemaExample: CodeExample = {
     id: 'concepts-derived-schema',
     title: 'A Table and Two Views Derived From It',
     code: `create namespace cpt;
-create table cpt::orders { id: int4, region: utf8, total: float8 };
-create view cpt::revenue_by_region { region: utf8, revenue: float8 } as {
+create table cpt::orders { id: int32, region: utf8, total: float64 };
+create view cpt::revenue_by_region { region: utf8, revenue: float64 } as {
   from cpt::orders
   aggregate { revenue: math::sum(total) } by { region }
 };
-create deferred view cpt::order_count { orders: int8 } as {
+create deferred view cpt::order_count { orders: int64 } as {
   from cpt::orders
   aggregate { orders: math::count(id) } by {}
 }`,
@@ -53,7 +53,7 @@ export const conceptsRingbufferExample: CodeExample = {
     title: 'A Ring Buffer Keeps the Last N Rows',
     code: `create namespace cpt_rb;
 create ringbuffer cpt_rb::recent_logins {
-  user_id: int4,
+  user_id: int32,
   at: utf8
 } with { capacity: 3 };
 insert cpt_rb::recent_logins [

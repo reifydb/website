@@ -4,7 +4,7 @@ export const sdSetupExample: CodeExample = {
     id: 'sd-setup',
     title: 'A Table to Drop',
     code: `create namespace sd;
-create table sd::sessions { id: int4, user: utf8 };
+create table sd::sessions { id: int32, user: utf8 };
 insert sd::sessions [
   { id: 1, user: "ada" },
   { id: 2, user: "grace" }
@@ -34,7 +34,7 @@ export const sdQueryDroppedExample: CodeExample = {
 export const sdRecreateExample: CodeExample = {
     id: 'sd-recreate',
     title: 'Recreating the Table Does Not Bring the Data Back',
-    code: `create table sd::sessions { id: int4, user: utf8 };
+    code: `create table sd::sessions { id: int32, user: utf8 };
 from sd::sessions`,
     expected: `(empty)`,
   };
@@ -42,7 +42,7 @@ from sd::sessions`,
 export const sdDropViewExample: CodeExample = {
     id: 'sd-drop-view',
     title: 'Drop a View',
-    code: `create deferred view sd::recent { id: int4 } as { from sd::sessions };
+    code: `create deferred view sd::recent { id: int32 } as { from sd::sessions };
 drop view sd::recent`,
     expected: `namespace | view   | dropped
 ----------+--------+--------
@@ -52,7 +52,7 @@ sd        | recent | true`,
 export const sdDropDictionaryExample: CodeExample = {
     id: 'sd-drop-dictionary',
     title: 'Drop a Dictionary',
-    code: `create dictionary sd::tags for utf8 as int4;
+    code: `create dictionary sd::tags for utf8 as int32;
 drop dictionary sd::tags`,
     expected: `namespace | dictionary | dropped
 ----------+------------+--------
@@ -62,7 +62,7 @@ sd        | tags       | true`,
 export const sdDropSeriesExample: CodeExample = {
     id: 'sd-drop-series',
     title: 'Drop a Series',
-    code: `create series sd::metrics { ts: datetime, value: float8 } with { key: ts };
+    code: `create series sd::metrics { ts: datetime, value: float64 } with { key: ts };
 drop series sd::metrics`,
     expected: `namespace | series  | dropped
 ----------+---------+--------
@@ -72,7 +72,7 @@ sd        | metrics | true`,
 export const sdDropRingbufferExample: CodeExample = {
     id: 'sd-drop-ringbuffer',
     title: 'Drop a Ring Buffer',
-    code: `create ringbuffer sd::events { id: int4 } with { capacity: 8 };
+    code: `create ringbuffer sd::events { id: int32 } with { capacity: 8 };
 drop ringbuffer sd::events`,
     expected: `namespace | ringbuffer | dropped
 ----------+------------+--------
@@ -119,7 +119,7 @@ export const sdDropNamespaceExample: CodeExample = {
     title: 'Dropping a Namespace Takes Everything Inside It',
     code: `create namespace sd_tmp;
 create namespace sd_tmp::jobs;
-create table sd_tmp::queue { id: int4 };
+create table sd_tmp::queue { id: int32 };
 insert sd_tmp::queue [{ id: 1 }];
 drop namespace sd_tmp`,
     expected: `namespace | dropped

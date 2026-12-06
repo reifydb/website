@@ -4,7 +4,7 @@ export const scDictCreateExample: CodeExample = {
     id: 'sc-dict-create',
     title: 'Create a Dictionary',
     code: `create namespace sc_dict;
-create dictionary sc_dict::currencies for utf8 as uint2`,
+create dictionary sc_dict::currencies for utf8 as uint16`,
     expected: `id    | namespace | dictionary | created
 ------+-----------+------------+--------
 16416 | sc_dict   | currencies | true`,
@@ -13,7 +13,7 @@ create dictionary sc_dict::currencies for utf8 as uint2`,
 export const scDictIfNotExistsExample: CodeExample = {
     id: 'sc-dict-if-not-exists',
     title: 'Idempotent Creation',
-    code: `create dictionary if not exists sc_dict::currencies for utf8 as uint2`,
+    code: `create dictionary if not exists sc_dict::currencies for utf8 as uint16`,
     expected: `id    | namespace | dictionary | created
 ------+-----------+------------+--------
 16416 | sc_dict   | currencies | false`,
@@ -79,7 +79,7 @@ export const scDictFilterExample: CodeExample = {
 export const scDictJoinExample: CodeExample = {
     id: 'sc-dict-join',
     title: 'Join IDs Back to Values',
-    code: `create table sc_dict::payments { currency: uint2, amount: int4 };
+    code: `create table sc_dict::payments { currency: uint16, amount: int32 };
 insert sc_dict::payments [
   { currency: 1, amount: 1200 },
   { currency: 2, amount: 800 }
@@ -114,7 +114,7 @@ export const scDictEncodedExample: CodeExample = {
     title: 'Dictionary-Encode a Table Column',
     code: `create table sc_dict::invoices {
   currency: utf8 with { dictionary: sc_dict::currencies },
-  total: int4
+  total: int32
 };
 insert sc_dict::invoices [
   { currency: "USD", total: 100 },

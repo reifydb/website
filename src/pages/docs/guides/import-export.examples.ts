@@ -4,7 +4,7 @@ export const ieCreateTableExample: CodeExample = {
   id: 'ie-create-table',
   title: 'A Table to Load Into',
   code: `create namespace ie;
-create table ie::readings { id: int4, sensor: utf8, value: float8 }`,
+create table ie::readings { id: int32, sensor: utf8, value: float64 }`,
   expected: `id    | namespace | table    | created
 ------+-----------+----------+--------
 16416 | ie        | readings | true`,

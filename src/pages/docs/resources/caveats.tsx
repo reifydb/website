@@ -78,7 +78,7 @@ export function CaveatsPage() {
             <Item><Code>distinct {'{'}{'}'}</Code> and a bare <Code>distinct</Code> dedupe on zero columns, so every row survives, and <Code>distinct</Code> keeps whichever row its input delivers first. See <L to="/docs/rql/transforms/distinct">distinct</L>.</Item>
             <Item><Code>extend</Code> rejects a column name that already exists (<Code>EXTEND_002</Code>); use <Code>map</Code> to replace a column. See <L to="/docs/rql/transforms/extend">extend</L>.</Item>
             <Item>Joined columns flatten to <Code>alias_column</Code> (an <Code>as d</Code> side yields <Code>d_name</Code>), and dot access only works inside the <Code>using</Code> clause. See <L to="/docs/rql/transforms/join">join</L>.</Item>
-            <Item>A join key on an inline record literal is a generic <Code>Int</Code>, not <Code>int4</Code>, so joining it against a real column silently matches nothing; cast it or use a table.</Item>
+            <Item>A join key on an inline record literal is a generic <Code>int</Code>, not <Code>int32</Code>, so joining it against a real column silently matches nothing; cast it or use a table.</Item>
             <Item>A natural join matches on every shared column name, including coincidental ones like <Code>id</Code>.</Item>
             <Item><Code>x == none</Code> evaluates to <Code>none</Code>, never <Code>true</Code>; test with <Code>is::none(x)</Code>. See <L to="/docs/concepts/none">Working with none</L>.</Item>
             <Item><Code>/</Code> truncates when both operands are integers (<Code>7 / 2</Code> is <Code>3</Code>), and <Code>//</Code>, <Code>??</Code>, <Code>&amp;&amp;</Code>, <Code>||</Code>, <Code>~=</Code>, and <Code>-&gt;</Code> do not exist; use <Code>and</Code>, <Code>or</Code>, <Code>not</Code>. See <L to="/docs/rql/expressions/operators">Operators</L>.</Item>
@@ -114,12 +114,12 @@ export function CaveatsPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Types and functions</h2>
           <ul className="space-y-2 text-text-secondary">
-            <Item>A bare numeric literal is a generic <Code>Int</Code> distinct from every sized type, which is what makes the join-key case above silent; <Code>cast</Code> pins it. See <L to="/docs/rql/expressions/literals">Literals</L>.</Item>
-            <Item>A <Code>float4</Code> column reads cleanly but shows float32 noise once it goes through arithmetic or a cast (<Code>19.99</Code> becomes <Code>19.9899997711182</Code>). See <L to="/docs/concepts/data-types">Data Types</L>.</Item>
+            <Item>A bare numeric literal is a generic <Code>int</Code> distinct from every sized type, which is what makes the join-key case above silent; <Code>cast</Code> pins it. See <L to="/docs/rql/expressions/literals">Literals</L>.</Item>
+            <Item>A <Code>float32</Code> column reads cleanly but shows float32 noise once it goes through arithmetic or a cast (<Code>19.99</Code> becomes <Code>19.9899997711182</Code>). See <L to="/docs/concepts/data-types">Data Types</L>.</Item>
             <Item><Code>date::now()</Code>, <Code>datetime::now()</Code>, and <Code>time::now()</Code> trap when the frame has two or more rows because the result is not broadcast; use them on single-row frames.</Item>
             <Item><Code>blob::b58</Code>, <Code>b64</Code>, <Code>b64url</Code>, <Code>hex</Code>, and <Code>utf8</Code> decode text into a blob only; feeding a blob back in fails with <Code>FUNCTION_004</Code>. See <L to="/docs/functions/blob">blob</L>.</Item>
-            <Item><Code>is::type(x, int4)</Code> takes a bare type keyword; a string argument fails with <Code>FUNCTION_004</Code>. See <L to="/docs/functions/is/type">is::type</L>.</Item>
-            <Item>Sorting an <Code>Any</Code>-typed column (such as <Code>system::identity::attribute_values.value</Code>) hits an unreachable branch in the engine rather than an error.</Item>
+            <Item><Code>is::type(x, int32)</Code> takes a bare type keyword; a string argument fails with <Code>FUNCTION_004</Code>. See <L to="/docs/functions/is/type">is::type</L>.</Item>
+            <Item>Sorting an <Code>any</Code>-typed column (such as <Code>system::identity::attribute_values.value</Code>) hits an unreachable branch in the engine rather than an error.</Item>
           </ul>
         </section>
 

@@ -41,7 +41,7 @@ export function DatetimeDatePage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Date representing the date component of the datetime.</p>
+          <p className="text-text-secondary">Returns a date representing the date component of the datetime.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

@@ -41,7 +41,7 @@ export function DatetimeFromEpochPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Datetime corresponding to the given epoch timestamp in seconds.</p>
+          <p className="text-text-secondary">Returns a datetime corresponding to the given epoch timestamp in seconds.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

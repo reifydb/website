@@ -62,10 +62,10 @@ id | category | ts     | value          category | total
           </p>
           <RqlCodeBlock code={`create namespace shop;
 create table shop::events {
-  id: int4,
+  id: int32,
   category: utf8,
   ts: datetime,
-  value: int4
+  value: int32
 } with { time: event(ts) }`} />
           <p className="text-text-secondary mt-4 mb-4">
             The alternative is <Code>with {'{'} time: processing {'}'}</Code>, which buckets
@@ -78,7 +78,7 @@ create table shop::events {
 
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">2. The view</h2>
-          <RqlCodeBlock code={`create deferred view shop::totals { category: utf8, total: int8 } as {
+          <RqlCodeBlock code={`create deferred view shop::totals { category: utf8, total: int64 } as {
   from shop::events
   window tumbling { total: math::sum(value) } with { duration: 5s } by { category }
 }`} />
@@ -139,7 +139,7 @@ A        | 30`}
             count and no grouping, three events at 1 s, 3 s, and 6 s give two rows: two
             events in the window that starts at 0 s, one in the window that starts at 5 s.
           </p>
-          <RqlCodeBlock code={`create deferred view shop::event_count { total: int8 } as {
+          <RqlCodeBlock code={`create deferred view shop::event_count { total: int64 } as {
   from shop::events
   window tumbling { total: math::count(id) } with { duration: 5s }
 }`} />
@@ -181,7 +181,7 @@ A        | 30`}
             <Code>lateness</Code> and freezes a window's result even earlier for
             corrections, so a delete of an event in a frozen window is a no-op.
           </p>
-          <RqlCodeBlock code={`create deferred view shop::minute_range { lo: int4, hi: int4 } as {
+          <RqlCodeBlock code={`create deferred view shop::minute_range { lo: int32, hi: int32 } as {
   from shop::events
   window tumbling { lo: math::min(value), hi: math::max(value) }
   with { duration: 1m, lateness: 500ms }

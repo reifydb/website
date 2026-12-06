@@ -6,7 +6,7 @@ export const scriptingCreateSeriesExample: CodeExample = {
     code: `create namespace st_sr;
 create series st_sr::metrics {
   ts: datetime,
-  value: float8
+  value: float64
 } with { key: ts }`,
     expected: `id    | namespace | series  | created
 ------+-----------+---------+--------
@@ -17,7 +17,7 @@ export const scriptingSeriesKeyRequiredExample: CodeExample = {
     id: 'scripting-series-key-required',
     title: 'The Key Is Required',
     description: 'A series without a with block naming its key column is rejected at parse time.',
-    code: `create series st_sr::nokey { ts: datetime, value: float8 }`,
+    code: `create series st_sr::nokey { ts: datetime, value: float64 }`,
     expectsError: true,
   };
 
@@ -63,7 +63,7 @@ export const scriptingSeriesPrecisionExample: CodeExample = {
     title: 'Precision Truncates the Stored Key',
     code: `create series st_sr::coarse {
   ts: datetime,
-  hits: int4
+  hits: int32
 } with { key: ts, precision: second };
 insert st_sr::coarse [{ ts: datetime::from_epoch_millis(1704067201500), hits: 12 }];
 from st_sr::coarse`,
@@ -78,7 +78,7 @@ export const scriptingSeriesTagExample: CodeExample = {
     code: `create enum st_sr::origin { Sensor { location: utf8 }, Manual };
 create series st_sr::readings {
   ts: datetime,
-  value: float8
+  value: float64
 } with { key: ts, tag: st_sr::origin }`,
     expected: `id    | namespace | series   | created
 ------+-----------+----------+--------
@@ -90,8 +90,8 @@ export const scriptingSeriesPartitionExample: CodeExample = {
     title: 'Partitioned Series: Independent Order per Partition',
     code: `create series st_sr::per_sensor {
   ts: datetime,
-  sensor: int4,
-  value: float8
+  sensor: int32,
+  value: float64
 } with { key: ts, partition: { by: { sensor } } };
 insert st_sr::per_sensor [
   { ts: datetime::from_epoch_millis(1000), sensor: 1, value: 10.5 },

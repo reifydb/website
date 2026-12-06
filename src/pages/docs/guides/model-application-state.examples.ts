@@ -5,7 +5,7 @@ export const modelStateNamespaceExample: CodeExample = {
     title: 'Create the Namespace and the Projects Table',
     code: `create namespace tracker;
 create table tracker::projects {
-  id: int8 with { auto_increment },
+  id: int64 with { auto_increment },
   name: utf8
 }`,
   };
@@ -32,15 +32,15 @@ export const modelStateEnumExample: CodeExample = {
 export const modelStateDictionaryExample: CodeExample = {
     id: 'model-state-dictionary',
     title: 'Create a Dictionary for Assignees',
-    code: `create dictionary tracker::assignees for utf8 as uint2`,
+    code: `create dictionary tracker::assignees for utf8 as uint16`,
   };
 
 export const modelStateTasksTableExample: CodeExample = {
     id: 'model-state-tasks-table',
     title: 'The Tasks Table Ties It Together',
     code: `create table tracker::tasks {
-  id: int8 with { auto_increment },
-  project_id: int8,
+  id: int64 with { auto_increment },
+  project_id: int64,
   title: utf8,
   priority: tracker::priority,
   assignee: utf8 with { dictionary: tracker::assignees },
@@ -51,7 +51,7 @@ export const modelStateTasksTableExample: CodeExample = {
 export const modelStateViewExample: CodeExample = {
     id: 'model-state-view',
     title: 'Derived State: Open Tasks per Assignee',
-    code: `create view tracker::workload { assignee: utf8, open: int8 } as {
+    code: `create view tracker::workload { assignee: utf8, open: int64 } as {
   from tracker::tasks
   filter { done == false }
   aggregate { open: math::count(id) } by { assignee }
@@ -62,7 +62,7 @@ export const modelStateRingbufferExample: CodeExample = {
     id: 'model-state-ringbuffer',
     title: 'A Ring Buffer for Recent Activity',
     code: `create ringbuffer tracker::activity {
-  task_id: int8,
+  task_id: int64,
   action: utf8
 } with { capacity: 3 }`,
   };

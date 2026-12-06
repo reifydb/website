@@ -88,7 +88,7 @@ sort { name: asc }`}
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Missing values are none</h2>
           <p className="text-text-secondary mb-4">
             RQL has no null. A missing value is written <Code>none</Code>, and it is typed:
-            a missing <Code>int4</Code> is still an <Code>int4</Code>. Arithmetic propagates
+            a missing <Code>int32</Code> is still an <Code>int32</Code>. Arithmetic propagates
             it instead of failing:
           </p>
           <ExecutableSnippet title={rql5NonePropagates.title} initialCode={rql5NonePropagates.code} />

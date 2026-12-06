@@ -27,7 +27,7 @@ export function DateAgePage() {
             </tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Duration representing the time between the two dates.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a duration representing the time between the two dates.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={dateAgeInline.title} initialCode={dateAgeInline.code} />

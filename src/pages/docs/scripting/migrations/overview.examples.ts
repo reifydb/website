@@ -5,7 +5,7 @@ export const migRegisterExample: CodeExample = {
     title: 'Register a Migration',
     code: `create migration '001_shop_schema' {
   create namespace shop;
-  create table shop::products { id: int4, name: utf8, price: float8 }
+  create table shop::products { id: int32, name: utf8, price: float64 }
 }`,
     expected: `migration       | created
 ----------------+--------
@@ -58,7 +58,7 @@ export const migRegisterMoreExample: CodeExample = {
   ]
 };
 create migration '003_shop_orders' {
-  create table shop::orders { id: int4, product_id: int4, qty: int4 }
+  create table shop::orders { id: int32, product_id: int32, qty: int32 }
 } rollback {
   drop table shop::orders
 }`,
@@ -129,7 +129,7 @@ export const migApplyNoRollbackExample: CodeExample = {
     id: 'mig-apply-no-rollback',
     title: 'Apply a Migration That Has No Rollback Body',
     code: `create migration '004_shop_discounts' {
-  alter table shop::products add column discount: Option(float8)
+  alter table shop::products add column discount: option(float64)
 };
 migrate`,
     expected: `migrations_applied
@@ -162,7 +162,7 @@ export const migIdempotentExample: CodeExample = {
     title: 'Re-Registering the Same Body Is a No-Op',
     code: `create migration '001_shop_schema' {
   create namespace shop;
-  create table shop::products { id: int4, name: utf8, price: float8 }
+  create table shop::products { id: int32, name: utf8, price: float64 }
 }`,
     expected: `migration       | created
 ----------------+--------

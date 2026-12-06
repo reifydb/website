@@ -91,7 +91,7 @@ from []`} />
           <ExecutableSnippet title={fromInlineExpressions.title} initialCode={fromInlineExpressions.code} />
           <p className="text-text-muted text-sm mt-3">
             A bare numeric literal has a generic integer type that is distinct from the
-            sized types (<Code>int4</Code>, <Code>int8</Code>, ...). When an inline
+            sized types (<Code>int32</Code>, <Code>int64</Code>, ...). When an inline
             value will be compared or joined against a typed column, wrap it in{' '}
             <Link to="/docs/rql/transforms/cast" className="text-primary hover:text-primary-light font-medium transition-colors">cast</Link>{' '}
             to give it the matching type.

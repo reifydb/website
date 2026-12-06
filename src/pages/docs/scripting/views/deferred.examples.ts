@@ -4,13 +4,13 @@ export const svdCreateExample: CodeExample = {
     id: 'svd-create',
     title: 'Create a Deferred View over Existing Rows',
     code: `create namespace svd;
-create table svd::orders { id: int4, customer: utf8, total: int8, status: utf8 };
+create table svd::orders { id: int32, customer: utf8, total: int64, status: utf8 };
 insert svd::orders [
   { id: 1, customer: "ada", total: 40, status: "open" },
   { id: 2, customer: "grace", total: 75, status: "open" },
   { id: 3, customer: "ada", total: 20, status: "closed" }
 ];
-create deferred view svd::open_orders { id: int4, customer: utf8, total: int8 } as {
+create deferred view svd::open_orders { id: int32, customer: utf8, total: int64 } as {
   from svd::orders
   filter { status == "open" }
   map { id, customer, total }
@@ -72,7 +72,7 @@ export const svdLeaveReadExample: CodeExample = {
 export const svdAggregateExample: CodeExample = {
     id: 'svd-aggregate',
     title: 'Aggregate in a Deferred View',
-    code: `create deferred view svd::spend { customer: utf8, total: int8 } as {
+    code: `create deferred view svd::spend { customer: utf8, total: int64 } as {
   from svd::orders
   aggregate { total: math::sum(total) } by { customer }
 }`,
@@ -95,15 +95,15 @@ linus    | 90    | 3`,
 export const svdJoinExample: CodeExample = {
     id: 'svd-join',
     title: 'Join in a Deferred View',
-    code: `create table svd::departments { id: int4, name: utf8 };
-create table svd::employees { id: int4, name: utf8, dept_id: int4 };
+    code: `create table svd::departments { id: int32, name: utf8 };
+create table svd::employees { id: int32, name: utf8, dept_id: int32 };
 insert svd::departments [{ id: 1, name: "Engineering" }, { id: 2, name: "Sales" }];
 insert svd::employees [
   { id: 101, name: "Alice", dept_id: 1 },
   { id: 102, name: "Bob", dept_id: 2 },
   { id: 103, name: "Carol", dept_id: 3 }
 ];
-create deferred view svd::directory { emp_id: int4, emp_name: utf8, department: Option(utf8) } as {
+create deferred view svd::directory { emp_id: int32, emp_name: utf8, department: option(utf8) } as {
   from svd::employees
   left join { from svd::departments } as d using (dept_id, d.id)
   map { emp_id: id, emp_name: name, department: d_name }

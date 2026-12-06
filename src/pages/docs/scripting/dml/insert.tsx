@@ -76,7 +76,7 @@ export function DmlInsertPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Optional columns and none</h2>
           <p className="text-text-secondary mb-4">
-            A column declared <Code>Option(type)</Code> may be omitted from a record or
+            A column declared <Code>option(type)</Code> may be omitted from a record or
             set to <Code>none</Code> explicitly - both store the same absent value, which
             renders as <Code>⟪none⟫</Code> in results:
           </p>

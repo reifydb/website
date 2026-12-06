@@ -16,8 +16,8 @@ ok`,
 export const dmProceduresParamsExample: CodeExample = {
     id: 'dm-procedures-params',
     title: 'Typed Parameters',
-    code: `create table dm_proc::users { id: int4, name: utf8 };
-create procedure dm_proc::add_user { id: int4, name: utf8 } as {
+    code: `create table dm_proc::users { id: int32, name: utf8 };
+create procedure dm_proc::add_user { id: int32, name: utf8 } as {
   insert dm_proc::users [{ id: $id, name: $name }]
 };
 call dm_proc::add_user(1, "Ada");

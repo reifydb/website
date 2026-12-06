@@ -5,9 +5,9 @@ export const conceptsNoneOptionalColumnsExample: CodeExample = {
     title: 'Optional Columns Hold none',
     code: `create namespace cpt_none;
 create table cpt_none::people {
-  id: int4,
+  id: int32,
   name: utf8,
-  nickname: Option(utf8)
+  nickname: option(utf8)
 };
 insert cpt_none::people [
   { id: 1, name: "Ada", nickname: "Al" },
@@ -25,7 +25,7 @@ from cpt_none::people sort { id: asc }`,
 export const conceptsNoneRequiredRejectsExample: CodeExample = {
     id: 'concepts-none-required-rejects',
     title: 'Non-Optional Columns Reject none',
-    description: 'name is utf8, not Option(utf8), so writing none to it fails with CONSTRAINT_007 and the request rolls back.',
+    description: 'name is utf8, not option(utf8), so writing none to it fails with CONSTRAINT_007 and the request rolls back.',
     code: `insert cpt_none::people [{ id: 4, name: none }]`,
     expectsError: true,
   };
@@ -128,7 +128,7 @@ Grace | ⟪none⟫   | 2`,
 export const conceptsNoneLeftJoinExample: CodeExample = {
     id: 'concepts-none-left-join',
     title: 'Left Joins Introduce none',
-    code: `create table cpt_none::phones { person_id: int4, phone: utf8 };
+    code: `create table cpt_none::phones { person_id: int32, phone: utf8 };
 insert cpt_none::phones [{ person_id: 1, phone: "555-0100" }];
 from cpt_none::people
 left join { from cpt_none::phones } as p using (id, p.person_id)
@@ -159,7 +159,7 @@ export const conceptsNoneAggregatesExample: CodeExample = {
     id: 'concepts-none-aggregates',
     title: 'Aggregates Skip none Inputs',
     description: 'south has no defined readings at all, so its sum is none - there was nothing to add up.',
-    code: `create table cpt_none::readings { sensor: utf8, value: Option(int4) };
+    code: `create table cpt_none::readings { sensor: utf8, value: option(int32) };
 insert cpt_none::readings [
   { sensor: "north", value: 10 },
   { sensor: "north", value: none },

@@ -13,19 +13,19 @@ function DocLink({ to, children }: { to: string; children: React.ReactNode }) {
 }
 
 const typeRows: Array<[string, string, string, string]> = [
-  ['int1', 'signed integer', '-128 to 127', '42'],
-  ['int2', 'signed integer', '-32,768 to 32,767', '42'],
-  ['int4', 'signed integer', '-2,147,483,648 to 2,147,483,647', '42'],
-  ['int8', 'signed integer', '-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807', '42'],
-  ['int16', 'signed integer', '-1.7e38 to 1.7e38 (128 bits)', '42'],
-  ['uint1', 'unsigned integer', '0 to 255', '42'],
-  ['uint2', 'unsigned integer', '0 to 65,535', '42'],
-  ['uint4', 'unsigned integer', '0 to 4,294,967,295', '42'],
-  ['uint8', 'unsigned integer', '0 to 18,446,744,073,709,551,615', '42'],
-  ['uint16', 'unsigned integer', '0 to 3.4e38 (128 bits)', '42'],
+  ['int8', 'signed integer', '-128 to 127', '42'],
+  ['int16', 'signed integer', '-32,768 to 32,767', '42'],
+  ['int32', 'signed integer', '-2,147,483,648 to 2,147,483,647', '42'],
+  ['int64', 'signed integer', '-9,223,372,036,854,775,808 to 9,223,372,036,854,775,807', '42'],
+  ['int128', 'signed integer', '-1.7e38 to 1.7e38 (128 bits)', '42'],
+  ['uint8', 'unsigned integer', '0 to 255', '42'],
+  ['uint16', 'unsigned integer', '0 to 65,535', '42'],
+  ['uint32', 'unsigned integer', '0 to 4,294,967,295', '42'],
+  ['uint64', 'unsigned integer', '0 to 18,446,744,073,709,551,615', '42'],
+  ['uint128', 'unsigned integer', '0 to 3.4e38 (128 bits)', '42'],
   ['int, uint', 'big integer', 'no fixed range', '42'],
-  ['float4', 'binary float', 'about 7 significant digits, up to 3.4e38', '19.99'],
-  ['float8', 'binary float', 'about 15 significant digits, up to 1.7e308', '19.99'],
+  ['float32', 'binary float', 'about 7 significant digits, up to 3.4e38', '19.99'],
+  ['float64', 'binary float', 'about 15 significant digits, up to 1.7e308', '19.99'],
   ['decimal', 'exact decimal', 'arbitrary precision', '10.5'],
   ['bool', 'boolean', 'true or false (boolean is an alias)', 'true'],
   ['utf8', 'text', 'UTF-8 string (text is an alias)', '"Widget"'],
@@ -36,14 +36,14 @@ const typeRows: Array<[string, string, string, string]> = [
   ['duration', 'span of time', 'ISO-8601 in, compact form out (1d2h30m)', 'cast("P1DT2H30M", duration)'],
   ['uuid4, uuid7', 'identifier', 'random (v4) or time-ordered (v7) UUID', 'cast("550e8400-...", uuid4)'],
   ['identity_id', 'identifier', 'a UUID that names an identity', 'identity::id()'],
-  ['Option(T)', 'optional', 'T or none', 'none'],
+  ['option(T)', 'optional', 'T or none', 'none'],
 ];
 
 export function TypesPage() {
   return (
     <Layout
       title="Data Types"
-      description="Every ReifyDB column and expression has a type: the integer and float sizes, decimal, text, blob, the four temporal types, UUIDs, Option(T), and how literals, arithmetic, inserts, and cast move between them."
+      description="Every ReifyDB column and expression has a type: the integer and float sizes, decimal, text, blob, the four temporal types, UUIDs, option(T), and how literals, arithmetic, inserts, and cast move between them."
     >
       <div className="space-y-8">
         <div>
@@ -62,8 +62,8 @@ export function TypesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">The type families</h2>
           <p className="text-text-secondary mb-4">
             Column types are written in lowercase in <Code>create table</Code>;{' '}
-            <Code>meta::type()</Code> reports the same types in CamelCase (<Code>Int4</Code>,{' '}
-            <Code>Utf8</Code>, <Code>Option(Utf8)</Code>).
+            <Code>meta::type()</Code> reports the same types in CamelCase (<Code>int32</Code>,{' '}
+            <Code>utf8</Code>, <Code>option(utf8)</Code>).
           </p>
           <div className="dialog overflow-x-auto">
             <table className="w-full text-sm">
@@ -135,10 +135,10 @@ export function TypesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">What type a literal gets</h2>
           <p className="text-text-secondary mb-4">
             An integer literal is typed as the <em>smallest</em> signed integer that holds
-            it: <Code>42</Code> is an <Code>Int1</Code>, <Code>1_000_000</Code> an{' '}
-            <Code>Int4</Code>, <Code>3_000_000_000</Code> an <Code>Int8</Code>. Underscores
+            it: <Code>42</Code> is an <Code>int8</Code>, <Code>1_000_000</Code> an{' '}
+            <Code>int32</Code>, <Code>3_000_000_000</Code> an <Code>int64</Code>. Underscores
             are allowed as digit separators. A literal with a fraction or an exponent is
-            a <Code>Decimal</Code>, not a float - <Code>4.2</Code> and <Code>1e3</Code>{' '}
+            a <Code>decimal</Code>, not a float - <Code>4.2</Code> and <Code>1e3</Code>{' '}
             are exact. <Code>none</Code> on its own has no concrete inner type yet:
           </p>
           <ExecutableSnippet title={dtLiteralTypes.title} initialCode={dtLiteralTypes.code} />
@@ -170,17 +170,17 @@ export function TypesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Arithmetic widens the result</h2>
           <p className="text-text-secondary mb-4">
             An operator's result type is one step wider than its widest operand, so an
-            addition of two <Code>int1</Code> values cannot overflow - it yields an{' '}
-            <Code>Int2</Code>. Two <Code>int4</Code> values produce an <Code>Int8</Code>,
-            an <Code>int4</Code> with an <Code>int8</Code> produces an{' '}
-            <Code>Int16</Code>, and mixing signed with unsigned lands on the signed side.
-            Combining an integer with a <Code>float4</Code> gives <Code>Float8</Code>;
-            combining it with a decimal literal gives <Code>Decimal</Code>:
+            addition of two <Code>int8</Code> values cannot overflow - it yields an{' '}
+            <Code>int16</Code>. Two <Code>int32</Code> values produce an <Code>int64</Code>,
+            an <Code>int32</Code> with an <Code>int64</Code> produces an{' '}
+            <Code>int128</Code>, and mixing signed with unsigned lands on the signed side.
+            Combining an integer with a <Code>float32</Code> gives <Code>float64</Code>;
+            combining it with a decimal literal gives <Code>decimal</Code>:
           </p>
           <ExecutableSnippet title={dtWidening.title} initialCode={dtWidening.code} />
           <p className="text-text-secondary mt-4 mb-4">
             The widening applies to the value, not only its label: <Code>127 + 1</Code>{' '}
-            on two <Code>int1</Code> operands really is <Code>128</Code>. For arithmetic
+            on two <Code>int8</Code> operands really is <Code>128</Code>. For arithmetic
             that must stay in a fixed width, or that must saturate or wrap instead of
             widening, use the explicit{' '}
             <DocLink to="/docs/functions/arithmetic-policies">arithmetic policy functions</DocLink>.
@@ -190,18 +190,18 @@ export function TypesPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Floats and decimals</h2>
           <p className="text-text-secondary mb-4">
-            <Code>float4</Code> and <Code>float8</Code> are IEEE binary floats;{' '}
+            <Code>float32</Code> and <Code>float64</Code> are IEEE binary floats;{' '}
             <Code>decimal</Code> is an exact, arbitrary-precision number. Literal
             arithmetic is decimal, so <Code>0.1 + 0.2</Code> is exactly <Code>0.3</Code>.
-            A <Code>float4</Code> column reads back clean, but the moment its value goes
+            A <Code>float32</Code> column reads back clean, but the moment its value goes
             through arithmetic or a cast the 32-bit precision shows:
           </p>
           <ExecutableSnippet title={dtFloatDecimal.title} initialCode={dtFloatDecimal.code} />
           <Callout variant="tip" title="Which numeric type?">
             Counts, ids, and quantities: a fixed-width integer sized to the data. Money and
             anything compared for equality: <Code>decimal</Code>. Measurements where speed
-            matters more than the last digit: <Code>float8</Code>. Reach for{' '}
-            <Code>float4</Code> only when storage size is the constraint and you accept
+            matters more than the last digit: <Code>float64</Code>. Reach for{' '}
+            <Code>float32</Code> only when storage size is the constraint and you accept
             noise in derived values.
           </Callout>
         </section>
@@ -217,7 +217,7 @@ export function TypesPage() {
           </p>
           <ExecutableSnippet title={dtInsertCoercion.title} initialCode={dtInsertCoercion.code} />
           <Callout variant="warning" title="Truncation is silent">
-            <Code>2.9</Code> into an <Code>int4</Code> column stored <Code>2</Code> with no
+            <Code>2.9</Code> into an <Code>int32</Code> column stored <Code>2</Code> with no
             error and no warning. If a fractional value reaching an integer column is a
             bug in your application, validate it before the write - the engine will not
             flag it.
@@ -238,7 +238,7 @@ export function TypesPage() {
             why: <Code>CAST_001</Code> for an unsupported pair of types (a{' '}
             <Code>datetime</Code> to a <Code>date</Code>, for instance),{' '}
             <Code>CAST_002</Code> for a number that does not parse or does not fit,{' '}
-            <Code>CAST_003</Code> for temporal text, <Code>CAST_004</Code> for boolean
+            <Code>CAST_003</Code> for temporal text, <Code>CAST_004</Code> for bool
             text, <Code>CAST_005</Code> for a UUID, <Code>CAST_006</Code> for a blob that
             is not valid UTF-8:
           </p>
@@ -250,11 +250,11 @@ export function TypesPage() {
         </section>
 
         <section>
-          <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Option(T) and none</h2>
+          <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">option(T) and none</h2>
           <p className="text-text-secondary mb-4">
-            A column is required unless declared <Code>Option(type)</Code>. An optional
+            A column is required unless declared <Code>option(type)</Code>. An optional
             column with no value holds <Code>none</Code>, which is a value of type{' '}
-            <Code>Option(T)</Code>, not a separate type - so a filled and an empty cell
+            <Code>option(T)</Code>, not a separate type - so a filled and an empty cell
             of the same column report the same type:
           </p>
           <ExecutableSnippet title={dtOption.title} initialCode={dtOption.code} />
@@ -277,7 +277,7 @@ export function TypesPage() {
 
         <Callout variant="note" title="Types you will see but cannot declare">
           <Code>meta::type()</Code> can report a few types that are not column types:{' '}
-          <Code>Option(Any)</Code> for a bare <Code>none</Code>, <Code>List(T)</Code> for
+          <Code>option(any)</Code> for a bare <Code>none</Code>, <Code>list(T)</Code> for
           a list literal, and record and tuple types inside scripts. They exist for
           expressions; a table column is always one of the types in the table above.
         </Callout>

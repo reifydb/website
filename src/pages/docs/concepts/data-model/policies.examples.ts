@@ -4,7 +4,7 @@ export const dmPoliciesReadFilterExample: CodeExample = {
     id: 'dm-policies-read-filter',
     title: 'A Read Policy That Filters Rows',
     code: `create namespace dm_pol;
-create table dm_pol::documents { id: int4, title: utf8, public: bool };
+create table dm_pol::documents { id: int32, title: utf8, public: bool };
 insert dm_pol::documents [
   { id: 1, title: "Launch plan", public: true },
   { id: 2, title: "Salary bands", public: false }

@@ -4,8 +4,8 @@ export const ivTransactionalSetupExample: CodeExample = {
   id: 'iv-transactional-setup',
   title: 'Table + Transactional View',
   code: `create namespace iv_t;
-create table iv_t::tickets { id: int4, subject: utf8, status: utf8 };
-create transactional view iv_t::open_tickets { id: int4, subject: utf8 } as {
+create table iv_t::tickets { id: int32, subject: utf8, status: utf8 };
+create transactional view iv_t::open_tickets { id: int32, subject: utf8 } as {
   from iv_t::tickets
   filter { status == "open" }
   map { id, subject }
@@ -18,7 +18,7 @@ create transactional view iv_t::open_tickets { id: int4, subject: utf8 } as {
 export const ivComposedSetupExample: CodeExample = {
   id: 'iv-composed-setup',
   title: 'A View over a View',
-  code: `create view iv_t::open_ticket_count { total: int8 } as {
+  code: `create view iv_t::open_ticket_count { total: int64 } as {
   from iv_t::open_tickets
   aggregate { total: math::count(id) }
 }`,
@@ -64,8 +64,8 @@ export const ivDeferredSetupExample: CodeExample = {
   id: 'iv-deferred-setup',
   title: 'Table + Deferred View',
   code: `create namespace iv_d;
-create table iv_d::events { id: int4, kind: utf8 };
-create deferred view iv_d::error_events { id: int4, kind: utf8 } as {
+create table iv_d::events { id: int32, kind: utf8 };
+create deferred view iv_d::error_events { id: int32, kind: utf8 } as {
   from iv_d::events
   filter { kind == "error" }
   map { id, kind }

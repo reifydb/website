@@ -27,7 +27,7 @@ export const scEnumsIfNotExistsExample: CodeExample = {
 export const scEnumsColumnExample: CodeExample = {
     id: 'sc-enums-column',
     title: 'An Enum as a Column Type',
-    code: `create table sc_enum::tasks { id: int4, status: sc_enum::status };
+    code: `create table sc_enum::tasks { id: int32, status: sc_enum::status };
 insert sc_enum::tasks [
   { id: 1, status: 'active' },
   { id: 2, status: 'pending' },
@@ -45,10 +45,10 @@ export const scEnumsPayloadExample: CodeExample = {
     id: 'sc-enums-payload',
     title: 'Variants That Carry Data',
     code: `create enum sc_enum::shape {
-  Circle { radius: float8 },
-  Rectangle { width: float8, height: float8 }
+  Circle { radius: float64 },
+  Rectangle { width: float64, height: float64 }
 };
-create table sc_enum::drawings { id: int4, s: sc_enum::shape };
+create table sc_enum::drawings { id: int32, s: sc_enum::shape };
 insert sc_enum::drawings [
   { id: 1, s: 'circle', s_circle_radius: 2.5 },
   { id: 2, s: 'rectangle', s_rectangle_width: 3.0, s_rectangle_height: 4.0 }

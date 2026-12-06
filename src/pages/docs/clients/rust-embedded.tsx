@@ -115,7 +115,7 @@ fn main() -> Result<(), reifydb::Error> {
     // Admin: schema changes.
     db.admin_as_root("CREATE NAMESPACE app", Params::None)?;
     db.admin_as_root(
-        "CREATE TABLE app::users { id: Int4, name: Utf8 }",
+        "CREATE TABLE app::users { id: int32, name: utf8 }",
         Params::None,
     )?;
 
@@ -143,7 +143,7 @@ fn main() -> Result<(), reifydb::Error> {
             right default for a process that owns its database. Each has an{' '}
             <Code>_as(identity, ...)</Code> twin - <Code>query_as</Code>,{' '}
             <Code>command_as</Code>, <Code>admin_as</Code> - that executes as a specific{' '}
-            <Code>IdentityId</Code> instead. There is no login anywhere: authentication
+            <Code>identityid</Code> instead. There is no login anywhere: authentication
             gates the network boundary, and an embedded database has none. Your process
             holds the engine and simply chooses which identity each operation runs as.
           </p>
@@ -176,7 +176,7 @@ use reifydb::Value;
 // Positional: $1, $2, ...
 let frames = db.query_as_root(
     "MAP { total: $1 + $2 }",
-    [Value::Int4(40), Value::Int4(2)],
+    [Value::Int32(40), Value::Int32(2)],
 )?;
 
 // Named: $name
@@ -273,7 +273,7 @@ for frame in &frames {
           />
           <p className="text-text-secondary mt-4 mb-4">
             Field names must match column names and field types must match column types
-            (<Code>Int4</Code> to <Code>i32</Code>, <Code>Utf8</Code> to{' '}
+            (<Code>int32</Code> to <Code>i32</Code>, <Code>utf8</Code> to{' '}
             <Code>String</Code>, and so on). Attributes adjust the mapping:{' '}
             <Code>#[frame(column = "other_name")]</Code> reads a differently named
             column, <Code>#[frame(optional)]</Code> makes the field an{' '}
@@ -437,7 +437,7 @@ let db = embedded::sqlite(SqliteConfig::new("/var/lib/myapp/data"))
     .with_migrations(vec![
         Migration::new("001_create_app", vec![
             "CREATE NAMESPACE app",
-            "CREATE TABLE app::users { id: Int4, name: Utf8 }",
+            "CREATE TABLE app::users { id: int32, name: utf8 }",
         ]),
     ])
     .build()?;

@@ -4,13 +4,13 @@ export const svtCreateExample: CodeExample = {
     id: 'svt-create',
     title: 'Create the Table and Its Views Together',
     code: `create namespace svt;
-create table svt::accounts { id: int4, owner: utf8, balance: int8 };
-create transactional view svt::overdrawn { id: int4, owner: utf8, balance: int8 } as {
+create table svt::accounts { id: int32, owner: utf8, balance: int64 };
+create transactional view svt::overdrawn { id: int32, owner: utf8, balance: int64 } as {
   from svt::accounts
   filter { balance < 0 }
   map { id, owner, balance }
 };
-create view svt::total_balance { total: int8 } as {
+create view svt::total_balance { total: int64 } as {
   from svt::accounts
   aggregate { total: math::sum(balance) } by {}
 }`,
@@ -115,7 +115,7 @@ export const svtSameRequestVerifyExample: CodeExample = {
 export const svtBackfillExample: CodeExample = {
     id: 'svt-backfill',
     title: 'A View Created after the Data',
-    code: `create transactional view svt::rich { id: int4, owner: utf8 } as {
+    code: `create transactional view svt::rich { id: int32, owner: utf8 } as {
   from svt::accounts
   filter { balance >= 100 }
   map { id, owner }

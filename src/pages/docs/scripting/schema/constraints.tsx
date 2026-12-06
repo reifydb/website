@@ -33,7 +33,7 @@ export function ConstraintsPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Required columns</h2>
           <p className="text-text-secondary mb-4">
-            A column is required unless its type is wrapped in <Code>Option(...)</Code>.
+            A column is required unless its type is wrapped in <Code>option(...)</Code>.
             An optional column accepts an explicit <Code>none</Code> and can be left
             out of the record, which stores <Code>none</Code> too. Run the snippets on
             this page in order:
@@ -69,7 +69,7 @@ export function ConstraintsPage() {
           </p>
           <ExecutableSnippet title={refConsCoercion.title} initialCode={refConsCoercion.code} />
           <p className="text-text-secondary mt-4 mb-4">
-            Integer columns also check their range. <Code>int1</Code> holds -128 to
+            Integer columns also check their range. <Code>int8</Code> holds -128 to
             127:
           </p>
           <ExecutableSnippet title={refConsRange.title} initialCode={refConsRange.code} />
@@ -104,7 +104,7 @@ export function ConstraintsPage() {
           </p>
           <ExecutableSnippet title={refConsMaxLengthExceeded.title} initialCode={refConsMaxLengthExceeded.code} />
           <p className="text-text-secondary mt-4">
-            A size on a numeric type, such as <Code>int4(1)</Code>, is accepted by the
+            A size on a numeric type, such as <Code>int32(1)</Code>, is accepted by the
             parser and ignored. Only the two variable-length types carry a limit.
           </p>
         </section>
@@ -118,7 +118,7 @@ export function ConstraintsPage() {
             The{' '}
             <Link to="/docs/scripting/schema/tables" className="text-primary hover:text-primary-light font-medium transition-colors">Tables</Link>{' '}
             page shows the basic case; three details matter beyond it. First, a key
-            column must always hold a value: a key over an <Code>Option</Code> column
+            column must always hold a value: a key over an <Code>option</Code> column
             is rejected with <Code>CA_104</Code>:
           </p>
           <ExecutableSnippet title={refConsKeyOptional.title} initialCode={refConsKeyOptional.code} />
@@ -188,9 +188,9 @@ export function ConstraintsPage() {
           <CodeBlock
             language="rql"
             code={`create table ns::name {
-  id: int8 with { auto_increment },
+  id: int64 with { auto_increment },
   label: utf8 with { dictionary: ns::labels },
-  level: int1 with { saturation: error }
+  level: int8 with { saturation: error }
 }`}
           />
           <p className="text-text-secondary mt-4 mb-4">
@@ -213,7 +213,7 @@ export function ConstraintsPage() {
             on a column, and no executed <Code>create index</Code>; the{' '}
             <Link to="/docs/scripting/schema/indexes" className="text-primary hover:text-primary-light font-medium transition-colors">Indexes</Link>{' '}
             page covers what the parser accepts there. Where you need a default today,
-            supply the value in the insert or make the column <Code>Option</Code>.
+            supply the value in the insert or make the column <Code>option</Code>.
           </p>
         </section>
 
@@ -233,7 +233,7 @@ export function ConstraintsPage() {
             </li>
             <li>
               <Code>BOOLEAN_001</Code> / <Code>BOOLEAN_003</Code> - text or a number
-              with no boolean reading written to a <Code>bool</Code> column.
+              with no bool reading written to a <Code>bool</Code> column.
             </li>
             <li>
               <Code>CONSTRAINT_001</Code> / <Code>CONSTRAINT_002</Code> - a{' '}

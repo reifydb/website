@@ -34,7 +34,7 @@ export function DataModelDictionariesPage() {
             <Code>create dictionary ns::name for value_type as id_type</Code>. The ID
             type is an unsigned integer and bounds how many distinct values the
             dictionary can hold. IDs start at 1 and follow insert order, so a{' '}
-            <Code>uint2</Code> allows 65,535; the insert that would need one more
+            <Code>uint16</Code> allows 65,535; the insert that would need one more
             fails with <Code>DICT_001</Code>. Inserting returns the assigned mapping.
             Run the snippets on this page in order:
           </p>
@@ -51,7 +51,7 @@ export function DataModelDictionariesPage() {
             unsigned integer, but the dictionary is unusable: the first insert brings
             down the session instead of returning a typed error, and so does dropping
             it afterwards. Keep the value type <Code>utf8</Code> as well - an{' '}
-            <Code>int4</Code>-valued dictionary accepts inserts and dedups them, but
+            <Code>int32</Code>-valued dictionary accepts inserts and dedups them, but
             renders every value as <Code>0</Code>.
           </Callout>
         </section>

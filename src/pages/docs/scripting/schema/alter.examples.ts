@@ -4,7 +4,7 @@ export const refAlterSetupExample: CodeExample = {
     id: 'ref-alter-setup',
     title: 'A Table to Alter',
     code: `create namespace ref_alter;
-create table ref_alter::users { id: int4, name: utf8 }`,
+create table ref_alter::users { id: int32, name: utf8 }`,
     expected: `id    | namespace | table | created
 ------+-----------+-------+--------
 16416 | ref_alter | users | true`,
@@ -13,7 +13,7 @@ create table ref_alter::users { id: int4, name: utf8 }`,
 export const refAlterAddColumnExample: CodeExample = {
     id: 'ref-alter-add-column',
     title: 'Add a Column',
-    code: `alter table ref_alter::users add column email: Option(utf8)`,
+    code: `alter table ref_alter::users add column email: option(utf8)`,
     expected: `operation  | namespace | table | details
 -----------+-----------+-------+--------
 ADD COLUMN | ref_alter | users | email`,
@@ -22,7 +22,7 @@ ADD COLUMN | ref_alter | users | email`,
 export const refAlterAddColumnPropertyExample: CodeExample = {
     id: 'ref-alter-add-column-property',
     title: 'An Added Column Takes the Same Properties as create table',
-    code: `alter table ref_alter::users add column ticket: int8 with { auto_increment };
+    code: `alter table ref_alter::users add column ticket: int64 with { auto_increment };
 insert ref_alter::users [
   { id: 1, name: "ada", email: "ada@example.com" },
   { id: 2, name: "grace" }
@@ -38,7 +38,7 @@ export const refAlterAddDuplicateExample: CodeExample = {
     id: 'ref-alter-add-duplicate',
     title: 'A Column Name Must Be New',
     description: 'name already exists on the table, so the statement fails with CA_005.',
-    code: `alter table ref_alter::users add column name: int4`,
+    code: `alter table ref_alter::users add column name: int32`,
     expectsError: true,
   };
 
@@ -56,7 +56,7 @@ from ref_alter::users sort { id: asc }`,
 export const refAlterDropColumnExample: CodeExample = {
     id: 'ref-alter-drop-column',
     title: 'Drop a Column',
-    code: `create table ref_alter::staging { id: int4, note: utf8, tmp: bool };
+    code: `create table ref_alter::staging { id: int32, note: utf8, tmp: bool };
 alter table ref_alter::staging drop column tmp`,
     expected: `operation   | namespace | table   | details
 ------------+-----------+---------+--------
@@ -75,7 +75,7 @@ export const refAlterOneActionExample: CodeExample = {
     id: 'ref-alter-one-action',
     title: 'One Action per Statement',
     description: 'A second action after a comma is a parse error (AST_005); write two statements instead.',
-    code: `alter table ref_alter::staging add column a: int4, add column b: int4`,
+    code: `alter table ref_alter::staging add column a: int32, add column b: int32`,
     expectsError: true,
   };
 
@@ -83,8 +83,8 @@ export const refAlterNotATableExample: CodeExample = {
     id: 'ref-alter-not-a-table',
     title: 'Only Tables Can Be Altered',
     description: 'alter table looks up tables only; a view of that name is reported as not found (CA_004).',
-    code: `create deferred view ref_alter::recent { id: int4 } as { from ref_alter::users };
-alter table ref_alter::recent add column x: int4`,
+    code: `create deferred view ref_alter::recent { id: int32 } as { from ref_alter::users };
+alter table ref_alter::recent add column x: int32`,
     expectsError: true,
   };
 
@@ -92,7 +92,7 @@ export const refAlterPartitionSetupExample: CodeExample = {
     id: 'ref-alter-partition-setup',
     title: 'A Partitioned Table',
     code: `create table ref_alter::events {
-  id: int4,
+  id: int32,
   region: utf8
 } with { partition: { by: { region } } };
 insert ref_alter::events [
@@ -159,7 +159,7 @@ export const refAlterPartitionValueStringExample: CodeExample = {
 export const refAlterSequenceExample: CodeExample = {
     id: 'ref-alter-sequence',
     title: 'Reposition an Auto-Increment Sequence',
-    code: `create table ref_alter::tickets { id: int8 with { auto_increment }, title: utf8 };
+    code: `create table ref_alter::tickets { id: int64 with { auto_increment }, title: utf8 };
 insert ref_alter::tickets [{ title: "first" }];
 alter sequence ref_alter::tickets::id set value 1000`,
     expected: `namespace | table   | column | value

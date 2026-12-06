@@ -4,7 +4,7 @@ export const distinctSingleExample: CodeExample = {
     id: 'distinct-single',
     title: 'One Row per Key',
     code: `create namespace tf_distinct;
-create table tf_distinct::visits { id: int4, user: utf8, page: utf8 };
+create table tf_distinct::visits { id: int32, user: utf8, page: utf8 };
 insert tf_distinct::visits [
   { id: 1, user: "ada", page: "/home" },
   { id: 2, user: "grace", page: "/docs" },
@@ -62,7 +62,7 @@ map { page }`,
 export const distinctNoneExample: CodeExample = {
     id: 'distinct-none',
     title: 'none Is a Key Like Any Other',
-    code: `create table tf_distinct::signups { id: int4, referrer: Option(utf8) };
+    code: `create table tf_distinct::signups { id: int32, referrer: option(utf8) };
 insert tf_distinct::signups [
   { id: 1, referrer: "ads" },
   { id: 2 },

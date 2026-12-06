@@ -130,8 +130,8 @@ export function WireFormatsPage() {
             code={`{
   "rql": "FROM app::users FILTER age >= $min AND name == $name",
   "params": {
-    "min":  { "type": "Int4", "value": "18" },
-    "name": { "type": "Utf8", "value": "alice" }
+    "min":  { "type": "int32", "value": "18" },
+    "name": { "type": "utf8", "value": "alice" }
   }
 }`}
           />
@@ -139,25 +139,25 @@ export function WireFormatsPage() {
             Named parameters are an object keyed by name (referenced as{' '}
             <Code>$name</Code>); positional parameters are an array of the same pairs
             (referenced as <Code>$1</Code>, <Code>$2</Code>, ...). The accepted type
-            names are exactly the engine's value types: <Code>None</Code>,{' '}
-            <Code>Boolean</Code>, <Code>Float4</Code>, <Code>Float8</Code>,{' '}
-            <Code>Int1</Code> through <Code>Int16</Code>, <Code>Uint1</Code> through{' '}
-            <Code>Uint16</Code>, <Code>Utf8</Code>, <Code>Uuid4</Code>,{' '}
-            <Code>Uuid7</Code>, <Code>Date</Code>, <Code>DateTime</Code>,{' '}
-            <Code>Time</Code>, <Code>Duration</Code>, <Code>Blob</Code> (hex string),{' '}
-            <Code>Decimal</Code>, and <Code>IdentityId</Code>. An unknown type name or
+            names are exactly the engine's value types: <Code>none</Code>,{' '}
+            <Code>bool</Code>, <Code>float32</Code>, <Code>float64</Code>,{' '}
+            <Code>int8</Code> through <Code>int128</Code>, <Code>uint8</Code> through{' '}
+            <Code>uint128</Code>, <Code>utf8</Code>, <Code>uuid4</Code>,{' '}
+            <Code>uuid7</Code>, <Code>date</Code>, <Code>datetime</Code>,{' '}
+            <Code>time</Code>, <Code>duration</Code>, <Code>blob</Code> (hex string),{' '}
+            <Code>decimal</Code>, and <Code>identityid</Code>. An unknown type name or
             an unparseable value is rejected with <Code>INVALID_PARAMS</Code> before
             anything executes.
           </p>
           <p className="text-text-secondary">
             This is what the client libraries produce under the hood: the TypeScript
-            encoder maps a JS number to the narrowest fitting <Code>Int</Code> type, a
-            string to <Code>Utf8</Code> (UUID-shaped strings to <Code>Uuid4</Code>/
-            <Code>Uuid7</Code>), <Code>null</Code> to <Code>None</Code>, and so on. A
+            encoder maps a JS number to the narrowest fitting <Code>int</Code> type, a
+            string to <Code>utf8</Code> (UUID-shaped strings to <Code>uuid4</Code>/
+            <Code>uuid7</Code>), <Code>null</Code> to <Code>none</Code>, and so on. A
             hand-rolled client just writes the pairs directly - the parameter's
             declared type carries through to the result, so <Code>MAP {'{'} answer: $n{' '}
-            {'}'}</Code> with an <Code>Int4</Code> parameter returns an{' '}
-            <Code>Int4</Code> column.
+            {'}'}</Code> with an <Code>int32</Code> parameter returns an{' '}
+            <Code>int32</Code> column.
           </p>
         </section>
 
@@ -241,13 +241,13 @@ export function WireFormatsPage() {
             language="bash"
             code={`curl -s http://localhost:8090/v1/query \\
   -H 'Content-Type: application/json' \\
-  -d '{"rql": "MAP { answer: $n }", "params": {"n": {"type": "Int4", "value": "42"}}}'`}
+  -d '{"rql": "MAP { answer: $n }", "params": {"n": {"type": "int32", "value": "42"}}}'`}
           />
           <CodeBlock
             className="mt-4"
             language="json"
             code={`{"frames":[{"row_numbers":[],"created_at":[],"updated_at":[],
-  "columns":[{"name":"answer","type":"Int4","payload":["42"]}]}]}`}
+  "columns":[{"name":"answer","type":"int32","payload":["42"]}]}]}`}
           />
           <p className="text-text-secondary mt-4 mb-4">
             The same request with <Code>?format=json</Code> returns the row shape
@@ -257,7 +257,7 @@ export function WireFormatsPage() {
             language="bash"
             code={`curl -s 'http://localhost:8090/v1/query?format=json' \\
   -H 'Content-Type: application/json' \\
-  -d '{"rql": "MAP { answer: $n }", "params": {"n": {"type": "Int4", "value": "42"}}}'
+  -d '{"rql": "MAP { answer: $n }", "params": {"n": {"type": "int32", "value": "42"}}}'
 
 # [[{"answer":"42"}]]`}
           />
@@ -327,9 +327,9 @@ curl -s 'http://localhost:8090/v1/query?format=json' \\
       "created_at": ["1970-01-01T00:00:00.000000000Z", "...", "..."],
       "updated_at": ["1970-01-01T00:00:00.000000000Z", "...", "..."],
       "columns": [
-        { "name": "id",     "type": "Int2", "payload": ["5", "4", "3"] },
-        { "name": "name",   "type": "Utf8", "payload": ["eve", "dan", "cid"] },
-        { "name": "active", "type": { "Option": "Boolean" },
+        { "name": "id",     "type": "int16", "payload": ["5", "4", "3"] },
+        { "name": "name",   "type": "utf8", "payload": ["eve", "dan", "cid"] },
+        { "name": "active", "type": { "option": "bool" },
           "payload": ["true", "false", "\u27EAnone\u27EB"] }
       ]
     }
@@ -353,10 +353,10 @@ curl -s 'http://localhost:8090/v1/query?format=json' \\
               <span className="text-primary font-mono">--</span>
               <span>
                 <Code>type</Code> is the engine value type, PascalCase:{' '}
-                <Code>Boolean</Code>, <Code>Int4</Code>, <Code>Utf8</Code>,{' '}
-                <Code>DateTime</Code>, and so on - the same names parameters use. A
+                <Code>bool</Code>, <Code>int32</Code>, <Code>utf8</Code>,{' '}
+                <Code>datetime</Code>, and so on - the same names parameters use. A
                 nullable column wraps its type as an object,{' '}
-                <Code>{'{"Option": "Boolean"}'}</Code>.
+                <Code>{'{"option": "bool"}'}</Code>.
               </span>
             </li>
             <li className="flex items-start gap-3">
@@ -400,7 +400,7 @@ curl -s 'http://localhost:8090/v1/query?format=json' \\
               <span>
                 Booleans are JSON booleans and missing values are JSON{' '}
                 <Code>null</Code>, but <strong>numbers are JSON strings</strong>{' '}
-                (<Code>{'{"answer": "42"}'}</Code>): Int16/Uint16/Decimal exceed what
+                (<Code>{'{"answer": "42"}'}</Code>): int128/uint128/Decimal exceed what
                 JSON numbers can represent, so everything numeric is stringified
                 uniformly. Non-finite floats become <Code>null</Code>.
               </span>
@@ -495,8 +495,8 @@ followed by:
             get delta, repetitive strings get a dictionary, and so on), so a decoder
             must handle all of them; an encoder may always emit plain. Type codes are
             pinned by the golden fixture <Code>crates/codec/golden/tag/kinds.json</Code>{' '}
-            in the engine repository (<Code>None</Code> 0, <Code>Boolean</Code> 1, ...,{' '}
-            <Code>Utf8</Code> 9, ..., <Code>Blob</Code> 22, ...), and{' '}
+            in the engine repository (<Code>none</Code> 0, <Code>bool</Code> 1, ...,{' '}
+            <Code>utf8</Code> 9, ..., <Code>blob</Code> 22, ...), and{' '}
             <Code>crates/codec/golden/frames/</Code> holds byte-exact sample messages
             to validate a decoder against.
           </p>
@@ -526,7 +526,7 @@ followed by:
   "type": "Query",
   "payload": {
     "rql": "MAP { answer: $n }",
-    "params": { "n": { "type": "Int4", "value": "42" } },
+    "params": { "n": { "type": "int32", "value": "42" } },
     "format": "frames"
   }
 }`}
@@ -552,7 +552,7 @@ followed by:
   "payload": {
     "content_type": "application/vnd.reifydb.frames",
     "body": { "frames": [ { "row_numbers": [], "created_at": [], "updated_at": [],
-      "columns": [ { "name": "answer", "type": "Int4", "payload": ["42"] } ] } ] },
+      "columns": [ { "name": "answer", "type": "int32", "payload": ["42"] } ] } ] },
     "meta": { "fingerprint": "9f3ac2...", "duration": "412us" }
   }
 }`}

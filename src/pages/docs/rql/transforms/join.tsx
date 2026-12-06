@@ -153,9 +153,9 @@ export function JoinPage() {
           <p className="text-text-secondary mb-4">
             Keys are compared by value <em>and</em> type. Both sides of a join in this
             build should be real stored sources - tables, views, ring buffers - whose
-            columns carry a concrete type such as <Code>int4</Code>. An inline record
+            columns carry a concrete type such as <Code>int32</Code>. An inline record
             literal like <Code>{'{ dept_id: 1 }'}</Code> types its number as a generic{' '}
-            <Code>Int</Code>, which never equals an <Code>int4</Code> column, so a join
+            <Code>int</Code>, which never equals an <Code>int32</Code> column, so a join
             against it silently matches nothing; and an inline array used as the
             joined side hits an unimplemented path and crashes the engine rather than
             returning an error. Load the data into a table first, or pin the type with{' '}

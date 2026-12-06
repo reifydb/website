@@ -28,7 +28,7 @@ export function RqlControlFlowWhilePage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Check, run, repeat</h2>
           <p className="text-text-secondary mb-4">
-            The condition is any boolean expression over{' '}
+            The condition is any bool expression over{' '}
             <Link to="/docs/rql/variables" className="text-primary hover:text-primary-light font-medium transition-colors">variables</Link>.
             The body usually reassigns at least one of them - otherwise the condition
             never changes. Declare with <Code>let</Code> once, then reassign with plain{' '}
@@ -46,7 +46,7 @@ export function RqlControlFlowWhilePage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Flags and none</h2>
           <p className="text-text-secondary mb-4">
-            The condition is evaluated from scratch before every pass, so a boolean
+            The condition is evaluated from scratch before every pass, so a bool
             the body flips is a natural shape for "until done" - the exit decision
             lives inside the body, the loop header just reads it:
           </p>

@@ -152,7 +152,7 @@ export const cfMatchLazyArmsExample: CodeExample = {
     title: 'Only the Chosen Arm Is Evaluated',
     description: 'The else arm would fail with CAST_002 if it ran. It never runs, because the first arm matched.',
     code: `let $v = 1;
-let $r = match $v { 1 => "one", else => cast("x", int4) };
+let $r = match $v { 1 => "one", else => cast("x", int32) };
 map { r: $r }`,
     expected: `r
 ---

@@ -46,7 +46,7 @@ export function DatetimeDiffPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Duration representing the difference between the two datetimes.</p>
+          <p className="text-text-secondary">Returns a duration representing the difference between the two datetimes.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

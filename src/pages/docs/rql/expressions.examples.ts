@@ -55,7 +55,7 @@ export const exprFunctionsTableExample: CodeExample = {
     id: 'expr-functions-table',
     title: 'Functions over Table Columns',
     code: `create namespace expr;
-create table expr::events { id: int4, name: utf8, at: date };
+create table expr::events { id: int32, name: utf8, at: date };
 insert expr::events [
   { id: 1, name: "launch", at: @2024-03-15 },
   { id: 2, name: "review", at: @2024-11-02 }
@@ -140,7 +140,7 @@ export const exprResultTypesExample: CodeExample = {
     id: 'expr-result-types',
     title: 'Inspecting Result Types',
     code: `map {
-  int_sum: meta::type(cast(1, int4) + cast(2, int4)),
+  int_sum: meta::type(cast(1, int32) + cast(2, int32)),
   int_div: meta::type(7 / 2),
   dec_div: meta::type(7 / 2.0),
   compare: meta::type(1 == 1),
@@ -148,7 +148,7 @@ export const exprResultTypesExample: CodeExample = {
 }`,
     expected: `int_sum | int_div | dec_div        | compare | concat
 --------+---------+----------------+---------+-------
-Int8    | Int1    | Decimal(10, 6) | Boolean | Utf8`,
+int64    | int8    | decimal(10, 6) | bool | utf8`,
   };
 
 export const rqlExpressionsExamples: CodeExample[] = [

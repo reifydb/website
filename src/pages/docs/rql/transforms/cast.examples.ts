@@ -3,8 +3,8 @@ import type { CodeExample } from '@/lib/examples/types';
 export const castStringToIntExample: CodeExample = {
   id: 'cast-string-to-int',
   title: 'Text to a Number',
-  code: `map { cast("42", int4) }`,
-  expected: `cast("42", int4)
+  code: `map { cast("42", int32) }`,
+  expected: `cast("42", int32)
 ----------------
 42`,
 };
@@ -12,7 +12,7 @@ export const castStringToIntExample: CodeExample = {
 export const castFloatTruncatesExample: CodeExample = {
   id: 'cast-float-truncates',
   title: 'Float to Integer Truncates Toward Zero',
-  code: `map { up: cast(3.9, int4), down: cast(-3.9, int4) }`,
+  code: `map { up: cast(3.9, int32), down: cast(-3.9, int32) }`,
   expected: `up | down
 ---+-----
 3  | -3`,
@@ -40,14 +40,14 @@ export const castColumnExample: CodeExample = {
   id: 'cast-column',
   title: 'Cast a Column',
   code: `create namespace tf_cast;
-create table tf_cast::imports { id: int4, qty: utf8, price: float8 };
+create table tf_cast::imports { id: int32, qty: utf8, price: float64 };
 insert tf_cast::imports [
   { id: 1, qty: "12", price: 2.5 },
   { id: 2, qty: " 7 ", price: 4.0 },
   { id: 3, qty: "3.9", price: 1.25 }
 ];
 from tf_cast::imports
-map { id, qty: cast(qty, int4), id_text: cast(id, utf8) }`,
+map { id, qty: cast(qty, int32), id_text: cast(id, utf8) }`,
   expected: `id | qty | id_text | #rownum
 ---+-----+---------+--------
 3  | 3   | 3       | 3
@@ -59,8 +59,8 @@ export const castInFilterExample: CodeExample = {
   id: 'cast-in-filter',
   title: 'cast Inside a Filter Condition',
   code: `from tf_cast::imports
-filter { cast(qty, int4) >= 7 }
-map { id, qty: cast(qty, int4) }`,
+filter { cast(qty, int32) >= 7 }
+map { id, qty: cast(qty, int32) }`,
   expected: `id | qty | #rownum
 ---+-----+--------
 2  | 7   | 2
@@ -71,7 +71,7 @@ export const castInArithmeticExample: CodeExample = {
   id: 'cast-in-arithmetic',
   title: 'Cast Before You Multiply',
   code: `from tf_cast::imports
-map { id, total: cast(qty, float8) * price }`,
+map { id, total: cast(qty, float64) * price }`,
   expected: `id | total | #rownum
 ---+-------+--------
 3  | 4.875 | 3
@@ -82,7 +82,7 @@ map { id, total: cast(qty, float8) * price }`,
 export const castInInsertExample: CodeExample = {
   id: 'cast-in-insert',
   title: 'cast in an Insert Payload',
-  code: `create table tf_cast::shipments { id: int4, shipped: date };
+  code: `create table tf_cast::shipments { id: int32, shipped: date };
 insert tf_cast::shipments [
   { id: 1, shipped: cast("2024-05-01", date) },
   { id: 2, shipped: cast("2024-05-03", date) }
@@ -97,13 +97,13 @@ from tf_cast::shipments`,
 export const castNoneExample: CodeExample = {
   id: 'cast-none',
   title: 'none Passes Through',
-  code: `create table tf_cast::readings { id: int4, raw: Option(utf8) };
+  code: `create table tf_cast::readings { id: int32, raw: option(utf8) };
 insert tf_cast::readings [
   { id: 1, raw: "21.5" },
   { id: 2 }
 ];
 from tf_cast::readings
-map { id, temp: cast(raw, float8) }`,
+map { id, temp: cast(raw, float64) }`,
   expected: `id | temp   | #rownum
 ---+--------+--------
 2  | ⟪none⟫ | 2
@@ -113,14 +113,14 @@ map { id, temp: cast(raw, float8) }`,
 export const castInvalidNumberExample: CodeExample = {
   id: 'cast-invalid-number',
   title: 'A Value That Does Not Parse',
-  code: `map { cast("abc", int4) }`,
+  code: `map { cast("abc", int32) }`,
   expectsError: true,
 };
 
 export const castOutOfRangeExample: CodeExample = {
   id: 'cast-out-of-range',
   title: 'A Value That Does Not Fit',
-  code: `map { cast(300, int1) }`,
+  code: `map { cast(300, int8) }`,
   expectsError: true,
 };
 
@@ -129,7 +129,7 @@ export const castWholeStatementFailsExample: CodeExample = {
   title: 'One Bad Row Fails the Statement',
   code: `insert tf_cast::readings [{ id: 3, raw: "n/a" }];
 from tf_cast::readings
-map { id, temp: cast(raw, float8) }`,
+map { id, temp: cast(raw, float64) }`,
   expectsError: true,
 };
 
@@ -141,11 +141,11 @@ export const castUnsupportedPairExample: CodeExample = {
 };
 
 export const castFloat4NoiseExample: CodeExample = {
-  id: 'cast-float4-noise',
-  title: 'Widening a float4 Exposes Its Precision',
+  id: 'cast-float32-noise',
+  title: 'Widening a float32 Exposes Its Precision',
   code: `from app::orders
 filter { id == 2 }
-map { total, widened: cast(total, float8) }`,
+map { total, widened: cast(total, float64) }`,
   expected: `total | widened          | #rownum
 ------+------------------+--------
 89.99 | 89.9899978637695 | 2`,

@@ -187,7 +187,7 @@ const resumed = await Client.connect_ws('ws://localhost:8091', { token });`}
   [],
 );
 
-const users = Shape.object({ id: Shape.int4(), name: Shape.string() });
+const users = Shape.object({ id: Shape.int32(), name: Shape.string() });
 
 const frames = await client.query('FROM app::users', null, [users]);
 for (const user of frames[0]) {
@@ -229,7 +229,7 @@ console.log(meta?.fingerprint, meta?.duration);`}
 const admin = await Client.connect_ws('ws://127.0.0.1:9091', { token });
 
 await admin.admin('CREATE NAMESPACE app', null, []);
-await admin.admin('CREATE TABLE app::users { id: Int4, name: Utf8 }', null, []);
+await admin.admin('CREATE TABLE app::users { id: int32, name: utf8 }', null, []);
 
 await admin.disconnect();`}
           />
@@ -269,13 +269,13 @@ const alices = await client.query(
             <Code>{'{type, value}'}</Code> pairs, never as spliced RQL text - use
             parameters for anything that originates outside your program, exactly as
             you would to prevent SQL injection. The encoding picks a type from the
-            value: integers become the smallest fitting <Code>Int</Code> type, other
-            numbers <Code>Float8</Code>, strings <Code>Utf8</Code> (UUID-formatted
-            strings become <Code>Uuid4</Code>/<Code>Uuid7</Code>), booleans{' '}
-            <Code>Boolean</Code>, <Code>bigint</Code>s an unsigned or signed 64/128-bit
-            integer, <Code>Date</Code>s <Code>DateTime</Code>,{' '}
-            <Code>Uint8Array</Code>s <Code>Blob</Code>, and{' '}
-            <Code>null</Code>/<Code>undefined</Code> <Code>None</Code>. When the exact
+            value: integers become the smallest fitting <Code>int</Code> type, other
+            numbers <Code>float64</Code>, strings <Code>utf8</Code> (UUID-formatted
+            strings become <Code>uuid4</Code>/<Code>uuid7</Code>), booleans{' '}
+            <Code>bool</Code>, <Code>bigint</Code>s an unsigned or signed 64/128-bit
+            integer, <Code>Date</Code>s <Code>datetime</Code>,{' '}
+            <Code>Uint8Array</Code>s <Code>blob</Code>, and{' '}
+            <Code>null</Code>/<Code>undefined</Code> <Code>none</Code>. When the exact
             engine type matters, pass a value wrapper from <Code>@reifydb/core</Code>{' '}
             instead:
           </p>
@@ -283,11 +283,11 @@ const alices = await client.query(
             language="typescript"
             code={`import { Int4Value } from '@reifydb/core';
 
-// Force Int4 instead of the auto-picked smallest integer type:
+// Force int32 instead of the auto-picked smallest integer type:
 await client.query(
   'MAP { result: $1 }',
   [new Int4Value(42)],
-  [Shape.object({ result: Shape.int4() })],
+  [Shape.object({ result: Shape.int32() })],
 );`}
           />
         </section>
@@ -299,11 +299,11 @@ await client.query(
             infers the row type from it - <Code>Shape.object({'{ ... }'})</Code>{' '}
             produces an object per row, and each field builder maps an engine type to
             a JavaScript one. The mapping follows what fits without loss:{' '}
-            <Code>int1</Code>/<Code>int2</Code>/<Code>int4</Code> and their unsigned
-            versions become <Code>number</Code>, <Code>int8</Code>/<Code>int16</Code>/
-            <Code>uint8</Code>/<Code>uint16</Code> become <Code>bigint</Code>,{' '}
-            <Code>float4</Code>/<Code>float8</Code> become <Code>number</Code>,{' '}
-            <Code>utf8</Code> becomes <Code>string</Code>, <Code>boolean</Code>{' '}
+            <Code>int8</Code>/<Code>int16</Code>/<Code>int32</Code> and their unsigned
+            versions become <Code>number</Code>, <Code>int64</Code>/<Code>int128</Code>/
+            <Code>uint64</Code>/<Code>uint128</Code> become <Code>bigint</Code>,{' '}
+            <Code>float32</Code>/<Code>float64</Code> become <Code>number</Code>,{' '}
+            <Code>utf8</Code> becomes <Code>string</Code>, <Code>bool</Code>{' '}
             becomes <Code>boolean</Code>, <Code>date</Code>/<Code>datetime</Code>{' '}
             become <Code>Date</Code>, and <Code>decimal</Code>, <Code>time</Code>,{' '}
             <Code>duration</Code>, and the UUID types arrive as strings. Convenience
@@ -314,9 +314,9 @@ await client.query(
           <CodeBlock
             language="typescript"
             code={`const order = Shape.object({
-  id: Shape.int8(),                 // bigint
+  id: Shape.int64(),                 // bigint
   customer: Shape.string(),         // string
-  total: Shape.float8(),            // number
+  total: Shape.float64(),            // number
   placed_at: Shape.datetime(),      // Date
   note: Shape.optional(Shape.string()), // string | undefined
 });
@@ -355,7 +355,7 @@ const first = frames[0][0];
           </p>
           <CodeBlock
             language="typescript"
-            code={`const user_shape = Shape.object({ id: Shape.int4(), name: Shape.string() });
+            code={`const user_shape = Shape.object({ id: Shape.int32(), name: Shape.string() });
 
 const subscription_id = await client.subscribe(
   'from app::users | map { id, name }',
@@ -455,7 +455,7 @@ export function App() {
             language="typescript"
             code={`import { useQueryOne, Shape } from '@reifydb/react';
 
-const user_shape = Shape.object({ id: Shape.int4(), name: Shape.string() });
+const user_shape = Shape.object({ id: Shape.int32(), name: Shape.string() });
 
 export function UserList() {
   const { is_executing, result, error } = useQueryOne('FROM app::users', null, user_shape);
@@ -497,7 +497,7 @@ export function UserList() {
             language="typescript"
             code={`import { useSubscription, Shape } from '@reifydb/react';
 
-const user_shape = Shape.object({ id: Shape.int4(), name: Shape.string() });
+const user_shape = Shape.object({ id: Shape.int32(), name: Shape.string() });
 
 export function LiveUsers() {
   const { changes, is_subscribed } = useSubscription(
@@ -552,7 +552,7 @@ export function LiveUsers() {
 const db = await createWasmDb();
 
 db.admin('CREATE NAMESPACE app');
-db.admin('CREATE TABLE app::users { id: Int4, name: Utf8 }');
+db.admin('CREATE TABLE app::users { id: int32, name: utf8 }');
 
 db.command("INSERT app::users [{ id: 1, name: 'Alice' }]");
 const results = db.query('FROM app::users');

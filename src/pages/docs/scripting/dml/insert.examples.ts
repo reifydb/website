@@ -4,7 +4,7 @@ export const insCreateExample: CodeExample = {
     id: 'scripting-insert-single',
     title: 'Insert a Single Row',
     code: `create namespace ins;
-create table ins::users { id: int4, name: utf8, active: bool };
+create table ins::users { id: int32, name: utf8, active: bool };
 insert ins::users [{ id: 1, name: "ada", active: true }]`,
     expected: `namespace | table | inserted
 ----------+-------+---------
@@ -47,7 +47,7 @@ returning { id, name }`,
 export const insAutoIncrementExample: CodeExample = {
     id: 'scripting-insert-auto-increment',
     title: 'Auto-Increment Assigns the ID',
-    code: `create table ins::tickets { id: int8 with { auto_increment }, title: utf8 };
+    code: `create table ins::tickets { id: int64 with { auto_increment }, title: utf8 };
 insert ins::tickets [{ title: "first" }, { title: "second" }]
 returning { id, title }`,
     expected: `id | title  | #rownum
@@ -59,7 +59,7 @@ returning { id, title }`,
 export const insOptionalExample: CodeExample = {
     id: 'scripting-insert-optional',
     title: 'Optional Columns Default to none',
-    code: `create table ins::contacts { id: int4, name: utf8, email: Option(utf8) };
+    code: `create table ins::contacts { id: int32, name: utf8, email: option(utf8) };
 insert ins::contacts [
   { id: 1, name: "ada", email: "ada@example.com" },
   { id: 2, name: "grace", email: none },
@@ -76,7 +76,7 @@ from ins::contacts sort { id: asc }`,
 export const insMissingRequiredExample: CodeExample = {
     id: 'scripting-insert-missing-required',
     title: 'A Required Column Cannot Be Omitted',
-    description: 'name is not Option(utf8), so leaving it out fails with CONSTRAINT_007 and nothing is inserted.',
+    description: 'name is not option(utf8), so leaving it out fails with CONSTRAINT_007 and nothing is inserted.',
     code: `insert ins::contacts [{ id: 4 }]`,
     expectsError: true,
   };
@@ -84,7 +84,7 @@ export const insMissingRequiredExample: CodeExample = {
 export const insTypeMismatchExample: CodeExample = {
     id: 'scripting-insert-type-mismatch',
     title: 'Values Are Type-Checked on Insert',
-    description: 'A string that is not a number cannot become an int4, so the insert fails with CAST_002.',
+    description: 'A string that is not a number cannot become an int32, so the insert fails with CAST_002.',
     code: `insert ins::users [{ id: "oops", name: "x", active: true }]`,
     expectsError: true,
   };
@@ -105,7 +105,7 @@ ins       | events     | 2`,
 export const insSeriesExample: CodeExample = {
     id: 'scripting-insert-series',
     title: 'Insert into a Series',
-    code: `create series ins::readings { ts: datetime, value: float8 } with { key: ts };
+    code: `create series ins::readings { ts: datetime, value: float64 } with { key: ts };
 insert ins::readings [{ ts: datetime::from_epoch_millis(1000), value: 21.5 }]`,
     expected: `namespace | series   | inserted
 ----------+----------+---------
@@ -115,7 +115,7 @@ ins       | readings | 1`,
 export const insDictionaryExample: CodeExample = {
     id: 'scripting-insert-dictionary',
     title: 'Insert into a Dictionary',
-    code: `create dictionary ins::countries for utf8 as uint2;
+    code: `create dictionary ins::countries for utf8 as uint16;
 insert ins::countries [{ value: "de" }, { value: "jp" }]`,
     expected: `namespace | dictionary | id | value
 ----------+------------+----+------

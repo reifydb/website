@@ -4,7 +4,7 @@ export const patchReplaceExample: CodeExample = {
     id: 'patch-replace',
     title: 'Overwrite a Column in Place',
     code: `create namespace tf_patch;
-create table tf_patch::items { id: int4, price: float8, qty: Option(int4), status: utf8 };
+create table tf_patch::items { id: int32, price: float64, qty: option(int32), status: utf8 };
 insert tf_patch::items [
   { id: 1, price: 2.5, qty: 4, status: "new" },
   { id: 2, price: 10.0, status: "new" },
@@ -93,9 +93,9 @@ patch { was: meta::type(qty), qty: "5" }
 map { id, was, qty, now: meta::type(qty) }`,
     expected: `id | was          | qty | now  | #rownum
 ---+--------------+-----+------+--------
-3  | Option(Int4) | 5   | Utf8 | 3
-2  | Option(Int4) | 5   | Utf8 | 2
-1  | Option(Int4) | 5   | Utf8 | 1`,
+3  | option(int32) | 5   | utf8 | 3
+2  | option(int32) | 5   | utf8 | 2
+1  | option(int32) | 5   | utf8 | 1`,
   };
 
 export const patchNoneExample: CodeExample = {

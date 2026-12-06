@@ -24,7 +24,7 @@ export function DurationNegatePage() {
             <tbody><tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>duration</code></td><td className="p-2 sm:p-3">Duration</td><td className="p-2 sm:p-3">The duration to negate.</td></tr></tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Duration with its sign flipped.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a duration with its sign flipped.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={durationNegate.title} initialCode={durationNegate.code} />

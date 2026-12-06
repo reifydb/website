@@ -34,7 +34,7 @@ Before answering, read https://reifydb.com/llms.txt and then the page that
 covers the operator or statement you are about to use.`;
 
 const exampleScript = `create namespace shop;
-create table shop::orders { id: int4, customer: utf8, amount: int8 };
+create table shop::orders { id: int32, customer: utf8, amount: int64 };
 insert shop::orders [
   { id: 1, customer: "ada", amount: 40 },
   { id: 2, customer: "grace", amount: 25 },
@@ -151,7 +151,7 @@ curl -s https://reifydb.com/llms-full.txt | grep -n '^URL: '`}
               <strong>The missing value is <Code>none</Code>, never null.</strong>{' '}
               <Code>x == none</Code> evaluates to <Code>none</Code> and matches nothing;
               use <Code>is::none(x)</Code> and <Code>is::some(x)</Code>. Optional columns
-              are declared <Code>Option(type)</Code>. See{' '}
+              are declared <Code>option(type)</Code>. See{' '}
               <L to="/docs/concepts/none">Working with none</L>.
             </Item>
             <Item>

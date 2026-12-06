@@ -5,7 +5,7 @@ export const withStorageOptionsExample: CodeExample = {
     title: 'Configure Storage at Creation',
     code: `create namespace rql_with;
 create ringbuffer rql_with::recent_errors {
-  id: int4,
+  id: int32,
   message: utf8
 } with { capacity: 2 };
 insert rql_with::recent_errors [
@@ -25,7 +25,7 @@ export const withRowTtlExample: CodeExample = {
     title: 'Row Settings on a Table',
     code: `create table rql_with::sessions {
   token: utf8,
-  user_id: int4
+  user_id: int32
 } with { time: processing, row: { ttl: 30m } };
 insert rql_with::sessions [{ token: "a1", user_id: 1 }];
 from rql_with::sessions`,
@@ -38,7 +38,7 @@ export const withColumnOptionsExample: CodeExample = {
     id: 'with-column-options',
     title: 'Options on a Column',
     code: `create table rql_with::tickets {
-  id: int8 with { auto_increment },
+  id: int64 with { auto_increment },
   title: utf8
 };
 insert rql_with::tickets [{ title: "first" }, { title: "second" }];
@@ -70,7 +70,7 @@ export const withUnknownKeyExample: CodeExample = {
     title: 'Unknown Keys Are Rejected',
     description: 'Each construct validates its with block; a key it does not know is a parse error.',
     code: `create table rql_with::broken {
-  id: int4
+  id: int32
 } with { color: "red" }`,
     expectsError: true,
   };

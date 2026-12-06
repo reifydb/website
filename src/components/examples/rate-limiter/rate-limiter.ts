@@ -5,10 +5,10 @@ export type User = (typeof USERS)[number];
 
 export const RING = 'limits::requests';
 
-export const RING_DDL = `create ringbuffer ${RING} { id: int8, user: utf8, at: datetime }
+export const RING_DDL = `create ringbuffer ${RING} { id: int64, user: utf8, at: datetime }
 with { capacity: ${LIMIT}, partition: { by: { user } } }`;
 
-export const PROCEDURE_DDL = `create procedure limits::request { id: int8, user: utf8 } as {
+export const PROCEDURE_DDL = `create procedure limits::request { id: int64, user: utf8 } as {
   from ${RING}
   filter { user == $user and at > datetime::subtract(datetime::now(), duration::seconds(${WINDOW_MS / 1000})) }
   aggregate { in_window: math::count(id) } by { user }

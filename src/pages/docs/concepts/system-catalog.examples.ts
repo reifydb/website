@@ -57,11 +57,11 @@ export const conceptsSystemCatalogCreateExample: CodeExample = {
     title: 'Create Objects, Then Find the Namespace',
     code: `create namespace cpt_syscat;
 create table cpt_syscat::orders {
-  id: int8 with { auto_increment },
-  total: float8,
+  id: int64 with { auto_increment },
+  total: float64,
   status: utf8
 };
-create table cpt_syscat::customers { id: int4, name: utf8 };
+create table cpt_syscat::customers { id: int32, name: utf8 };
 from system::namespaces filter { name == "cpt_syscat" }`,
     expected: `id    | name       | local_name | parent_id
 ------+------------+------------+----------
@@ -89,9 +89,9 @@ sort { position: asc }
 map { name, type, position, auto_increment }`,
     expected: `name   | type   | position | auto_increment
 -------+--------+----------+---------------
-id     | Int8   | 0        | true
-total  | Float8 | 1        | false
-status | Utf8   | 2        | false`,
+id     | int64   | 0        | true
+total  | float64 | 1        | false
+status | utf8   | 2        | false`,
   };
 
 export const conceptsSystemCatalogTypesExample: CodeExample = {
@@ -100,8 +100,8 @@ export const conceptsSystemCatalogTypesExample: CodeExample = {
     code: `from system::types filter { id == 3 or id == 7 or id == 9 }`,
     expected: `id | name
 ---+-------
-3  | float8
-7  | int8
+3  | float64
+7  | int64
 9  | utf8`,
   };
 
@@ -114,12 +114,12 @@ sort { position: asc }
 map { name, type, position }`,
     expected: `name           | type  | position
 ---------------+-------+---------
-id             | Uint8 | 0
-namespace_id   | Uint8 | 1
-name           | Utf8  | 2
-primary_key_id | Uint8 | 3
-time_domain    | Utf8  | 4
-time_column    | Utf8  | 5`,
+id             | uint64 | 0
+namespace_id   | uint64 | 1
+name           | utf8  | 2
+primary_key_id | uint64 | 3
+time_domain    | utf8  | 4
+time_column    | utf8  | 5`,
   };
 
 export const conceptsSystemCatalogViewFlowExample: CodeExample = {
@@ -127,7 +127,7 @@ export const conceptsSystemCatalogViewFlowExample: CodeExample = {
     title: 'A View Registers a Flow',
     code: `create deferred view cpt_syscat::order_totals {
   status: utf8,
-  total: float8
+  total: float64
 } as {
   from cpt_syscat::orders
   aggregate { total: math::sum(total) } by { status }

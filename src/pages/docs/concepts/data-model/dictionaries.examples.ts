@@ -4,7 +4,7 @@ export const dmDictionariesCreateExample: CodeExample = {
     id: 'dm-dictionaries-create',
     title: 'Create a Dictionary and Intern Values',
     code: `create namespace dm_dict;
-create dictionary dm_dict::symbols for utf8 as uint2;
+create dictionary dm_dict::symbols for utf8 as uint16;
 insert dm_dict::symbols [
   { value: "AAPL" },
   { value: "MSFT" },
@@ -42,7 +42,7 @@ export const dmDictionariesColumnExample: CodeExample = {
     title: 'Dictionary-Encode a Table Column',
     code: `create table dm_dict::trades {
   symbol: utf8 with { dictionary: dm_dict::symbols },
-  qty: int4
+  qty: int32
 };
 insert dm_dict::trades [
   { symbol: "AAPL", qty: 100 },
@@ -88,7 +88,7 @@ export const dmDictionariesSharedExample: CodeExample = {
     title: 'One Dictionary Backs Many Columns',
     code: `create table dm_dict::quotes {
   symbol: utf8 with { dictionary: dm_dict::symbols },
-  px: float8
+  px: float64
 };
 insert dm_dict::quotes [
   { symbol: "AAPL", px: 189.5 },

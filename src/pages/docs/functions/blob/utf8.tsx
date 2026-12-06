@@ -34,7 +34,7 @@ export function BlobUtf8Page() {
               <tbody>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>value</code></td>
-                  <td className="p-2 sm:p-3">Blob / Utf8</td>
+                  <td className="p-2 sm:p-3">Blob / utf8</td>
                   <td className="p-2 sm:p-3">The blob to decode or string to encode</td>
                 </tr>
               </tbody>

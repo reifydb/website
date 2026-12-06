@@ -29,7 +29,7 @@ export const litNumericTypesExample: CodeExample = {
 }`,
     expected: `small | medium | large | huge | decimal       | exponent
 ------+--------+-------+------+---------------+--------------
-Int1  | Int2   | Int4  | Int8 | Decimal(2, 1) | Decimal(4, 0)`,
+int8  | int16   | int32  | int64 | decimal(2, 1) | decimal(4, 0)`,
   };
 
 export const litDecimalExactExample: CodeExample = {
@@ -49,9 +49,9 @@ export const litDecimalExactExample: CodeExample = {
 export const litRangeExample: CodeExample = {
     id: 'literals-range',
     title: 'A Literal Must Fit Its Column',
-    description: 'int1 holds -128..127, so inserting 300 fails with NUMBER_002 and the whole request rolls back.',
+    description: 'int8 holds -128..127, so inserting 300 fails with NUMBER_002 and the whole request rolls back.',
     code: `create namespace lit;
-create table lit::readings { id: int1, value: float8 };
+create table lit::readings { id: int8, value: float64 };
 insert lit::readings [{ id: 300, value: 1.5 }]`,
     expectsError: true,
   };
@@ -88,7 +88,7 @@ Hello, Alice! | 3 items | 55     | 5`,
 
 export const litBooleanExample: CodeExample = {
     id: 'literals-boolean',
-    title: 'Boolean Literals',
+    title: 'bool Literals',
     code: `from [{ id: 1, age: 20 }]
 map { id, enabled: true, archived: false, adult: age >= 18 }`,
     expected: `id | enabled | archived | adult
@@ -154,7 +154,7 @@ export const litTemporalTypesExample: CodeExample = {
 }`,
     expected: `day  | clock | instant  | span
 -----+-------+----------+---------
-Date | Time  | DateTime | Duration`,
+date | time  | datetime | duration`,
   };
 
 export const litDurationFormsExample: CodeExample = {
@@ -187,7 +187,7 @@ true    | true  | true`,
 
 export const litDateAddExample: CodeExample = {
     id: 'literals-date-add',
-    title: 'Shift a Date with date::add',
+    title: 'Shift a date with date::add',
     code: `map { later: date::add(@2024-03-15, @P10D) }`,
     expected: `later
 ----------
@@ -196,8 +196,8 @@ export const litDateAddExample: CodeExample = {
 
 export const litDatePlusDurationExample: CodeExample = {
     id: 'literals-date-plus-duration',
-    title: 'No Operator Adds a Duration to a Date',
-    description: 'Date + Duration is a typed error (OPERATOR_017); use date::add instead.',
+    title: 'No Operator Adds a duration to a date',
+    description: 'Date + duration is a typed error (OPERATOR_017); use date::add instead.',
     code: `map { later: @2024-03-15 + @P1D }`,
     expectsError: true,
   };
@@ -214,15 +214,15 @@ export const litCastExample: CodeExample = {
     id: 'literals-cast',
     title: 'Pin a Literal to a Type with cast',
     code: `map {
-  as_int4: meta::type(cast(42, int4)),
-  as_float4: meta::type(cast(3.5, float4)),
+  as_int4: meta::type(cast(42, int32)),
+  as_float4: meta::type(cast(3.5, float32)),
   as_text: cast(42, utf8),
-  from_text: cast("42", int4) + 1,
+  from_text: cast("42", int32) + 1,
   as_bool: cast("true", bool)
 }`,
     expected: `as_int4 | as_float4 | as_text | from_text | as_bool
 --------+-----------+---------+-----------+--------
-Int4    | Float4    | 42      | 43        | true`,
+int32    | float32    | 42      | 43        | true`,
   };
 
 export const literalsExamples: CodeExample[] = [

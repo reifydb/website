@@ -25,7 +25,7 @@ export function DurationMonthsPage() {
             <tbody><tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>count</code></td><td className="p-2 sm:p-3">Integer</td><td className="p-2 sm:p-3">The number of months for the duration.</td></tr></tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Duration representing the specified number of months.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a duration representing the specified number of months.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={durationMonths.title} initialCode={durationMonths.code} />

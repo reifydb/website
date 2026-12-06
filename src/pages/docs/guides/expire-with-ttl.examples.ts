@@ -4,7 +4,7 @@ export const ttlCreateTableExample: CodeExample = {
   id: 'ttl-create-table',
   title: 'A Session Table That Cleans Itself Up',
   code: `create namespace ttlg;
-create table ttlg::sessions { id: int4, user_id: int4, token: utf8 } with {
+create table ttlg::sessions { id: int32, user_id: int32, token: utf8 } with {
   time: processing,
   row: { ttl: 1h }
 }`,
@@ -16,7 +16,7 @@ create table ttlg::sessions { id: int4, user_id: int4, token: utf8 } with {
 export const ttlCreateViewExample: CodeExample = {
   id: 'ttl-create-view',
   title: 'A View over the Sessions',
-  code: `create transactional view ttlg::active_sessions { id: int4, user_id: int4 } as {
+  code: `create transactional view ttlg::active_sessions { id: int32, user_id: int32 } as {
   from ttlg::sessions
   map { id, user_id }
 }`,

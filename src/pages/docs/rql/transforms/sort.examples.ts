@@ -4,7 +4,7 @@ export const sortAscExample: CodeExample = {
     id: 'sort-asc',
     title: 'Ascending',
     code: `create namespace tf_sort;
-create table tf_sort::orders { id: int4, customer: utf8, total: float8, note: Option(utf8) };
+create table tf_sort::orders { id: int32, customer: utf8, total: float64, note: option(utf8) };
 insert tf_sort::orders [
   { id: 1, customer: "ada", total: 30.5, note: "rush" },
   { id: 2, customer: "bob", total: 12.0 },

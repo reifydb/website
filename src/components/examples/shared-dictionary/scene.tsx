@@ -218,7 +218,7 @@ export default function SharedDictionaryScene({ howTo }: SceneProps) {
           <div className="example-board shared-dictionary__dict">
             <div className="example-board__head">
               <span className="example-board__title">fleet::names</span>
-              <span className="example-board__meta">dictionary, utf8 → uint2</span>
+              <span className="example-board__meta">dictionary, utf8 → uint16</span>
             </div>
             <div className="shared-dictionary__entries">
               {view.names.map((entry) => (

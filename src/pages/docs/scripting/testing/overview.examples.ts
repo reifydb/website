@@ -32,7 +32,7 @@ export const tstCreateExample: CodeExample = {
     id: 'tst-create',
     title: 'Define a Test',
     code: `create namespace tst;
-create table tst::items { id: int4, name: utf8 };
+create table tst::items { id: int32, name: utf8 };
 insert tst::items [{ id: 1, name: "Widget" }, { id: 2, name: "Gadget" }];
 create test tst::items_have_ids {
   from tst::items | assert { id > 0 }

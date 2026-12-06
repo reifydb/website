@@ -52,7 +52,7 @@ export function DateDiffPage() {
                 </tr>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>unit</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">The unit of time to return (e.g., "days", "hours")</td>
                 </tr>
               </tbody>

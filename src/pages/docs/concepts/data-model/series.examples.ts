@@ -5,8 +5,8 @@ export const dmSeriesIntegerKeyExample: CodeExample = {
     title: 'A Series Ordered by an Integer Key',
     code: `create namespace dm_srs;
 create series dm_srs::readings {
-  seq: int8,
-  celsius: float8
+  seq: int64,
+  celsius: float64
 } with { key: seq };
 insert dm_srs::readings [
   { seq: 1, celsius: 21.5 },
@@ -26,7 +26,7 @@ export const dmSeriesDatetimeKeyExample: CodeExample = {
     title: 'A Series Keyed by Time',
     code: `create series dm_srs::temps {
   at: datetime,
-  celsius: float8
+  celsius: float64
 } with { key: at, precision: millisecond };
 insert dm_srs::temps [
   { at: datetime::from_epoch_millis(1704067200000), celsius: 5.5 },
@@ -75,7 +75,7 @@ export const dmSeriesTagExample: CodeExample = {
     code: `create enum dm_srs::origin { Sensor { location: utf8 }, Manual };
 create series dm_srs::tagged_readings {
   at: datetime,
-  v: float8
+  v: float64
 } with { key: at, tag: dm_srs::origin, precision: microsecond }`,
   };
 
@@ -96,7 +96,7 @@ export const dmSeriesPrecisionExample: CodeExample = {
     title: 'Precision Truncates Keys on Write',
     code: `create series dm_srs::coarse {
   at: datetime,
-  hits: int4
+  hits: int32
 } with { key: at, precision: second };
 insert dm_srs::coarse [
   { at: datetime::from_epoch_millis(1704067201500), hits: 12 },
@@ -114,8 +114,8 @@ export const dmSeriesPartitionExample: CodeExample = {
     title: 'One Ordered Timeline per Partition',
     code: `create series dm_srs::per_sensor {
   at: datetime,
-  sensor: int4,
-  celsius: float8
+  sensor: int32,
+  celsius: float64
 } with { key: at, partition: { by: { sensor } } };
 insert dm_srs::per_sensor [
   { at: datetime::from_epoch_millis(1000), sensor: 1, celsius: 10.5 },

@@ -116,7 +116,7 @@ export const cfClosuresUdfDmlExample: CodeExample = {
     id: 'cf-closures-udf-dml',
     title: 'Wrap a Write in a udf',
     code: `create namespace cf_clo;
-create table cf_clo::counters { name: utf8, hits: int4 };
+create table cf_clo::counters { name: utf8, hits: int32 };
 insert cf_clo::counters [{ name: "visits", hits: 0 }];
 udf bump($n) { update cf_clo::counters { hits: hits + 1 } filter { name == $n } };
 bump("visits");

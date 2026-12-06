@@ -49,7 +49,7 @@ const astRows: CodeRow[] = [
   ['AST_003', <>Expected an identifier, found a keyword such as <Code>call</Code> or <Code>grant</Code> in a name position.</>, <>Rename, or write the name in backticks. See <L to="/docs/resources/keywords">Keywords</L>.</>],
   ['AST_005', <>Unexpected token: the message says what was expected and what was found. Raised by <Code>&amp;&amp;</Code> inside a filter, a postfix <Code>if not exists</Code>, a bare hard keyword, a missing <Code>capacity</Code>.</>, <>Read the "expected ..." part; it names the token the parser wanted at that spot.</>],
   ['AST_006', <>Unsupported token: the token exists but is not allowed here. <Code>??</Code>, <Code>&amp;&amp;</Code> in a map, or a hard keyword such as <Code>filter</Code> used as a column reference.</>, <>Use <Code>and</Code>, <Code>or</Code>, <Code>not</Code>; wrap keyword-named columns in backticks.</>],
-  ['AST_008', <>Cannot find type: a column type that does not exist, including <Code>Option(...)</Code> around an enum.</>, <>Use a type from <L to="/docs/concepts/data-types">Data Types</L>; an enum column is written without <Code>Option</Code>.</>],
+  ['AST_008', <>Cannot find type: a column type that does not exist, including <Code>option(...)</Code> around an enum.</>, <>Use a type from <L to="/docs/concepts/data-types">Data Types</L>; an enum column is written without <Code>option</Code>.</>],
   ['AST_009', <>Unsupported query syntax: a form the parser recognizes but cannot use here, such as <Code>for $row in (from ...)</Code> or a bare <Code>insert</Code>.</>, <>Bind the source to a variable first for <Code>for</Code>; give the statement its target.</>],
 ];
 
@@ -102,7 +102,7 @@ const exprRows: CodeRow[] = [
   ['OPERATOR_017', <><Code>+</Code> between incompatible types, such as a date and a duration.</>, <>Use the typed function instead: <L to="/docs/functions/date/add">date::add</L>.</>],
   ['OPERATOR_022', <><Code>==</Code> between incompatible types, such as text and a number.</>, <>Cast one side; comparisons across types are errors, not <Code>false</Code>.</>],
   ['NUMBER_001', <>Invalid number format, usually as the cause under <Code>CAST_002</Code>.</>, <>Fix the input text.</>],
-  ['NUMBER_002', <>Number out of range for the column type, such as 300 into <Code>int1</Code>.</>, <>Widen the type or fix the value; nothing is clamped or wrapped.</>],
+  ['NUMBER_002', <>Number out of range for the column type, such as 300 into <Code>int8</Code>.</>, <>Widen the type or fix the value; nothing is clamped or wrapped.</>],
   ['NUMBER_007', <>Division by zero.</>, <>Guard the divisor, or use the <L to="/docs/functions/arithmetic-policies">arithmetic policies</L>.</>],
   ['FUNCTION_001', <>Unknown function name.</>, <>Check the <L to="/docs/functions">function index</L>; names are <Code>namespace::name</Code>.</>],
   ['FUNCTION_002', <>Wrong number of arguments.</>, <>The message states how many the function expects.</>],
@@ -115,7 +115,7 @@ const exprRows: CodeRow[] = [
 ];
 
 const integrityRows: CodeRow[] = [
-  ['CONSTRAINT_007', <><Code>none</Code> into a column that is not <Code>Option(...)</Code>. Also raised when an enum column receives a string literal instead of a variant path.</>, <>Declare the column <Code>Option(type)</Code>, or supply a value.</>],
+  ['CONSTRAINT_007', <><Code>none</Code> into a column that is not <Code>option(...)</Code>. Also raised when an enum column receives a string literal instead of a variant path.</>, <>Declare the column <Code>option(type)</Code>, or supply a value.</>],
   ['INDEX_001', <>Primary key violation: the insert repeats a key inserted since <Code>create primary key</Code> ran. Rows that existed before the key was declared are not indexed, so repeating one of them is accepted.</>, <>Make the key unique, or update the existing row. Declare the key before loading data.</>],
   ['SEQUENCE_002', <><Code>alter sequence</Code> on a column that has no <Code>auto_increment</Code>.</>, <>Only sequence-backed columns can be repositioned.</>],
   ['QUERY_001', <>Column not found in <Code>sort</Code>. A missing column in <Code>map</Code> silently yields <Code>none</Code>, and in <Code>filter</Code> silently matches nothing.</>, <>Check the name and the stage: a column dropped by an earlier <Code>map</Code> is gone.</>],

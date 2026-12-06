@@ -4,7 +4,7 @@ export const txnAtomicScriptExample: CodeExample = {
     id: 'txn-atomic-script',
     title: 'A Multi-Statement Command Commits Atomically',
     code: `create namespace txn;
-create table txn::accounts { id: int4, owner: utf8, balance: int8 };
+create table txn::accounts { id: int32, owner: utf8, balance: int64 };
 insert txn::accounts [
   { id: 1, owner: "ada", balance: 100 },
   { id: 2, owner: "grace", balance: 50 }
@@ -23,7 +23,7 @@ export const txnRollbackErrorExample: CodeExample = {
     title: 'An Error Rolls Back the Whole Request',
     description: 'The update executes, then the cast fails. Because both run in one transaction, the update is rolled back too.',
     code: `update txn::accounts { balance: 0 } filter { owner == "ada" };
-map { oops: cast("not a number", int4) }`,
+map { oops: cast("not a number", int32) }`,
     expectsError: true,
   };
 
@@ -40,8 +40,8 @@ export const txnRollbackVerifyExample: CodeExample = {
 export const txnViewSetupExample: CodeExample = {
     id: 'txn-view-setup',
     title: 'A Transactional View over a Table',
-    code: `create table txn::orders { id: int4, total: int8 };
-create transactional view txn::big_orders { id: int4, total: int8 } as {
+    code: `create table txn::orders { id: int32, total: int64 };
+create transactional view txn::big_orders { id: int32, total: int64 } as {
   from txn::orders
   filter { total >= 30 }
   map { id, total }
@@ -81,7 +81,7 @@ from txn::big_orders`,
 export const txnDeferredSetupExample: CodeExample = {
     id: 'txn-deferred-setup',
     title: 'A Deferred View over the Same Table',
-    code: `create deferred view txn::order_count { orders: int8 } as {
+    code: `create deferred view txn::order_count { orders: int64 } as {
   from txn::orders
   aggregate { orders: math::count(id) } by {}
 }`,

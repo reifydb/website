@@ -4,7 +4,7 @@ export const resErrorsSetupExample: CodeExample = {
     id: 'res-errors-setup',
     title: 'A Table to Fail Against',
     code: `create namespace res_err;
-create table res_err::items { id: int4, name: utf8 };
+create table res_err::items { id: int32, name: utf8 };
 insert res_err::items [{ id: 1, name: "a" }];
 from res_err::items`,
     expected: `id | name | #rownum
@@ -39,7 +39,7 @@ export const resErrorsCastExample: CodeExample = {
     id: 'res-errors-cast',
     title: 'CAST_002 Wrapping NUMBER_001',
     description: 'The cast fails, and the nested cause says why: the text is not a number.',
-    code: `map { cast("abc", int4) }`,
+    code: `map { cast("abc", int32) }`,
     expectsError: true,
   };
 
@@ -67,8 +67,8 @@ export const resErrorsQueryColumnExample: CodeExample = {
 export const resErrorsViewSetupExample: CodeExample = {
     id: 'res-errors-view-setup',
     title: 'A View Over a Table',
-    code: `create table res_err::orders { id: int4, total: float8 };
-create view res_err::revenue { total: float8 } as {
+    code: `create table res_err::orders { id: int32, total: float64 };
+create view res_err::revenue { total: float64 } as {
   from res_err::orders
   aggregate { total: math::sum(total) } by {}
 }`,

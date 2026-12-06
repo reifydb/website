@@ -4,8 +4,8 @@ export const dmViewsTransactionalExample: CodeExample = {
     id: 'dm-views-transactional',
     title: 'A View Aggregates Its Source',
     code: `create namespace dm_vw;
-create table dm_vw::orders { id: int4, region: utf8, total: float8 };
-create view dm_vw::revenue { region: utf8, revenue: float8 } as {
+create table dm_vw::orders { id: int32, region: utf8, total: float64 };
+create view dm_vw::revenue { region: utf8, revenue: float64 } as {
   from dm_vw::orders
   aggregate { revenue: math::sum(total) } by { region }
 }`,
@@ -37,8 +37,8 @@ us     | 20      | 2`,
 export const dmViewsFilterMembershipExample: CodeExample = {
     id: 'dm-views-filter-membership',
     title: 'Rows Enter and Leave a Filtered View',
-    code: `create table dm_vw::users { id: int4, name: utf8, active: bool };
-create view dm_vw::active_users { id: int4, name: utf8 } as {
+    code: `create table dm_vw::users { id: int32, name: utf8, active: bool };
+create view dm_vw::active_users { id: int32, name: utf8 } as {
   from dm_vw::users
   filter { active == true }
   map { id, name }
@@ -85,7 +85,7 @@ export const dmViewsFilterLeaveReadExample: CodeExample = {
 export const dmViewsGateExample: CodeExample = {
     id: 'dm-views-gate',
     title: 'GATE Tracks Membership Explicitly',
-    code: `create view dm_vw::gated_users { id: int4, name: utf8 } as {
+    code: `create view dm_vw::gated_users { id: int32, name: utf8 } as {
   from dm_vw::users
   gate { active }
   map { id, name }
@@ -113,7 +113,7 @@ export const dmViewsGateReadExample: CodeExample = {
 export const dmViewsDeferredExample: CodeExample = {
     id: 'dm-views-deferred',
     title: 'A Deferred View Catches Up After the Commit',
-    code: `create deferred view dm_vw::order_count { orders: int8 } as {
+    code: `create deferred view dm_vw::order_count { orders: int64 } as {
   from dm_vw::orders
   aggregate { orders: math::count(id) } by {}
 }`,
@@ -140,9 +140,9 @@ export const dmViewsDeferredReadExample: CodeExample = {
 export const dmViewsRingbufferBackedExample: CodeExample = {
     id: 'dm-views-ringbuffer-backed',
     title: 'A View Backed by a Ring Buffer',
-    code: `create table dm_vw::clicks { id: int4, page: utf8 };
+    code: `create table dm_vw::clicks { id: int32, page: utf8 };
 create deferred ringbuffer view dm_vw::recent_clicks {
-  id: int4,
+  id: int32,
   page: utf8
 } with { capacity: 2 } as {
   from dm_vw::clicks
@@ -178,22 +178,22 @@ export const dmViewsSeriesBackedExample: CodeExample = {
     title: 'A View Backed by a Series',
     code: `create deferred series view dm_vw::click_log {
   ts: datetime,
-  id: int4
+  id: int32
 } with { key: ts, precision: millisecond } as {
   from dm_vw::clicks
-  map { ts: datetime::from_epoch_millis(cast(id, int8) * 1000), id }
+  map { ts: datetime::from_epoch_millis(cast(id, int64) * 1000), id }
 }`,
   };
 
 export const dmViewsChainExample: CodeExample = {
     id: 'dm-views-chain',
     title: 'Views Can Source From Other Views',
-    code: `create view dm_vw::big_clicks { id: int4 } as {
+    code: `create view dm_vw::big_clicks { id: int32 } as {
   from dm_vw::clicks
   filter { id > 1 }
   map { id }
 };
-create view dm_vw::biggest_clicks { id: int4 } as {
+create view dm_vw::biggest_clicks { id: int32 } as {
   from dm_vw::big_clicks
   filter { id > 2 }
   map { id }
@@ -222,7 +222,7 @@ export const dmViewsChainReadExample: CodeExample = {
 export const dmViewsSortedExample: CodeExample = {
     id: 'dm-views-sorted',
     title: 'Materialized Sort Order',
-    code: `create view dm_vw::sorted_clicks { id: int4 } as {
+    code: `create view dm_vw::sorted_clicks { id: int32 } as {
   from dm_vw::clicks
   map { id }
   sort { id: desc }

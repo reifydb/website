@@ -5,13 +5,13 @@ import type { WasmDB } from '@/lib/wasm-db';
 type Row = Record<string, unknown>;
 
 const TRANSFER = `create namespace ex_proc;
-create table ex_proc::accounts { id: int4, owner: utf8, balance: float8 };
+create table ex_proc::accounts { id: int32, owner: utf8, balance: float64 };
 insert ex_proc::accounts [
   { id: 1, owner: "alice", balance: 500.0 },
   { id: 2, owner: "bob", balance: 120.0 }
 ];
 
-create procedure ex_proc::transfer { from_id: int4, to_id: int4, amount: float8 } as {
+create procedure ex_proc::transfer { from_id: int32, to_id: int32, amount: float64 } as {
   update ex_proc::accounts { balance: balance - $amount } filter { id == $from_id };
   update ex_proc::accounts { balance: balance + $amount } filter { id == $to_id }
 };

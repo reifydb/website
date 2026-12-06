@@ -49,13 +49,13 @@ as { pipeline }`}
             rows with <Code>filter</Code>, <Code>map</Code>, <Code>extend</Code>, and{' '}
             <Code>gate</Code>. The column list is the contract: the pipeline must
             produce those columns, and a column the pipeline can leave empty is declared{' '}
-            <Code>Option(type)</Code>. A subscription over a view is the usual way to
+            <Code>option(type)</Code>. A subscription over a view is the usual way to
             stream an aggregate or a join, since the view does that work once for every
             subscriber:
           </p>
           <CodeBlock
             language="rql"
-            code={`create subscription { id: int4, customer: utf8, total: int8 } as {
+            code={`create subscription { id: int32, customer: utf8, total: int64 } as {
   from shop::orders
   filter { status == "open" }
   map { id, customer, total }

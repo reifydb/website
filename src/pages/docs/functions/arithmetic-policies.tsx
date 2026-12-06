@@ -214,10 +214,10 @@ export function ArithmeticPoliciesPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Types widen before they overflow</h2>
           <p className="text-text-secondary mb-4">
             Arithmetic first promotes both operands to a wider result type: two{' '}
-            <Code>int4</Code> values add as <Code>int8</Code>, two <Code>float4</Code>{' '}
-            values as <Code>float8</Code>, and mixed signed/unsigned operands promote
+            <Code>int32</Code> values add as <Code>int64</Code>, two <Code>float32</Code>{' '}
+            values as <Code>float64</Code>, and mixed signed/unsigned operands promote
             to a signed type that holds both. Promotion caps at the 128-bit types
-            (<Code>int16</Code>, <Code>uint16</Code>), so integer overflow only occurs
+            (<Code>int128</Code>, <Code>uint128</Code>), so integer overflow only occurs
             at the extremes of those widest types - which is why the examples above
             use them. Division by zero, not overflow, is the case these policies
             handle day to day:

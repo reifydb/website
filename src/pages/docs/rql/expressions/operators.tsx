@@ -97,9 +97,9 @@ export function OperatorsPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Result types widen</h2>
           <p className="text-text-secondary mb-4">
             Integer arithmetic never overflows silently. The result type is wider than the
-            inputs (<Code>int1 + int1</Code> is <Code>int2</Code>, <Code>int4 + int4</Code>{' '}
-            is <Code>int8</Code>), up to <Code>int16</Code>; only a value that does not fit
-            in <Code>int16</Code> fails with <Code>NUMBER_002</Code>. Mixing an integer with
+            inputs (<Code>int8 + int8</Code> is <Code>int16</Code>, <Code>int32 + int32</Code>{' '}
+            is <Code>int64</Code>), up to <Code>int128</Code>; only a value that does not fit
+            in <Code>int128</Code> fails with <Code>NUMBER_002</Code>. Mixing an integer with
             a decimal yields a decimal. <Code>meta::type()</Code> shows the type of any
             expression:
           </p>
@@ -118,7 +118,7 @@ export function OperatorsPage() {
             ['between', 'Inclusive range', 'price between 40 and 50'],
           ]} />
           <p className="text-text-secondary mb-4">
-            Comparisons yield a boolean. Text compares byte by byte and is case sensitive,
+            Comparisons yield a bool. Text compares byte by byte and is case sensitive,
             so <Code>"Widget" == "widget"</Code> is <Code>false</Code>. Equality is a single{' '}
             <Code>==</Code>; a lone <Code>=</Code> is rejected. There is no pattern-match
             operator; use <Code>text::contains()</Code>, <Code>text::starts_with()</Code>,
@@ -128,7 +128,7 @@ export function OperatorsPage() {
           <ExecutableSnippet title={opComparison.title} initialCode={opComparison.code} />
           <p className="text-text-secondary mt-4 mb-4">
             Numbers compare across widths and across integer/decimal, temporal values
-            compare within their kind, and booleans order <Code>false</Code> before{' '}
+            compare within their kind, and bool values order <Code>false</Code> before{' '}
             <Code>true</Code>:
           </p>
           <ExecutableSnippet title={opCompareTypes.title} initialCode={opCompareTypes.code} />
@@ -265,10 +265,10 @@ export function OperatorsPage() {
           <ExecutableSnippet title={opSymbolicAnd.title} initialCode={opSymbolicAnd.code} />
         </section>
 
-        <Callout variant="note" title="A filter predicate must be a boolean">
-          <Code>filter</Code> does not coerce. Its expression has to evaluate to a boolean
+        <Callout variant="note" title="A filter predicate must be a bool">
+          <Code>filter</Code> does not coerce. Its expression has to evaluate to a bool
           (or <Code>none</Code>, which drops the row); a numeric or text predicate is not
-          supported. Comparisons, membership tests, boolean columns, and{' '}
+          supported. Comparisons, membership tests, bool columns, and{' '}
           <Code>is::none()</Code>/<Code>is::some()</Code> are the building blocks.
         </Callout>
       </div>

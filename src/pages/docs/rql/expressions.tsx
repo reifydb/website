@@ -183,8 +183,8 @@ export function RqlExpressionsPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Result types</h2>
           <p className="text-text-secondary mb-4">
             Every expression has a static type. Integer arithmetic widens (an{' '}
-            <Code>int4</Code> sum is an <Code>int8</Code>), integer division stays integer,
-            anything involving a decimal is a <Code>Decimal</Code>, comparisons are booleans,
+            <Code>int32</Code> sum is an <Code>int64</Code>), integer division stays integer,
+            anything involving a decimal is a <Code>decimal</Code>, comparisons are bool,
             and <Code>+</Code> with a text operand is text. <Code>meta::type()</Code>{' '}
             reports the type of any expression, which is the fastest way to see why a join
             key or a cast behaves as it does:

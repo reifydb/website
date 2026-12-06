@@ -63,7 +63,7 @@ export function DataModelViewsPage() {
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">GATE: membership as an explicit signal</h2>
           <p className="text-text-secondary mb-4">
-            <Code>gate</Code> also controls membership with a boolean expression, but it
+            <Code>gate</Code> also controls membership with a bool expression, but it
             models membership as explicit transitions: a row whose gate flips from
             false to true is recorded as entering the view, changes while true are
             updates, and a flip back to false is recorded as leaving. Use it when

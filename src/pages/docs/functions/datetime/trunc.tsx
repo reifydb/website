@@ -37,7 +37,7 @@ export function DatetimeTruncPage() {
                 </tr>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>precision</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">The precision to truncate to (e.g. "hour", "day")</td>
                 </tr>
               </tbody>
@@ -46,7 +46,7 @@ export function DatetimeTruncPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Datetime truncated to the specified precision.</p>
+          <p className="text-text-secondary">Returns a datetime truncated to the specified precision.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

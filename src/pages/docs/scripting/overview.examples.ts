@@ -16,8 +16,8 @@ export const scriptingLoopWriteExample: CodeExample = {
     id: 'scripting-loop-write',
     title: 'Read, Decide, Write - in One Request',
     code: `create namespace scr;
-create table scr::orders { id: int4, total: int4 };
-create table scr::flagged { id: int4, total: int4 };
+create table scr::orders { id: int32, total: int32 };
+create table scr::flagged { id: int32, total: int32 };
 insert scr::orders [
   { id: 1, total: 40 },
   { id: 2, total: 250 },
@@ -64,7 +64,7 @@ export const scriptingMigrationExample: CodeExample = {
     id: 'scripting-migration',
     title: 'Ship Schema Changes as a Migration',
     code: `create migration '001_scr_archive' {
-  create table scr::archive { id: int4, total: int4 }
+  create table scr::archive { id: int32, total: int32 }
 };
 migrate`,
     expected: `migrations_applied

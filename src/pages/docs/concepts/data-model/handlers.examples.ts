@@ -5,10 +5,10 @@ export const dmHandlersSetupExample: CodeExample = {
     title: 'An Event and the Tables Handlers Will Write',
     code: `create namespace dm_h;
 create table dm_h::audit { kind: utf8 };
-create table dm_h::stats { total: int4 };
+create table dm_h::stats { total: int32 };
 create event dm_h::order_event {
-  OrderPlaced { id: int4, amount: int4 },
-  OrderShipped { id: int4 }
+  OrderPlaced { id: int32, amount: int32 },
+  OrderShipped { id: int32 }
 }`,
   };
 
@@ -39,7 +39,7 @@ export const dmHandlersEffectsExample: CodeExample = {
 export const dmHandlersScriptedExample: CodeExample = {
     id: 'dm-handlers-scripted',
     title: 'Handler Bodies Are Scripts',
-    code: `create table dm_h::results { sum: int4 };
+    code: `create table dm_h::results { sum: int32 };
 create event dm_h::evt { Compute };
 create handler dm_h::on_compute on dm_h::evt::Compute {
   let $a = 10;

@@ -112,7 +112,7 @@ export function DataModelSequencesPage() {
           <ExecutableSnippet title={dmSequencesNonAuto.title} initialCode={dmSequencesNonAuto.code} />
           <p className="text-text-secondary mt-4 mb-4">
             The column must be a plain integer type. Strings, floats, and{' '}
-            <Code>Option(int)</Code> are refused at create time:
+            <Code>option(int)</Code> are refused at create time:
           </p>
           <ExecutableSnippet title={dmSequencesTypeRejected.title} initialCode={dmSequencesTypeRejected.code} />
           <p className="text-text-secondary mt-4 mb-4">

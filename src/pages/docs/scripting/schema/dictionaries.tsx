@@ -33,9 +33,9 @@ export function DictionariesPage() {
             <Code>create dictionary ns::name for value_type as id_type</Code>.{' '}
             <Code>for</Code> names the type of the values being interned;{' '}
             <Code>as</Code> names the type of the assigned IDs. The ID type must be an
-            unsigned integer type (<Code>uint1</Code>, <Code>uint2</Code>,{' '}
-            <Code>uint4</Code>, <Code>uint8</Code>, or <Code>uint16</Code>), and it
-            bounds the dictionary's capacity - a <Code>uint2</Code> can distinguish
+            unsigned integer type (<Code>uint8</Code>, <Code>uint16</Code>,{' '}
+            <Code>uint32</Code>, <Code>uint64</Code>, or <Code>uint128</Code>), and it
+            bounds the dictionary's capacity - a <Code>uint16</Code> can distinguish
             65,536 values. Dictionaries are DDL, so creation needs an admin
             transaction, which is what the runnable snippets on this page execute as.
             Run them in order:

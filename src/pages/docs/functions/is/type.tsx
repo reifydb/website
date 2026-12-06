@@ -23,11 +23,11 @@ export function IsTypePage() {
             <thead className="bg-[#efedfb]"><tr><th className="text-left p-2 sm:p-3 font-bold">Name</th><th className="text-left p-2 sm:p-3 font-bold">Type</th><th className="text-left p-2 sm:p-3 font-bold">Description</th></tr></thead>
             <tbody>
               <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>value</code></td><td className="p-2 sm:p-3">Any</td><td className="p-2 sm:p-3">The value to check the type of</td></tr>
-              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>type_name</code></td><td className="p-2 sm:p-3">Utf8</td><td className="p-2 sm:p-3">The name of the type to check against</td></tr>
+              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>type_name</code></td><td className="p-2 sm:p-3">utf8</td><td className="p-2 sm:p-3">The name of the type to check against</td></tr>
             </tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Boolean indicating whether the value is of the specified type.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a bool indicating whether the value is of the specified type.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={isType.title} initialCode={isType.code} />

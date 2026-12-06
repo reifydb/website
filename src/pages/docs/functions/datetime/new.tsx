@@ -46,7 +46,7 @@ export function DatetimeNewPage() {
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2>
-          <p className="text-text-secondary">Returns a Datetime constructed from the specified date and time.</p>
+          <p className="text-text-secondary">Returns a datetime constructed from the specified date and time.</p>
         </section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>

@@ -1,4 +1,4 @@
-import { identityIdExample as identityId } from './id.examples';
+import { identityIdExample as identityid } from './id.examples';
 import { ExecutableSnippet } from '@/components/ui';
 import { Link } from 'react-router-dom';
 import { Layout } from '../../layout.tsx';
@@ -21,10 +21,10 @@ export function IdentityIdPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Parameters</h2>
           <p className="text-text-secondary">This function takes no parameters. It operates on the current record context.</p>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Utf8 containing the unique identifier of the current record.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a utf8 containing the unique identifier of the current record.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
-          <ExecutableSnippet title={identityId.title} initialCode={identityId.code} />
+          <ExecutableSnippet title={identityid.title} initialCode={identityid.code} />
         </section>
         <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Related Functions</h2><div className="flex gap-3 flex-wrap"><Link to="/docs/functions/meta/type" className="text-primary-color hover:underline">meta::type</Link></div></section>
       </div>

@@ -13,7 +13,7 @@ create enum dm_enum::status { Active, Inactive, Pending }`,
 export const dmEnumsColumnExample: CodeExample = {
     id: 'dm-enums-column',
     title: 'Use the Enum as a Column Type',
-    code: `create table dm_enum::tasks { id: int4, status: dm_enum::status };
+    code: `create table dm_enum::tasks { id: int32, status: dm_enum::status };
 insert dm_enum::tasks [
   { id: 1, status: 'active' },
   { id: 2, status: 'pending' },
@@ -62,10 +62,10 @@ export const dmEnumsStructExample: CodeExample = {
     id: 'dm-enums-struct',
     title: 'Variants with Payload Fields',
     code: `create enum dm_enum::shape {
-  Circle { radius: float8 },
-  Rectangle { width: float8, height: float8 }
+  Circle { radius: float64 },
+  Rectangle { width: float64, height: float64 }
 };
-create table dm_enum::drawings { id: int4, s: dm_enum::shape };
+create table dm_enum::drawings { id: int32, s: dm_enum::shape };
 insert dm_enum::drawings [
   { id: 1, s: 'circle', s_circle_radius: 2.5 },
   { id: 2, s: 'rectangle', s_rectangle_width: 3.0, s_rectangle_height: 4.0 }
@@ -99,8 +99,8 @@ export const dmEnumsUnknownRejectedExample: CodeExample = {
 export const dmEnumsOptionExample: CodeExample = {
     id: 'dm-enums-option',
     title: 'Enum Columns Can Be Optional',
-    description: 'Option(enum) holds none when no variant is set.',
-    code: `create table dm_enum::maybe { id: int4, status: Option(dm_enum::status) }`,
+    description: 'option(enum) holds none when no variant is set.',
+    code: `create table dm_enum::maybe { id: int32, status: option(dm_enum::status) }`,
     expected: `id    | namespace | table | created
 ------+-----------+-------+--------
 16420 | dm_enum   | maybe | true`,

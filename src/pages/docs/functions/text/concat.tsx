@@ -42,7 +42,7 @@ export function TextConcatPage() {
               <tbody>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>value1, value2, ...</code></td>
-                  <td className="p-2 sm:p-3">Utf8</td>
+                  <td className="p-2 sm:p-3">utf8</td>
                   <td className="p-2 sm:p-3">Two or more strings to concatenate together</td>
                 </tr>
               </tbody>

@@ -4,7 +4,7 @@ export const dmNamespacesCreateExample: CodeExample = {
     id: 'dm-namespaces-create',
     title: 'Create a Namespace and Address Objects Inside It',
     code: `create namespace dm_ns;
-create table dm_ns::users { id: int4, name: utf8 };
+create table dm_ns::users { id: int32, name: utf8 };
 insert dm_ns::users [{ id: 1, name: "Ada" }];
 from dm_ns::users`,
     expected: `id | name | #rownum
@@ -17,8 +17,8 @@ export const dmNamespacesSameNameExample: CodeExample = {
     title: 'The Same Object Name in Two Namespaces',
     code: `create namespace dm_ns_prod;
 create namespace dm_ns_staging;
-create table dm_ns_prod::orders { id: int4 };
-create table dm_ns_staging::orders { id: int4 };
+create table dm_ns_prod::orders { id: int32 };
+create table dm_ns_staging::orders { id: int32 };
 insert dm_ns_prod::orders [{ id: 1001 }];
 insert dm_ns_staging::orders [{ id: 1 }];
 from dm_ns_prod::orders`,
@@ -37,7 +37,7 @@ export const dmNamespacesNestedExample: CodeExample = {
     id: 'dm-namespaces-nested',
     title: 'Nested Namespaces',
     code: `create namespace dm_ns::internal;
-create table dm_ns::internal::audit { id: int4, action: utf8 };
+create table dm_ns::internal::audit { id: int32, action: utf8 };
 insert dm_ns::internal::audit [{ id: 1, action: "login" }];
 from dm_ns::internal::audit`,
     expected: `id | action | #rownum

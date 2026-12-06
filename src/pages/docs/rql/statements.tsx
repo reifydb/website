@@ -149,7 +149,7 @@ export function RqlStatementsPage() {
             holds, so the next read of a non-empty table fails with <Code>ENG_001</Code>;
             add and drop columns while the table is empty. Rename is safe at any time.
           </p>
-          <RqlCodeBlock code={`alter table ns::orders add column note: Option(utf8);
+          <RqlCodeBlock code={`alter table ns::orders add column note: option(utf8);
 alter table ns::orders rename column note to memo;
 alter table ns::orders drop column memo`} />
           <Details to="/docs/scripting/schema/alter" label="Altering Schema" />
@@ -186,7 +186,7 @@ alter table policy hide_drafts enable`} />
             onto another; the columns must match by name and position, otherwise{' '}
             <Code>RUNTIME_011</Code>.
           </p>
-          <RqlCodeBlock code={`create deferred view ns::all_ids { id: int4 } as {
+          <RqlCodeBlock code={`create deferred view ns::all_ids { id: int32 } as {
   from ns::orders | map { id }
   append { from ns::customers | map { id } }
 };
@@ -298,13 +298,13 @@ map { sum: $sum, i: $i }`} />
             <Code>series</Code> variants store the derived rows in that shape instead of
             a table and take that shape's <Code>with</Code> block.
           </p>
-          <RqlCodeBlock code={`create deferred view ns::order_count { n: int8 } as {
+          <RqlCodeBlock code={`create deferred view ns::order_count { n: int64 } as {
   from ns::orders aggregate { n: math::count(id) } by {}
 };
-create deferred ringbuffer view ns::recent_paid { id: int4 } with { capacity: 10 } as {
+create deferred ringbuffer view ns::recent_paid { id: int32 } with { capacity: 10 } as {
   from ns::orders filter { status == "paid" } map { id }
 };
-create deferred series view ns::reading_log { ts: datetime, value: float8 } with { key: ts } as {
+create deferred series view ns::reading_log { ts: datetime, value: float64 } with { key: ts } as {
   from ns::readings map { ts, value }
 }`} />
           <Details to="/docs/scripting/views/deferred" label="Deferred Views" />
@@ -315,7 +315,7 @@ create deferred series view ns::reading_log { ts: datetime, value: float8 } with
             Define an interning table: <Code>for</Code> names the value type,{' '}
             <Code>as</Code> the unsigned id type the engine assigns.
           </p>
-          <RqlCodeBlock code={`create dictionary ns::symbols for utf8 as uint2`} />
+          <RqlCodeBlock code={`create dictionary ns::symbols for utf8 as uint16`} />
           <Details to="/docs/scripting/schema/dictionaries" label="Dictionaries" />
         </Statement>
 
@@ -333,7 +333,7 @@ create deferred series view ns::reading_log { ts: datetime, value: float8 } with
             payload. Events are raised with <Code>dispatch</Code> and consumed by
             handlers.
           </p>
-          <RqlCodeBlock code={`create event ns::order_event { Placed { id: int4 }, Cancelled }`} />
+          <RqlCodeBlock code={`create event ns::order_event { Placed { id: int32 }, Cancelled }`} />
           <Details to="/docs/concepts/data-model/events" label="Events" />
         </Statement>
 
@@ -372,7 +372,7 @@ create unique index order_ids on ns::orders { id }`} />
             what <Code>rollback migration</Code> executes. Registering does not apply it.
           </p>
           <RqlCodeBlock code={`create migration '001_add_notes' {
-  alter table ns::orders add column note: Option(utf8)
+  alter table ns::orders add column note: option(utf8)
 } rollback {
   alter table ns::orders drop column note
 }`} />
@@ -404,7 +404,7 @@ create namespace if not exists ns`} />
             Store a named block of statements with typed parameters, invoked later with{' '}
             <Code>call</Code>. Parameters are read as <Code>$name</Code> inside the body.
           </p>
-          <RqlCodeBlock code={`create procedure ns::mark_paid { order_id: int4 } as {
+          <RqlCodeBlock code={`create procedure ns::mark_paid { order_id: int32 } as {
   update ns::orders { status: "paid" } filter { id == $order_id }
 }`} />
           <Details to="/docs/scripting/procedures" label="Procedures" />
@@ -417,7 +417,7 @@ create namespace if not exists ns`} />
             <Code>deduplicate</Code>, <Code>retention</Code>, and <Code>retry</Code>{' '}
             settings.
           </p>
-          <CodeBlock language="rql" code={`create queue ns::jobs { id: int4, payload: utf8 } with { fifo: {} }`} />
+          <CodeBlock language="rql" code={`create queue ns::jobs { id: int32, payload: utf8 } with { fifo: {} }`} />
           <Callout variant="warning" title="Needs a newer engine than the playground runs">
             The playground build panics with <Code>unreachable</Code> on this statement
             instead of returning a typed error. Do not run it there.
@@ -443,7 +443,7 @@ create namespace if not exists ns`} />
             Define a store that keeps at most <Code>capacity</Code> rows and evicts the
             oldest on overflow. <Code>capacity</Code> is required.
           </p>
-          <RqlCodeBlock code={`create ringbuffer ns::recent_errors { id: int4, message: utf8 } with { capacity: 100 }`} />
+          <RqlCodeBlock code={`create ringbuffer ns::recent_errors { id: int32, message: utf8 } with { capacity: 100 }`} />
           <Details to="/docs/scripting/storage/ringbuffers" label="Ringbuffers" />
         </Statement>
 
@@ -460,7 +460,7 @@ create namespace if not exists ns`} />
             Define a time-ordered store. <Code>with {'{'} key: col {'}'}</Code> is
             required and names the ordering column.
           </p>
-          <RqlCodeBlock code={`create series ns::readings { ts: datetime, value: float8 } with { key: ts }`} />
+          <RqlCodeBlock code={`create series ns::readings { ts: datetime, value: float64 } with { key: ts }`} />
           <Details to="/docs/scripting/storage/series" label="Series" />
         </Statement>
 
@@ -482,7 +482,7 @@ create namespace if not exists ns`} />
             Open a change stream over a query: every insert, update, and delete that
             affects the query's rows is appended to the stream with an operation tag.
           </p>
-          <RqlCodeBlock code={`create subscription { id: int4 } as { from ns::orders }`} />
+          <RqlCodeBlock code={`create subscription { id: int32 } as { from ns::orders }`} />
           <Callout variant="info" title="Needs a newer engine than the playground runs">
             The playground build has no subscription service and fails with{' '}
             <Code>INTERNAL_ERROR</Code> (SubscriptionService not registered).
@@ -497,9 +497,9 @@ create namespace if not exists ns`} />
             options such as row TTL go in the trailing <Code>with</Code>.{' '}
             <Code>if not exists</Code> is accepted only before the name.
           </p>
-          <RqlCodeBlock code={`create table ns::orders { id: int4, customer_id: int4, total: float8, status: utf8 };
-create table if not exists ns::customers { id: int4, name: utf8 };
-create table ns::tickets { id: int4 with { auto_increment }, title: utf8 };
+          <RqlCodeBlock code={`create table ns::orders { id: int32, customer_id: int32, total: float64, status: utf8 };
+create table if not exists ns::customers { id: int32, name: utf8 };
+create table ns::tickets { id: int32 with { auto_increment }, title: utf8 };
 create table ns::sessions { token: utf8 } with { time: processing, row: { ttl: 30m } }`} />
           <Details to="/docs/scripting/schema/tables" label="Tables" />
         </Statement>
@@ -545,13 +545,13 @@ create test procedure ns::seed as { insert ns::orders [{ id: 50, customer_id: 1,
             a deferred view, so write the kind out. <Code>ringbuffer</Code> and{' '}
             <Code>series</Code> variants work as for deferred views.
           </p>
-          <RqlCodeBlock code={`create transactional view ns::revenue { revenue: float8 } as {
+          <RqlCodeBlock code={`create transactional view ns::revenue { revenue: float64 } as {
   from ns::orders aggregate { revenue: math::sum(total) } by {}
 };
-create view ns::open_orders { id: int4, total: float8 } as {
+create view ns::open_orders { id: int32, total: float64 } as {
   from ns::orders filter { status == "open" } map { id, total }
 };
-create transactional ringbuffer view ns::recent_open { id: int4 } with { capacity: 10 } as {
+create transactional ringbuffer view ns::recent_open { id: int32 } with { capacity: 10 } as {
   from ns::orders filter { status == "open" } map { id }
 }`} />
           <Details to="/docs/scripting/views/transactional" label="Transactional Views" />

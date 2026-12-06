@@ -24,7 +24,7 @@ export function TextFormatBytesSiPage() {
             <tbody><tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>bytes</code></td><td className="p-2 sm:p-3">Integer</td><td className="p-2 sm:p-3">The byte count to format.</td></tr></tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Utf8 representing the byte count in human-readable SI units (KB, MB, GB).</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a utf8 representing the byte count in human-readable SI units (KB, MB, GB).</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={textFormatBytesSiInline.title} initialCode={textFormatBytesSiInline.code} />

@@ -24,7 +24,7 @@ export function TextCharPage() {
             <tbody><tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>code</code></td><td className="p-2 sm:p-3">Integer</td><td className="p-2 sm:p-3">The ASCII code to convert to a character.</td></tr></tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Utf8 containing the single character corresponding to the given ASCII code.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a utf8 containing the single character corresponding to the given ASCII code.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={textCharInline.title} initialCode={textCharInline.code} />

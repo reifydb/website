@@ -23,11 +23,11 @@ export function DurationTruncPage() {
             <thead className="bg-[#efedfb]"><tr><th className="text-left p-2 sm:p-3 font-bold">Name</th><th className="text-left p-2 sm:p-3 font-bold">Type</th><th className="text-left p-2 sm:p-3 font-bold">Description</th></tr></thead>
             <tbody>
               <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>duration</code></td><td className="p-2 sm:p-3">Duration</td><td className="p-2 sm:p-3">The duration to truncate.</td></tr>
-              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>precision</code></td><td className="p-2 sm:p-3">Utf8</td><td className="p-2 sm:p-3">The precision to truncate to.</td></tr>
+              <tr className="border-t border-border-light"><td className="p-2 sm:p-3"><code>precision</code></td><td className="p-2 sm:p-3">utf8</td><td className="p-2 sm:p-3">The precision to truncate to.</td></tr>
             </tbody>
           </table></div>
         </section>
-        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a Duration truncated to the specified precision.</p></section>
+        <section><h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Return Value</h2><p className="text-text-secondary">Returns a duration truncated to the specified precision.</p></section>
         <section>
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Examples</h2>
           <ExecutableSnippet title={durationTrunc.title} initialCode={durationTrunc.code} />

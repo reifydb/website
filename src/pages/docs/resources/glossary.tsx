@@ -150,10 +150,10 @@ export function GlossaryPage() {
           <dl className="space-y-4">
             <Term name="none" to="/docs/concepts/none">
               The missing value. ReifyDB has no NULL: <Code>none</Code> is typed (a
-              missing <Code>int4</Code> is still an <Code>int4</Code>) and only exists
+              missing <Code>int32</Code> is still an <Code>int32</Code>) and only exists
               where the schema says it may.
             </Term>
-            <Term name="Option(type)" to="/docs/concepts/none">
+            <Term name="option(type)" to="/docs/concepts/none">
               The declaration that lets a column hold <Code>none</Code>. Columns are
               required by default; inserting <Code>none</Code> into a required column
               fails with <Code>CONSTRAINT_007</Code>.

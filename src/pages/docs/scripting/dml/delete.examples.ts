@@ -4,7 +4,7 @@ export const delBasicExample: CodeExample = {
     id: 'scripting-delete-basic',
     title: 'Delete Matching Rows',
     code: `create namespace del;
-create table del::sessions { id: int4, account: utf8, expired: bool };
+create table del::sessions { id: int32, account: utf8, expired: bool };
 insert del::sessions [
   { id: 1, account: "ada", expired: false },
   { id: 2, account: "grace", expired: true },
@@ -46,7 +46,7 @@ export const delNoFilterExample: CodeExample = {
 export const delAllExample: CodeExample = {
     id: 'scripting-delete-all',
     title: 'Emptying a Table Is an Explicit Choice',
-    code: `create table del::drafts { id: int4, body: utf8 };
+    code: `create table del::drafts { id: int32, body: utf8 };
 insert del::drafts [{ id: 1, body: "a" }, { id: 2, body: "b" }];
 delete del::drafts filter { true }`,
     expected: `namespace | table  | deleted
@@ -84,7 +84,7 @@ logout | 2`,
 export const delSeriesExample: CodeExample = {
     id: 'scripting-delete-series',
     title: 'Delete from a Series',
-    code: `create series del::temps { ts: datetime, celsius: float8 } with { key: ts };
+    code: `create series del::temps { ts: datetime, celsius: float64 } with { key: ts };
 insert del::temps [
   { ts: datetime::from_epoch_millis(1000), celsius: 18.5 },
   { ts: datetime::from_epoch_millis(2000), celsius: 19.5 }
@@ -98,8 +98,8 @@ del       | temps  | 1`,
 export const delViewSetupExample: CodeExample = {
     id: 'scripting-delete-view-setup',
     title: 'A View over a Table',
-    code: `create table del::orders { id: int4, amount: int8 };
-create view del::revenue { revenue: int8 } as {
+    code: `create table del::orders { id: int32, amount: int64 };
+create view del::revenue { revenue: int64 } as {
   from del::orders
   aggregate { revenue: math::sum(amount) } by {}
 }`,

@@ -4,9 +4,9 @@ export const appendViewCreateExample: CodeExample = {
     id: 'append-view-create',
     title: 'A View That Concatenates Two Tables',
     code: `create namespace tf_append;
-create table tf_append::web_orders { id: int4, customer: utf8 };
-create table tf_append::phone_orders { id: int4, customer: utf8 };
-create deferred view tf_append::all_orders { id: int4, customer: utf8 } as {
+create table tf_append::web_orders { id: int32, customer: utf8 };
+create table tf_append::phone_orders { id: int32, customer: utf8 };
+create deferred view tf_append::all_orders { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   append { from tf_append::phone_orders }
 };
@@ -75,8 +75,8 @@ export const appendViewQueryAfterDeleteExample: CodeExample = {
 export const appendChainedCreateExample: CodeExample = {
     id: 'append-chained-create',
     title: 'Three Sources, Two Appends',
-    code: `create table tf_append::store_orders { id: int4, customer: utf8 };
-create deferred view tf_append::every_order { id: int4, customer: utf8 } as {
+    code: `create table tf_append::store_orders { id: int32, customer: utf8 };
+create deferred view tf_append::every_order { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   append { from tf_append::phone_orders }
   append { from tf_append::store_orders }
@@ -103,7 +103,7 @@ export const appendChainedQueryExample: CodeExample = {
 export const appendDuplicatesCreateExample: CodeExample = {
     id: 'append-duplicates-create',
     title: 'Duplicates Are Kept',
-    code: `create deferred view tf_append::web_twice { id: int4, customer: utf8 } as {
+    code: `create deferred view tf_append::web_twice { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   append { from tf_append::web_orders }
 }`,
@@ -125,7 +125,7 @@ export const appendDuplicatesQueryExample: CodeExample = {
 export const appendSubqueryPipelineCreateExample: CodeExample = {
     id: 'append-subquery-pipeline-create',
     title: 'The Appended Side Is a Pipeline',
-    code: `create deferred view tf_append::big_ids_a { id: int4, customer: utf8 } as {
+    code: `create deferred view tf_append::big_ids_a { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   append { from tf_append::phone_orders | filter { id > 4 } }
 }`,
@@ -147,7 +147,7 @@ export const appendSubqueryPipelineQueryExample: CodeExample = {
 export const appendAfterAppendCreateExample: CodeExample = {
     id: 'append-after-append-create',
     title: 'Operators After append See the Combined Rows',
-    code: `create deferred view tf_append::big_ids_c { id: int4, customer: utf8 } as {
+    code: `create deferred view tf_append::big_ids_c { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   filter { id > 1 }
   append { from tf_append::phone_orders }
@@ -171,9 +171,9 @@ export const appendAfterAppendQueryExample: CodeExample = {
 export const appendTransactionalCreateExample: CodeExample = {
     id: 'append-transactional-create',
     title: 'Append in a Transactional View',
-    code: `create table tf_append::tx_a { id: int4, customer: utf8 };
-create table tf_append::tx_b { id: int4, customer: utf8 };
-create transactional view tf_append::tx_all { id: int4, customer: utf8 } as {
+    code: `create table tf_append::tx_a { id: int32, customer: utf8 };
+create table tf_append::tx_b { id: int32, customer: utf8 };
+create transactional view tf_append::tx_all { id: int32, customer: utf8 } as {
   from tf_append::tx_a
   append { from tf_append::tx_b }
 }`,
@@ -205,8 +205,8 @@ export const appendTransactionalQueryExample: CodeExample = {
 export const appendMismatchedShapeExample: CodeExample = {
     id: 'append-mismatched-shape',
     title: 'Sources with Different Columns',
-    code: `create table tf_append::labels { id: int4, label: utf8 };
-create deferred view tf_append::mixed { id: int4, customer: utf8 } as {
+    code: `create table tf_append::labels { id: int32, label: utf8 };
+create deferred view tf_append::mixed { id: int32, customer: utf8 } as {
   from tf_append::web_orders
   append { from tf_append::labels }
 };

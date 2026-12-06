@@ -40,7 +40,7 @@ export function DataModelSubscriptionsPage() {
             <Link to="/docs/concepts/data-model/views" className="text-primary hover:text-primary-light font-medium transition-colors">view</Link>,
             and any operators.
           </p>
-          <RqlCodeBlock code={`create subscription { id: int4, status: utf8 } as {
+          <RqlCodeBlock code={`create subscription { id: int32, status: utf8 } as {
   from shop::orders
   filter { status == "open" }
   map { id, status }
@@ -57,7 +57,7 @@ export function DataModelSubscriptionsPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">What arrives: the _op column</h2>
           <p className="text-text-secondary mb-4">
             Every delivered row carries one implicit column, <Code>_op</Code>, a{' '}
-            <Code>uint1</Code> that says what happened to the row:
+            <Code>uint8</Code> that says what happened to the row:
           </p>
           <ul className="space-y-2 text-text-secondary mb-4">
             <li className="flex items-start gap-3">

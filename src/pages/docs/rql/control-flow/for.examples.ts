@@ -17,7 +17,7 @@ export const cfForFrameExample: CodeExample = {
     id: 'cf-for-frame',
     title: 'Iterate Query Results',
     code: `create namespace cf_for;
-create table cf_for::carts { id: int4, qty: int4, price: int4 };
+create table cf_for::carts { id: int32, qty: int32, price: int32 };
 insert cf_for::carts [
   { id: 1, qty: 2, price: 10 },
   { id: 2, qty: 1, price: 25 },
@@ -37,7 +37,7 @@ map { revenue: $revenue }`,
 export const cfForWritesExample: CodeExample = {
     id: 'cf-for-writes',
     title: 'A for Loop That Writes',
-    code: `create table cf_for::restock { id: int4, qty: int4 };
+    code: `create table cf_for::restock { id: int32, qty: int32 };
 let $items = from cf_for::carts;
 for $item in $items {
   if $item.qty >= 2 {

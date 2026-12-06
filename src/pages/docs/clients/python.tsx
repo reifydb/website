@@ -131,7 +131,7 @@ resp = requests.post(
     params={'format': 'json'},
     json={'rql': 'FROM app::users FILTER age >= $min', 'params': {
         # Parameters travel as typed pairs; the value is always a string.
-        'min': {'type': 'Int4', 'value': '18'},
+        'min': {'type': 'int32', 'value': '18'},
     }},
 )
 resp.raise_for_status()

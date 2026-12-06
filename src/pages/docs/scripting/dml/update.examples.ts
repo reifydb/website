@@ -4,7 +4,7 @@ export const updBasicExample: CodeExample = {
     id: 'scripting-update-basic',
     title: 'Update One Field on Matching Rows',
     code: `create namespace upd;
-create table upd::products { id: int4, name: utf8, price: int8, stocked: bool };
+create table upd::products { id: int32, name: utf8, price: int64, stocked: bool };
 insert upd::products [
   { id: 1, name: "widget", price: 25, stocked: true },
   { id: 2, name: "gadget", price: 40, stocked: true },
@@ -58,8 +58,8 @@ upd       | products | 3`,
 export const updViewSetupExample: CodeExample = {
     id: 'scripting-update-view-setup',
     title: 'A View over a Table',
-    code: `create table upd::orders { id: int4, total: int8 };
-create view upd::revenue { revenue: int8 } as {
+    code: `create table upd::orders { id: int32, total: int64 };
+create view upd::revenue { revenue: int64 } as {
   from upd::orders
   aggregate { revenue: math::sum(total) } by {}
 }`,

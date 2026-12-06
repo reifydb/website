@@ -34,7 +34,7 @@ export function BlobB64urlPage() {
               <tbody>
                 <tr className="border-t border-border-light">
                   <td className="p-2 sm:p-3"><code>value</code></td>
-                  <td className="p-2 sm:p-3">Blob / Utf8</td>
+                  <td className="p-2 sm:p-3">Blob / utf8</td>
                   <td className="p-2 sm:p-3">The blob to encode or string to decode</td>
                 </tr>
               </tbody>

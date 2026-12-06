@@ -50,7 +50,7 @@ export const transformTableExample: CodeExample = {
     id: 'transform-table-scan',
     title: 'The Same Operators over a Table',
     code: `create namespace tf;
-create table tf::employees { id: int4, name: utf8, dept: utf8, salary: int4 };
+create table tf::employees { id: int32, name: utf8, dept: utf8, salary: int32 };
 insert tf::employees [
   { id: 1, name: "Ada", dept: "eng", salary: 120 },
   { id: 2, name: "Grace", dept: "eng", salary: 150 },

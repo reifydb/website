@@ -4,8 +4,8 @@ export const joinInnerExample: CodeExample = {
     id: 'join-inner',
     title: 'Inner Join on a Key Pair',
     code: `create namespace tf_join;
-create table tf_join::employees { id: int4, name: utf8, dept_id: int4 };
-create table tf_join::departments { id: int4, name: utf8 };
+create table tf_join::employees { id: int32, name: utf8, dept_id: int32 };
+create table tf_join::departments { id: int32, name: utf8 };
 insert tf_join::employees [
   { id: 1, name: "Ada", dept_id: 1 },
   { id: 2, name: "Grace", dept_id: 2 },
@@ -92,8 +92,8 @@ Marketing   | 1`,
 export const joinMultiKeyExample: CodeExample = {
     id: 'join-multi-key',
     title: 'Join on More Than One Column',
-    code: `create table tf_join::stock { sku: utf8, warehouse: utf8, qty: int4 };
-create table tf_join::prices { sku: utf8, warehouse: utf8, price: float8 };
+    code: `create table tf_join::stock { sku: utf8, warehouse: utf8, qty: int32 };
+create table tf_join::prices { sku: utf8, warehouse: utf8, price: float64 };
 insert tf_join::stock [
   { sku: "A1", warehouse: "east", qty: 10 },
   { sku: "A1", warehouse: "west", qty: 4 },
@@ -133,7 +133,7 @@ A1  | east      | A1    | east        | 7`,
 export const joinNaturalExample: CodeExample = {
     id: 'join-natural',
     title: 'Natural Join on Shared Column Names',
-    code: `create table tf_join::salaries { id: int4, amount: int4 };
+    code: `create table tf_join::salaries { id: int32, amount: int32 };
 insert tf_join::salaries [
   { id: 1, amount: 120 },
   { id: 2, amount: 95 },

@@ -4,7 +4,7 @@ export const filterBasicExample: CodeExample = {
     id: 'filter-basic',
     title: 'Keep Rows That Match',
     code: `create namespace tf_filter;
-create table tf_filter::orders { id: int4, customer: utf8, total: float8, note: Option(utf8) };
+create table tf_filter::orders { id: int32, customer: utf8, total: float64, note: option(utf8) };
 insert tf_filter::orders [
   { id: 1, customer: "ada", total: 30.5, note: "rush" },
   { id: 2, customer: "bob", total: 12.0 },
