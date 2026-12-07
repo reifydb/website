@@ -148,7 +148,7 @@ export const exprResultTypesExample: CodeExample = {
 }`,
     expected: `int_sum | int_div | dec_div        | compare | concat
 --------+---------+----------------+---------+-------
-int64    | int8    | decimal(10, 6) | bool | utf8`,
+Int64   | Int8    | Decimal(10, 6) | Bool    | Utf8`,
   };
 
 export const rqlExpressionsExamples: CodeExample[] = [

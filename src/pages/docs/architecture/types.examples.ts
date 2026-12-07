@@ -49,7 +49,7 @@ insert cpt_dt::assets [
 from cpt_dt::assets map { ref, raw, ref_type: meta::type(ref) }`,
     expected: `ref                                  | raw          | ref_type | #rownum
 -------------------------------------+--------------+----------+--------
-550e8400-e29b-41d4-a716-446655440000 | 0x48656c6c6f | uuid4    | 1`,
+550e8400-e29b-41d4-a716-446655440000 | 0x48656c6c6f | Uuid4    | 1`,
   };
 
 export const dtLiteralTypesExample: CodeExample = {
@@ -65,9 +65,9 @@ export const dtLiteralTypesExample: CodeExample = {
   day: meta::type(@2024-03-15),
   missing: meta::type(none)
 }`,
-    expected: `small | million | big  | fraction      | text | flag    | day  | missing
-------+---------+------+---------------+------+---------+------+------------
-int8  | int32    | int64 | decimal(2, 1) | utf8 | bool | date | option(any)`,
+    expected: `small | million | big   | fraction      | text | flag | day  | missing
+------+---------+-------+---------------+------+------+------+------------
+Int8  | Int32   | Int64 | Decimal(2, 1) | Utf8 | Bool | Date | Option(Any)`,
   };
 
 export const dtRangeErrorExample: CodeExample = {
@@ -109,7 +109,7 @@ export const dtWideningExample: CodeExample = {
 }`,
     expected: `sum | sum_type | int4_int4 | int4_int8 | uint4_int4 | int4_float4 | int4_decimal
 ----+----------+-----------+-----------+------------+-------------+---------------
-128 | int16     | int64      | int128     | int64       | float64      | decimal(12, 1)`,
+128 | Int16    | Int64     | Int128    | Int64      | Float64     | Decimal(12, 1)`,
   };
 
 export const dtFloatDecimalExample: CodeExample = {
@@ -123,7 +123,7 @@ export const dtFloatDecimalExample: CodeExample = {
 }`,
     expected: `exact | exact_type    | f4_doubled       | f8_doubled
 ------+---------------+------------------+-----------
-0.3   | decimal(2, 1) | 39.9799995422363 | 39.98`,
+0.3   | Decimal(2, 1) | 39.9799995422363 | 39.98`,
   };
 
 export const dtInsertCoercionExample: CodeExample = {
@@ -173,8 +173,8 @@ insert cpt_dt::notes [{ id: 1 }, { id: 2, note: "hi" }];
 from cpt_dt::notes map { id, note, note_type: meta::type(note), id_type: meta::type(id) }`,
     expected: `id | note   | note_type    | id_type | #rownum
 ---+--------+--------------+---------+--------
-2  | hi     | option(utf8) | int32    | 2
-1  | ⟪none⟫ | option(utf8) | int32    | 1`,
+2  | hi     | Option(Utf8) | Int32   | 2
+1  | ⟪none⟫ | Option(Utf8) | Int32   | 1`,
   };
 
 export const dtStringConcatExample: CodeExample = {

@@ -27,9 +27,9 @@ export const litNumericTypesExample: CodeExample = {
   decimal: meta::type(3.5),
   exponent: meta::type(1e3)
 }`,
-    expected: `small | medium | large | huge | decimal       | exponent
-------+--------+-------+------+---------------+--------------
-int8  | int16   | int32  | int64 | decimal(2, 1) | decimal(4, 0)`,
+    expected: `small | medium | large | huge  | decimal       | exponent
+------+--------+-------+-------+---------------+--------------
+Int8  | Int16  | Int32 | Int64 | Decimal(2, 1) | Decimal(4, 0)`,
   };
 
 export const litDecimalExactExample: CodeExample = {
@@ -154,7 +154,7 @@ export const litTemporalTypesExample: CodeExample = {
 }`,
     expected: `day  | clock | instant  | span
 -----+-------+----------+---------
-date | time  | datetime | duration`,
+Date | Time  | DateTime | Duration`,
   };
 
 export const litDurationFormsExample: CodeExample = {
@@ -222,7 +222,7 @@ export const litCastExample: CodeExample = {
 }`,
     expected: `as_int4 | as_float4 | as_text | from_text | as_bool
 --------+-----------+---------+-----------+--------
-int32    | float32    | 42      | 43        | true`,
+Int32   | Float32   | 42      | 43        | true`,
   };
 
 export const literalsExamples: CodeExample[] = [

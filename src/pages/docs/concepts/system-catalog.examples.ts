@@ -87,11 +87,11 @@ export const conceptsSystemCatalogColumnsExample: CodeExample = {
 filter { object_id == 16416 }
 sort { ordinal: asc }
 map { name, type, ordinal, auto_increment }`,
-    expected: `name   | type   | ordinal | auto_increment
--------+--------+---------+---------------
-id     | int64   | 0       | true
-total  | float64 | 1       | false
-status | utf8   | 2       | false`,
+    expected: `name   | type    | ordinal | auto_increment
+-------+---------+---------+---------------
+id     | Int64   | 0       | true
+total  | Float64 | 1       | false
+status | Utf8    | 2       | false`,
   };
 
 export const conceptsSystemCatalogTypesExample: CodeExample = {
@@ -112,14 +112,14 @@ export const conceptsSystemCatalogSelfExample: CodeExample = {
 filter { vtable_id == 3 }
 sort { ordinal: asc }
 map { name, type, ordinal }`,
-    expected: `name           | type  | ordinal
----------------+-------+--------
-id             | uint64 | 0
-namespace_id   | uint64 | 1
-name           | utf8  | 2
-primary_key_id | uint64 | 3
-time_domain    | utf8  | 4
-time_column    | utf8  | 5`,
+    expected: `name           | type   | ordinal
+---------------+--------+--------
+id             | Uint64 | 0
+namespace_id   | Uint64 | 1
+name           | Utf8   | 2
+primary_key_id | Uint64 | 3
+time_domain    | Utf8   | 4
+time_column    | Utf8   | 5`,
   };
 
 export const conceptsSystemCatalogViewFlowExample: CodeExample = {

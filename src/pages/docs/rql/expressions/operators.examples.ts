@@ -68,7 +68,7 @@ export const opPromotionExample: CodeExample = {
 }`,
     expected: `sum | sum_type | big        | big_type | dec_type
 ----+----------+------------+----------+---------------
-128 | int16     | 2147483648 | int64     | decimal(10, 6)`,
+128 | Int16    | 2147483648 | Int64    | Decimal(10, 6)`,
   };
 
 export const opComparisonExample: CodeExample = {

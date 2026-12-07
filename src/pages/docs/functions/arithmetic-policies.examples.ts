@@ -110,7 +110,7 @@ export const fnArithPromotionExample: CodeExample = {
     code: `map { result_type: meta::type(math::add(cast(1, int32), cast(1, int32))) }`,
     expected: `result_type
 -----------
-int64`,
+Int64`,
   };
 
 export const functionsArithmeticPoliciesExamples: CodeExample[] = [

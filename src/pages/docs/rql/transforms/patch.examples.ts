@@ -91,11 +91,11 @@ export const patchTypeExample: CodeExample = {
     code: `from tf_patch::items
 patch { was: meta::type(qty), qty: "5" }
 map { id, was, qty, now: meta::type(qty) }`,
-    expected: `id | was          | qty | now  | #rownum
----+--------------+-----+------+--------
-3  | option(int32) | 5   | utf8 | 3
-2  | option(int32) | 5   | utf8 | 2
-1  | option(int32) | 5   | utf8 | 1`,
+    expected: `id | was           | qty | now  | #rownum
+---+---------------+-----+------+--------
+3  | Option(Int32) | 5   | Utf8 | 3
+2  | Option(Int32) | 5   | Utf8 | 2
+1  | Option(Int32) | 5   | Utf8 | 1`,
   };
 
 export const patchNoneExample: CodeExample = {
