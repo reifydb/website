@@ -82,7 +82,7 @@ export function TtlGuidePage() {
             updating a row resets its clock the same way updating it changes anything else
             about it. The in-browser engine on this page runs no collector, so rows here never
             expire; on a server, a background sweep removes expired rows every{' '}
-            <code className="bg-[#efedfb] px-1.5 py-0.5 text-sm font-bold">RETENTION_EVICT_INTERVAL</code>{' '}
+            <code className="bg-[#efedfb] px-1.5 py-0.5 text-sm font-bold">EXPIRE_INTERVAL</code>{' '}
             (60 seconds by default). Treat syntax that creates cleanly and data that reads
             back as written as what this page proves; treat expiry as engine behavior you see
             on a running server.

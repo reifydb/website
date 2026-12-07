@@ -56,7 +56,7 @@ export function TablesPage() {
             Every scalar type can be a column: signed and unsigned integers from 1 to
             16 bytes, both floats, bool values, strings (<Code>utf8</Code>, or{' '}
             <Code>text</Code>), binary <Code>blob</Code>, the four temporal types, the
-            two uuid versions, and <Code>identity_id</Code>:
+            two uuid versions, and <Code>identityid</Code>:
           </p>
           <ExecutableSnippet title={sstAllTypes.title} initialCode={sstAllTypes.code} />
           <p className="text-text-secondary mt-4">

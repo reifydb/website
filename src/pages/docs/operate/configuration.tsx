@@ -220,7 +220,7 @@ ORACLE_WINDOW_SIZE | 1000`}
               ['COMMIT_GROUP_MAX_ENTRIES', '256', 'yes', 'commits per group when grouping is on'],
               ['MULTI_FLUSH_INTERVAL', '5s', 'yes', 'how often the commit buffer is drained into SQLite'],
               ['MULTI_WAL_AUTOCHECKPOINT', '10 000', 'yes', 'WAL pages between checkpoints of the data store'],
-              ['RETENTION_EVICT_INTERVAL', '60s', 'yes', 'how often the row-TTL collector runs'],
+              ['EXPIRE_INTERVAL', '60s', 'yes', 'how often the row-TTL collector runs'],
               ['HISTORICAL_GC_INTERVAL', '30s', 'no', 'how often superseded row versions are reclaimed'],
               ['TOMBSTONE_REAP_INTERVAL', '1s', 'no', 'how often deleted rows are physically removed'],
               ['FLOW_TICK', '1s', 'no', 'how often deferred views pull new changes'],

@@ -36,11 +36,11 @@ function Table({ rows }: { rows: string[][] }) {
 const schemaRows: string[][] = [
   ['namespaces', 'id, name, local_name, parent_id', 'rows: system and its children, default, rql, and yours'],
   ['tables', 'id, namespace_id, name, primary_key_id, time_domain, time_column', 'rows: system::source::completeness and yours'],
-  ['columns', 'id, object_id, object_kind, name, type, position, auto_increment, dictionary_id', 'rows; type is the type name'],
+  ['columns', 'id, object_id, object_kind, name, type, ordinal, auto_increment, dictionary_id', 'rows; type is the type name'],
   ['column::properties', 'id, column_id, kind, value', 'empty until you create one'],
   ['views', 'id, namespace_id, name, kind, storage_kind, primary_key_id', 'empty until you create one'],
   ['primary_keys', 'id, object_id', 'rows: one engine key, plus yours'],
-  ['primary_key::columns', 'primary_key_id, column_id, position', 'one row per key column'],
+  ['primary_key::columns', 'primary_key_id, column_id, ordinal', 'one row per key column'],
   ['sequences', 'id, namespace_id, name, value', 'rows: the engine sequences'],
   ['ringbuffers', 'id, namespace_id, name, capacity, primary_key_id, time_domain, time_column', 'rows: the two engine ring buffers under system::metric'],
   ['series', 'id, namespace_id, name, tag_id, key_column, key_kind, time_domain, time_column', 'rows: the 10 snapshots series under system::metric'],
@@ -52,7 +52,7 @@ const schemaRows: string[][] = [
   ['relationships', 'id, namespace_id, name, source_table_id, source_column_id, target_table_id, target_column_id, junction_table_id, junction_source_column_id, junction_target_column_id, cardinality', 'empty until you create one'],
   ['types', 'id, name', '25 rows'],
   ['virtual_tables', 'id, namespace_id, name, kind', '60 rows'],
-  ['virtual_table::columns', 'id, vtable_id, name, type, position', '288 rows'],
+  ['virtual_table::columns', 'id, vtable_id, name, type, ordinal', '288 rows'],
   ['functions', 'name, namespace, kind, min_args, max_args, description, alias_of', '201 rows'],
   ['procedures', 'id, namespace_id, name, kind', 'rows: the 7 built-in procedures, plus yours'],
   ['procedure::rql', 'id, namespace_id, name, return_type, body, trigger_kind, event_sumtype_id, event_variant_index, run_as', 'empty until you create one'],
@@ -176,7 +176,7 @@ export function SystemCatalogPage() {
           <p className="text-text-secondary mt-4 mb-4">
             <Code>primary_key_id</Code> stays <Code>none</Code> until a primary key is
             declared. The columns of a table hang off its id through <Code>object_id</Code>.
-            Each column carries its position, its <Code>auto_increment</Code> flag, and
+            Each column carries its ordinal, its <Code>auto_increment</Code> flag, and
             its type by name:
           </p>
           <ExecutableSnippet title={syscatColumns.title} initialCode={syscatColumns.code} />

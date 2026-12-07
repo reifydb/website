@@ -195,16 +195,11 @@ export function TestingOverviewPage() {
           <h2 className="text-[24px] font-normal leading-[1.15] tracking-[-0.03em] mb-4">Managing tests</h2>
           <p className="text-text-secondary mb-4">
             <Code>drop test ns::name</Code> removes a test. There is no{' '}
-            <Code>alter</Code>; to change a test, create it again under the same name -
-            the new body silently replaces the old one:
+            <Code>alter</Code>; to change a test, drop it and create it again. Creating a
+            test under a name that is already taken is an error (<Code>CA_137</Code>):
           </p>
           <ExecutableSnippet title={tstDrop.title} initialCode={tstDrop.code} />
           <ExecutableSnippet title={tstReplace.title} initialCode={tstReplace.code} />
-          <Callout variant="warning" title="Re-creating a test overwrites it without warning">
-            <Code>create test</Code> on an existing name reports <Code>created: true</Code>{' '}
-            and replaces the body. Unlike tables, there is no duplicate error, and unlike
-            migrations, no content hash. Treat test names as unique keys you own.
-          </Callout>
         </section>
 
         <section>

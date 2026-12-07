@@ -123,8 +123,8 @@ export const refConsKeyCatalogExample: CodeExample = {
     id: 'ref-cons-key-catalog',
     title: 'Keys in the System Catalog',
     code: `from system::primary_key::columns`,
-    expected: `primary_key_id | column_id | position
----------------+-----------+---------
+    expected: `primary_key_id | column_id | ordinal
+---------------+-----------+--------
 16386          | 16479     | 0
 16385          | 1132      | 0`,
   };

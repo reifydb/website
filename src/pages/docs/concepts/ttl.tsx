@@ -74,7 +74,7 @@ export function TtlPage() {
           <p className="text-text-secondary mb-4">
             Expired rows are collected by a background scan, not at read time. The
             collector wakes on an interval (60 seconds by default, the{' '}
-            <Code>RETENTION_EVICT_INTERVAL</Code> engine setting), walks each store that
+            <Code>EXPIRE_INTERVAL</Code> engine setting), walks each store that
             declares a TTL in batches, and physically removes every version of each
             expired row - reclaiming the storage, from memory and disk alike. The
             in-browser playground runs no collector, so rows on this page never expire here.
@@ -105,6 +105,10 @@ export function TtlPage() {
             declares its own lifetime, independent of its sources:
           </p>
           <ExecutableSnippet title={conceptsTtlView.title} initialCode={conceptsTtlView.code} />
+          <p className="text-text-secondary mb-4">
+            The source must still supply a time, with <Code>time: processing</Code> or{' '}
+            <Code>time: event(column)</Code>; without one the view is rejected (<Code>FLOW_098</Code>).
+          </p>
         </section>
 
         <section>

@@ -5,7 +5,7 @@ export const castStringToIntExample: CodeExample = {
   title: 'Text to a Number',
   code: `map { cast("42", int32) }`,
   expected: `cast("42", int32)
-----------------
+-----------------
 42`,
 };
 

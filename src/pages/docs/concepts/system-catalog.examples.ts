@@ -6,19 +6,19 @@ export const conceptsSystemCatalogVersionsExample: CodeExample = {
     code: `from system::versions map { name, version, kind }`,
     expected: `name                | version | kind
 --------------------+---------+----------
-reifydb-webassembly | 0.10.3  | package
-core                | 0.10.3  | module
-engine              | 0.10.3  | module
-catalog             | 0.10.3  | module
-store-multi         | 0.10.3  | module
-store-single        | 0.10.3  | module
-store-operator      | 0.10.3  | module
-transaction         | 0.10.3  | module
-auth                | 0.10.3  | module
-rql                 | 0.10.3  | module
-rql-frontend        | 0.10.3  | module
-sub-flow            | 0.10.3  | subsystem
-sub-lifecycle       | 0.10.3  | subsystem`,
+reifydb-webassembly | 0.10.5  | package
+core                | 0.10.5  | module
+engine              | 0.10.5  | module
+catalog             | 0.10.5  | module
+store-multi         | 0.10.5  | module
+store-single        | 0.10.5  | module
+store-operator      | 0.10.5  | module
+transaction         | 0.10.5  | module
+auth                | 0.10.5  | module
+rql                 | 0.10.5  | module
+rql-frontend        | 0.10.5  | module
+sub-flow            | 0.10.5  | subsystem
+sub-lifecycle       | 0.10.5  | subsystem`,
   };
 
 export const conceptsSystemCatalogCountExample: CodeExample = {
@@ -85,13 +85,13 @@ export const conceptsSystemCatalogColumnsExample: CodeExample = {
     title: 'Columns of a Table',
     code: `from system::columns
 filter { object_id == 16416 }
-sort { position: asc }
-map { name, type, position, auto_increment }`,
-    expected: `name   | type   | position | auto_increment
--------+--------+----------+---------------
-id     | int64   | 0        | true
-total  | float64 | 1        | false
-status | utf8   | 2        | false`,
+sort { ordinal: asc }
+map { name, type, ordinal, auto_increment }`,
+    expected: `name   | type   | ordinal | auto_increment
+-------+--------+---------+---------------
+id     | int64   | 0       | true
+total  | float64 | 1       | false
+status | utf8   | 2       | false`,
   };
 
 export const conceptsSystemCatalogTypesExample: CodeExample = {
@@ -99,7 +99,7 @@ export const conceptsSystemCatalogTypesExample: CodeExample = {
     title: 'Resolve Type Ids',
     code: `from system::types filter { id == 3 or id == 7 or id == 9 }`,
     expected: `id | name
----+-------
+---+--------
 3  | float64
 7  | int64
 9  | utf8`,
@@ -110,10 +110,10 @@ export const conceptsSystemCatalogSelfExample: CodeExample = {
     title: 'The Catalog Describes Its Own Tables',
     code: `from system::virtual_table::columns
 filter { vtable_id == 3 }
-sort { position: asc }
-map { name, type, position }`,
-    expected: `name           | type  | position
----------------+-------+---------
+sort { ordinal: asc }
+map { name, type, ordinal }`,
+    expected: `name           | type  | ordinal
+---------------+-------+--------
 id             | uint64 | 0
 namespace_id   | uint64 | 1
 name           | utf8  | 2
@@ -160,11 +160,11 @@ export const conceptsSystemCatalogConfigsExample: CodeExample = {
     id: 'concepts-system-catalog-configs',
     title: 'One Runtime Setting',
     code: `from system::configs
-filter { key == "RETENTION_EVICT_INTERVAL" }
+filter { key == "EXPIRE_INTERVAL" }
 map { key, value, default_value, requires_restart }`,
-    expected: `key                      | value | default_value | requires_restart
--------------------------+-------+---------------+-----------------
-RETENTION_EVICT_INTERVAL | 1m    | 1m            | true`,
+    expected: `key             | value | default_value | requires_restart
+----------------+-------+---------------+-----------------
+EXPIRE_INTERVAL | 1m    | 1m            | true`,
   };
 
 export const conceptsSystemCatalogExamples: CodeExample[] = [

@@ -227,8 +227,9 @@ tst       | missing_table | true`,
 
 export const tstReplaceExample: CodeExample = {
     id: 'tst-replace',
-    title: 'Re-Creating a Test Replaces Its Body',
-    code: `create test tst::wrong_count { assert { true } };
+    title: 'Change a Test by Dropping and Re-Creating It',
+    code: `drop test tst::wrong_count;
+create test tst::wrong_count { assert { true } };
 run test tst::wrong_count | map { name, outcome }`,
     expected: `name        | outcome
 ------------+--------

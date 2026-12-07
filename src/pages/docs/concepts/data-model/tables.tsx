@@ -33,8 +33,8 @@ export function DataModelTablesPage() {
             <Link to="/docs/concepts/data-model/namespaces" className="text-primary hover:text-primary-light font-medium transition-colors">namespace</Link>.
             Column types include integers (<Code>int8</Code> through <Code>int128</Code>,{' '}
             <Code>uint8</Code> through <Code>uint128</Code>), floats (<Code>float32</Code>,{' '}
-            <Code>float64</Code>), <Code>bool</Code>, strings (<Code>utf8</Code>, with{' '}
-            <Code>text</Code> as an alias), <Code>blob</Code>, and temporal types
+            <Code>float64</Code>), <Code>bool</Code>, strings (<Code>utf8</Code>),{' '}
+            <Code>blob</Code>, and temporal types
             (<Code>date</Code>, <Code>time</Code>, <Code>datetime</Code>,{' '}
             <Code>duration</Code>). See{' '}
             <Link to="/docs/concepts/data-types" className="text-primary hover:text-primary-light font-medium transition-colors">Data Types</Link>{' '}

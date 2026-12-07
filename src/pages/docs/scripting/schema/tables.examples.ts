@@ -23,10 +23,10 @@ export const sstAllTypesExample: CodeExample = {
   u1: uint8, u2: uint16, u4: uint32, u8: uint64, u16: uint128,
   f4: float32, f8: float64,
   flag: bool,
-  name: utf8, note: text,
+  name: utf8,
   raw: blob,
   day: date, moment: datetime, clock: time, span: duration,
-  u4id: uuid4, u7id: uuid7, who: identity_id
+  u4id: uuid4, u7id: uuid7, who: identityid
 }`,
     expected: `id    | namespace | table   | created
 ------+-----------+---------+--------

@@ -41,7 +41,7 @@ export const conceptsTtlNoAnchorExample: CodeExample = {
 export const conceptsTtlViewExample: CodeExample = {
     id: 'concepts-ttl-view',
     title: 'A View Carries Its Own Row TTL',
-    code: `create table cpt_ttl::orders { id: int32, total: float64 };
+    code: `create table cpt_ttl::orders { id: int32, total: float64 } with { time: processing };
 create deferred view cpt_ttl::revenue {
   total: float64
 } with { row: { ttl: 30d } } as {

@@ -28,14 +28,14 @@ const typeRows: Array<[string, string, string, string]> = [
   ['float64', 'binary float', 'about 15 significant digits, up to 1.7e308', '19.99'],
   ['decimal', 'exact decimal', 'arbitrary precision', '10.5'],
   ['bool', 'boolean', 'true or false (boolean is an alias)', 'true'],
-  ['utf8', 'text', 'UTF-8 string (text is an alias)', '"Widget"'],
+  ['utf8', 'text', 'UTF-8 string', '"Widget"'],
   ['blob', 'bytes', 'renders as 0x hex', 'blob::hex("48656c6c6f")'],
   ['date', 'calendar day', 'YYYY-MM-DD', '@2024-03-15'],
   ['datetime', 'instant', 'UTC, nanosecond precision, renders with a Z suffix', '@2024-03-15T14:30:00Z'],
   ['time', 'time of day', 'HH:MM:SS with optional fraction', '@14:30:00'],
   ['duration', 'span of time', 'ISO-8601 in, compact form out (1d2h30m)', 'cast("P1DT2H30M", duration)'],
   ['uuid4, uuid7', 'identifier', 'random (v4) or time-ordered (v7) UUID', 'cast("550e8400-...", uuid4)'],
-  ['identity_id', 'identifier', 'a UUID that names an identity', 'identity::id()'],
+  ['identityid', 'identifier', 'a UUID that names an identity', 'identity::id()'],
   ['option(T)', 'optional', 'T or none', 'none'],
 ];
 
